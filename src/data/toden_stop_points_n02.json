@@ -1,0 +1,175 @@
+{
+  "datasetId": "toden-arakawa-line-stop-representative-points",
+  "description": "都電荒川線（東京さくらトラム）MVP対象3停留場の代表座標。国土数値情報N02-22のStation LineStringから、線に沿った全長50%地点を算出したアプリ表示用の値。",
+  "method": "midpoint_along_station_linestring（UTM 54N / EPSG:32654へ変換のうえ弧長50%地点を算出し、JGD2011緯度経度へ逆変換。始点・終点の単純平均は不使用）",
+  "processingScript": "scripts/process_n02_stations.py",
+  "sourceMetadata": {
+    "title": "国土数値情報（鉄道）　N02-22",
+    "publisher": "国土交通省 不動産・建設経済局 情報活用推進課",
+    "publicationDate": "2023-02-28",
+    "abstract": "全国の旅客鉄道・軌道の路線・駅のラインデータおよび属性情報",
+    "sourceCrs": "JGD2011",
+    "note": "zip内メタデータファイル KS-META-N02-22.xml のcitation/dateから確認"
+  },
+  "retrievedAt": "2026-08-18",
+  "stops": [
+    {
+      "stationName": "面影橋",
+      "routeName": "荒川線",
+      "operator": "東京都",
+      "stationCode": "003509",
+      "groupCode": "003509",
+      "representativePoint": {
+        "latitude": 35.712855,
+        "longitude": 139.714675,
+        "method": "midpoint_along_station_linestring"
+      },
+      "originalGeometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.71492,
+            35.71281
+          ],
+          [
+            139.71443,
+            35.7129
+          ]
+        ]
+      },
+      "recordCount": 1,
+      "totalLineLengthM": 45.4,
+      "source": "国土数値情報 N02-22",
+      "sourceDate": "2023-02-28",
+      "sourceCrs": "JGD2011",
+      "retrievedAt": "2026-08-18",
+      "comparisonWithExisting": {
+        "existingPoint": {
+          "latitude": 35.71,
+          "longitude": 139.71,
+          "source": "東京都交通局公式サイト埋め込み地図（概算・小数2桁）"
+        },
+        "ksjRepresentativePoint": {
+          "latitude": 35.712855,
+          "longitude": 139.714675
+        },
+        "approxDistanceM": 528.1,
+        "needsReview": true,
+        "possibleReason": "既存値は東京都交通局サイト埋め込み地図からの概算読み取り（小数点2桁精度、駅舎全体のおおよその位置）。国土数値情報側は軌道形状の中点であり、両者が指す「代表点」の定義自体が異なるため、数十〜数百m程度のずれは想定内。"
+      },
+      "representativePointDisclaimer": "国土数値情報の駅LineStringから算出したアプリ表示用代表点であり、国が公式に提供する停留場中心点ではない",
+      "crossCheckWithIndependentPoint": {
+        "comparedTo": "面影橋停留場（徒歩ルートmejiro-slope-to-omokagebashiの地点6、地理院地図DEM1Aから個別取得した地表点）",
+        "comparedLatitude": 35.713098,
+        "comparedLongitude": 139.714229,
+        "approxDistanceM": 48.5
+      },
+      "visualVerificationOnGsiMaps": {
+        "performed": false,
+        "reason": "Claudeはこのセッションでインタラクティブな地理院地図の画面を目視確認する手段（接続済みブラウザ操作等）を持っていないため、地理院地図上での目視照合は未実施。代わりに、既に個別取得済みの近傍地点（crossCheckWithIndependentPoint）との距離計算による整合性確認を行った。位置が大きく外れていないことは確認できたが、軌道・ホーム直上に乗っているかの目視確認は担当者による地理院地図での確認を推奨する。"
+      }
+    },
+    {
+      "stationName": "東池袋四丁目",
+      "routeName": "荒川線",
+      "operator": "東京都",
+      "stationCode": "003436",
+      "groupCode": "003436",
+      "representativePoint": {
+        "latitude": 35.7255,
+        "longitude": 139.720735,
+        "method": "midpoint_along_station_linestring"
+      },
+      "originalGeometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7205,
+            35.7254
+          ],
+          [
+            139.72097,
+            35.7256
+          ]
+        ]
+      },
+      "recordCount": 1,
+      "totalLineLengthM": 48.0,
+      "source": "国土数値情報 N02-22",
+      "sourceDate": "2023-02-28",
+      "sourceCrs": "JGD2011",
+      "retrievedAt": "2026-08-18",
+      "comparisonWithExisting": {
+        "existingPoint": null,
+        "note": "既存メモに比較対象の座標記録なし"
+      },
+      "representativePointDisclaimer": "国土数値情報の駅LineStringから算出したアプリ表示用代表点であり、国が公式に提供する停留場中心点ではない",
+      "crossCheckWithIndependentPoint": {
+        "comparedTo": "東京メトロ東池袋駅4番出口（地表代表地点、station_ground_points.json）",
+        "comparedLatitude": 35.725444,
+        "comparedLongitude": 139.720245,
+        "approxDistanceM": 44.7
+      },
+      "visualVerificationOnGsiMaps": {
+        "performed": false,
+        "reason": "Claudeはこのセッションでインタラクティブな地理院地図の画面を目視確認する手段（接続済みブラウザ操作等）を持っていないため、地理院地図上での目視照合は未実施。代わりに、既に個別取得済みの近傍地点（crossCheckWithIndependentPoint）との距離計算による整合性確認を行った。位置が大きく外れていないことは確認できたが、軌道・ホーム直上に乗っているかの目視確認は担当者による地理院地図での確認を推奨する。"
+      }
+    },
+    {
+      "stationName": "大塚駅前",
+      "routeName": "荒川線",
+      "operator": "東京都",
+      "stationCode": "003378",
+      "groupCode": "003378",
+      "representativePoint": {
+        "latitude": 35.73162,
+        "longitude": 139.729455,
+        "method": "midpoint_along_station_linestring"
+      },
+      "originalGeometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7294,
+            35.73145
+          ],
+          [
+            139.72951,
+            35.73179
+          ]
+        ]
+      },
+      "recordCount": 1,
+      "totalLineLengthM": 39.0,
+      "source": "国土数値情報 N02-22",
+      "sourceDate": "2023-02-28",
+      "sourceCrs": "JGD2011",
+      "retrievedAt": "2026-08-18",
+      "comparisonWithExisting": {
+        "existingPoint": {
+          "latitude": 35.73,
+          "longitude": 139.73,
+          "source": "東京都交通局公式サイト埋め込み地図（概算・小数2桁）"
+        },
+        "ksjRepresentativePoint": {
+          "latitude": 35.73162,
+          "longitude": 139.729455
+        },
+        "approxDistanceM": 186.7,
+        "needsReview": false,
+        "possibleReason": null
+      },
+      "representativePointDisclaimer": "国土数値情報の駅LineStringから算出したアプリ表示用代表点であり、国が公式に提供する停留場中心点ではない",
+      "crossCheckWithIndependentPoint": {
+        "comparedTo": "JR大塚駅北口（地表代表地点、station_ground_points.json）",
+        "comparedLatitude": 35.732064,
+        "comparedLongitude": 139.728491,
+        "approxDistanceM": 100.0
+      },
+      "visualVerificationOnGsiMaps": {
+        "performed": false,
+        "reason": "Claudeはこのセッションでインタラクティブな地理院地図の画面を目視確認する手段（接続済みブラウザ操作等）を持っていないため、地理院地図上での目視照合は未実施。代わりに、既に個別取得済みの近傍地点（crossCheckWithIndependentPoint）との距離計算による整合性確認を行った。位置が大きく外れていないことは確認できたが、軌道・ホーム直上に乗っているかの目視確認は担当者による地理院地図での確認を推奨する。"
+      }
+    }
+  ]
+}

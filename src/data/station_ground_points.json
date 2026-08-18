@@ -1,0 +1,306 @@
+{
+  "datasetId": "station-ground-reference-points",
+  "description": "対象ルート沿い各駅の代表地表地点と標高（駅入口付近の地表面。ホーム・地下深度ではない）",
+  "acquiredAt": "2026-08-18",
+  "points": [
+    {
+      "id": "nishi-waseda-exit1-ground",
+      "name": "西早稲田駅1番出口",
+      "line": "東京メトロ副都心線",
+      "latitude": 35.709514,
+      "longitude": 139.70953,
+      "featureType": "station_entrance_ground_point",
+      "elevationM": 27.7,
+      "locationSource": {
+        "method": "Googleマップで駅入口を確認後、地理院地図上で入口・歩道位置へ調整",
+        "acquiredAt": "2026-08-18"
+      },
+      "elevationSource": {
+        "publisher": "国土地理院",
+        "title": "地理院地図",
+        "elevationDataset": "DEM1A",
+        "acquiredAt": "2026-08-18",
+        "confidence": "official"
+      },
+      "representationNote": "地表の代表地点の標高であり、ホーム・線路・地下部分の標高ではない。地下ホームの標高や深度をこの値から推測しないこと。",
+      "notes": [
+        "groundElevationMとして保存する（elevationMという名称のみで地下ホーム標高と誤認しないこと）",
+        "位置情報の出典（locationSource）と標高データの出典（elevationSource）は別々に記録する",
+        "避難口・最適出口・バリアフリー経路としての案内には使用しない"
+      ],
+      "platformData": {
+        "platformElevationM": null,
+        "depthBelowGroundM": null,
+        "confidence": "unverified",
+        "verification": {
+          "checkedAt": "2026-08-18",
+          "checkedSources": "東京メトロ公式の駅ページ・構内図、および公開されている関連ページ",
+          "result": "ホームの深度（m）またはホーム標高（m）を示す公式数値は確認できなかった",
+          "notes": [
+            "公式構内図から地上・改札・ホームの階層関係（何階相当か）は確認できるが、階数表記をメートルへ換算しない",
+            "非公式サイトに掲載された概算値はMVPの実測データとして採用しない",
+            "3D表示では「体験用の模式表現」として簡略化し、実際の深度・縮尺ではないことを画面上に明示する",
+            "地表代表地点の標高（elevationM）から地下ホーム標高を逆算・推測しない"
+          ]
+        }
+      },
+      "entranceAccessibility": {
+        "simulationEntrance": "1番出口",
+        "simulationEntranceHasElevator": false,
+        "simulationEntranceHasEscalator": true,
+        "elevatorRoutesElsewhereInStation": [
+          "ホーム池袋寄り～北改札～2番出口",
+          "ホーム渋谷寄り～早大理工方面改札～エレベーター専用口"
+        ],
+        "usageNote": "1番出口は高低差ワープの代表地点として使用してよいが、エレベーター経路として案内しない（1番出口自体にはエレベーターがなく、実際のエレベーター経路は2番出口・早大理工方面改札側の別ルート）",
+        "confidence": "official",
+        "verification": {
+          "checkedAt": "2026-08-18",
+          "checkedSources": "東京メトロ公式（出入口・エレベーター情報）",
+          "notes": [
+            "この情報からアプリ独自のバリアフリールートを生成しない",
+            "エレベーターの稼働を保証しない",
+            "利用前に東京メトロ公式ページで確認するよう画面上で案内する"
+          ]
+        }
+      }
+    },
+    {
+      "id": "higashi-ikebukuro-exit4-ground",
+      "name": "東池袋駅4番出口",
+      "line": "東京メトロ有楽町線",
+      "latitude": 35.725444,
+      "longitude": 139.720245,
+      "featureType": "station_entrance_ground_point",
+      "elevationM": 27.4,
+      "locationSource": {
+        "method": "Googleマップで駅入口を確認後、地理院地図上で入口・歩道位置へ調整",
+        "acquiredAt": "2026-08-18"
+      },
+      "elevationSource": {
+        "publisher": "国土地理院",
+        "title": "地理院地図",
+        "elevationDataset": "DEM1A",
+        "acquiredAt": "2026-08-18",
+        "confidence": "official"
+      },
+      "representationNote": "地表の代表地点の標高であり、ホーム・線路・地下部分の標高ではない。地下ホームの標高や深度をこの値から推測しないこと。",
+      "notes": [
+        "groundElevationMとして保存する（elevationMという名称のみで地下ホーム標高と誤認しないこと）",
+        "位置情報の出典（locationSource）と標高データの出典（elevationSource）は別々に記録する",
+        "避難口・最適出口・バリアフリー経路としての案内には使用しない"
+      ],
+      "platformData": {
+        "platformElevationM": null,
+        "depthBelowGroundM": null,
+        "confidence": "unverified",
+        "verification": {
+          "checkedAt": "2026-08-18",
+          "checkedSources": "東京メトロ公式の駅ページ・構内図、および公開されている関連ページ",
+          "result": "ホームの深度（m）またはホーム標高（m）を示す公式数値は確認できなかった",
+          "notes": [
+            "公式構内図から地上・改札・ホームの階層関係（何階相当か）は確認できるが、階数表記をメートルへ換算しない",
+            "非公式サイトに掲載された概算値はMVPの実測データとして採用しない",
+            "3D表示では「体験用の模式表現」として簡略化し、実際の深度・縮尺ではないことを画面上に明示する",
+            "地表代表地点の標高（elevationM）から地下ホーム標高を逆算・推測しない"
+          ]
+        }
+      },
+      "entranceAccessibility": {
+        "simulationEntrance": "4番出口",
+        "simulationEntranceHasElevator": true,
+        "simulationEntranceHasUpEscalator": true,
+        "elevatorRoute": [
+          "ホーム新木場寄り",
+          "雑司が谷方面改札",
+          "4番出口"
+        ],
+        "usageNote": "4番出口は、都電・東池袋四丁目停留場から地下鉄へ移る代表地点として使用する。代表出口自体がエレベーター経路と一致する",
+        "confidence": "official",
+        "verification": {
+          "checkedAt": "2026-08-18",
+          "checkedSources": "東京メトロ公式（出入口・エレベーター情報）",
+          "notes": [
+            "この情報からアプリ独自のバリアフリールートを生成しない",
+            "エレベーターの稼働を保証しない",
+            "利用前に東京メトロ公式ページで確認するよう画面上で案内する"
+          ]
+        }
+      }
+    },
+    {
+      "id": "otsuka-north-exit-ground",
+      "name": "JR大塚駅北口",
+      "line": "JR山手線",
+      "latitude": 35.732064,
+      "longitude": 139.728491,
+      "featureType": "station_entrance_ground_point",
+      "elevationM": 17.9,
+      "locationSource": {
+        "method": "Googleマップで駅入口を確認後、地理院地図上で入口・歩道位置へ調整",
+        "acquiredAt": "2026-08-18"
+      },
+      "elevationSource": {
+        "publisher": "国土地理院",
+        "title": "地理院地図",
+        "elevationDataset": "DEM1A",
+        "acquiredAt": "2026-08-18",
+        "confidence": "official"
+      },
+      "representationNote": "地表の代表地点の標高であり、ホーム・線路・地下部分の標高ではない。地下ホームの標高や深度をこの値から推測しないこと。",
+      "notes": [
+        "groundElevationMとして保存する（elevationMという名称のみで地下ホーム標高と誤認しないこと）",
+        "位置情報の出典（locationSource）と標高データの出典（elevationSource）は別々に記録する",
+        "避難口・最適出口・バリアフリー経路としての案内には使用しない"
+      ],
+      "platformData": {
+        "departurePlatform": 1,
+        "line": "山手線内回り",
+        "direction": "池袋・新宿方面",
+        "levelType": "elevated",
+        "stationFloorRepresentation": "2F相当",
+        "platformElevationM": null,
+        "heightAboveGroundM": null,
+        "confidence": "unverified",
+        "verification": {
+          "checkedAt": "2026-08-18",
+          "checkedSources": "JR東日本 大塚駅「駅構内図・バリアフリー情報」",
+          "notes": [
+            "階数表記（2F相当等）から高さをメートル換算しない",
+            "地表標高（elevationM）からホーム標高を推測しない",
+            "高架の高さ・ホーム標高はconfidence: unverifiedのまま。MVPで高さ表現が必要な場合は「体験用の模式表現」とし、実際の高さ・縮尺ではないことを画面に明示する"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shinjuku-sanchome-isetan-corner-ground",
+      "name": "新宿三丁目駅・伊勢丹角",
+      "line": "東京メトロ丸ノ内線・副都心線",
+      "latitude": 35.691003,
+      "longitude": 139.704781,
+      "featureType": "station_entrance_ground_point",
+      "elevationM": 36.8,
+      "locationSource": {
+        "method": "Googleマップで駅入口を確認後、地理院地図上で入口・歩道位置へ調整",
+        "acquiredAt": "2026-08-18"
+      },
+      "elevationSource": {
+        "publisher": "国土地理院",
+        "title": "地理院地図",
+        "elevationDataset": "DEM1A",
+        "acquiredAt": "2026-08-18",
+        "confidence": "official"
+      },
+      "representationNote": "地表の代表地点の標高であり、ホーム・線路・地下部分の標高ではない。地下ホームの標高や深度をこの値から推測しないこと。",
+      "notes": [
+        "groundElevationMとして保存する（elevationMという名称のみで地下ホーム標高と誤認しないこと）",
+        "位置情報の出典（locationSource）と標高データの出典（elevationSource）は別々に記録する",
+        "避難口・最適出口・バリアフリー経路としての案内には使用しない"
+      ],
+      "platformData": {
+        "platformElevationM": null,
+        "depthBelowGroundM": null,
+        "confidence": "unverified",
+        "verification": {
+          "checkedAt": "2026-08-18",
+          "checkedSources": "東京メトロ公式の駅ページ・構内図、および公開されている関連ページ",
+          "result": "ホームの深度（m）またはホーム標高（m）を示す公式数値は確認できなかった",
+          "notes": [
+            "公式構内図から地上・改札・ホームの階層関係（何階相当か）は確認できるが、階数表記をメートルへ換算しない",
+            "非公式サイトに掲載された概算値はMVPの実測データとして採用しない",
+            "3D表示では「体験用の模式表現」として簡略化し、実際の深度・縮尺ではないことを画面上に明示する",
+            "地表代表地点の標高（elevationM）から地下ホーム標高を逆算・推測しない"
+          ]
+        }
+      },
+      "entranceAccessibility": {
+        "cityLandmarkPoint": "伊勢丹角・B4出口付近",
+        "cityLandmarkHasElevator": true,
+        "cityLandmarkElevatorServes": "丸ノ内線側",
+        "cityLandmarkElevatorHours": "6:00〜23:00",
+        "fukutoshinLineElevatorRoute": [
+          "副都心線ホーム中央",
+          "新宿三丁目交差点方面改札",
+          "E1出口"
+        ],
+        "fukutoshinLineElevatorRepresentativeExit": "E1",
+        "usageNote": [
+          "伊勢丹B4を、副都心線ホームから直接つながるエレベーター出口として表示しない（伊勢丹角のエレベーターは丸ノ内線側であり、副都心線側の代表エレベーター出口はE1）",
+          "伊勢丹角は街の代表地点（ランドマーク）としては残してよい"
+        ],
+        "confidence": "official",
+        "verification": {
+          "checkedAt": "2026-08-18",
+          "checkedSources": "東京メトロ公式（出入口・エレベーター情報）",
+          "notes": [
+            "この情報からアプリ独自のバリアフリールートを生成しない",
+            "エレベーターの稼働を保証しない",
+            "利用前に東京メトロ公式ページで確認するよう画面上で案内する"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shinjuku-station-yamanote-platform",
+      "name": "新宿駅（山手線ホーム）",
+      "line": "JR山手線",
+      "latitude": null,
+      "longitude": null,
+      "featureType": "station_platform_reference",
+      "elevationM": null,
+      "groundPointStatus": "地表代表地点（緯度経度・地表標高）は本データセットではまだ取得していない。大塚駅（otsuka-north-exit-ground）とは異なり、地理院地図での地表標高取得は未実施",
+      "platformData": {
+        "arrivalPlatform": 14,
+        "line": "山手線内回り",
+        "directionAfterArrival": "渋谷・品川方面",
+        "levelType": "surface",
+        "stationFloorRepresentation": "1F",
+        "platformElevationM": null,
+        "heightAboveGroundM": null,
+        "confidence": "unverified",
+        "adjacentPlatforms": [
+          {
+            "number": 13,
+            "line": "中央・総武線各駅停車",
+            "direction": "御茶ノ水・千葉方面"
+          },
+          {
+            "number": 14,
+            "line": "山手線内回り",
+            "direction": "渋谷・品川方面"
+          },
+          {
+            "number": 15,
+            "line": "山手線外回り",
+            "direction": "池袋・上野方面"
+          },
+          {
+            "number": 16,
+            "line": "中央・総武線各駅停車",
+            "direction": "三鷹方面"
+          }
+        ],
+        "verification": {
+          "checkedAt": "2026-08-18",
+          "checkedSources": "JR東日本 新宿駅「駅構内図・バリアフリー情報」",
+          "notes": [
+            "階数表記（2F相当等）から高さをメートル換算しない",
+            "地表標高（elevationM）からホーム標高を推測しない",
+            "高架の高さ・ホーム標高はconfidence: unverifiedのまま。MVPで高さ表現が必要な場合は「体験用の模式表現」とし、実際の高さ・縮尺ではないことを画面に明示する"
+          ]
+        }
+      },
+      "notes": [
+        "避難口・最適出口・バリアフリー経路としての案内には使用しない"
+      ]
+    }
+  ],
+  "routeSegmentNotes": [
+    {
+      "segment": "JR大塚駅 → JR新宿駅（山手線、コースA）",
+      "checkedAt": "2026-08-18",
+      "note": "大塚駅は高架（levelType: elevated）、新宿駅の山手線ホームは地上（levelType: surface）として表現する。大塚駅から新宿駅まで区間全体をずっと高架として描かない。実際の山手線は区間によって高架・地上が切り替わる。"
+    }
+  ]
+}

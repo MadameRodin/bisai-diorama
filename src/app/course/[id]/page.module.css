@@ -1,0 +1,90 @@
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+.backLink {
+  display: inline-block;
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+
+.title {
+  margin-top: 1rem;
+  font-size: 1.4rem;
+}
+
+.metaTable {
+  margin-top: 1rem;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.metaTable th,
+.metaTable td {
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--card-border);
+  vertical-align: top;
+}
+
+.metaTable th {
+  width: 8rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.noticeBox {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.placeholderBox {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border: 1px dashed var(--card-border);
+  border-radius: 12px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.routeTable {
+  margin-top: 1rem;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.routeTable caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.routeTable th,
+.routeTable td {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--card-border);
+  text-align: right;
+}
+
+.routeTable th:first-child,
+.routeTable td:first-child {
+  text-align: left;
+}
+
+.confidenceBadge {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: #e3f2e9;
+  color: #1d5f4a;
+}

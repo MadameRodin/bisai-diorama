@@ -1,68 +1,51 @@
-import Image from "next/image";
+import Link from "next/link";
 import styles from "./page.module.css";
+import { courses } from "@/data/courses";
 
 export default function Home() {
   return (
     <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+      <main>
+        <h1 className={styles.title}>備災ジオラマ</h1>
+        <p className={styles.lead}>
+          逃げるときに開くのではなく、逃げる必要がない日に歩いて考える、東京の備災ジオラマ。
+          クイズ・採点・恐怖をあおる演出はしません。ログイン不要、位置情報や行動履歴は取得しません。
+        </p>
+
+        <div className={styles.noticeBox} role="note">
+          これは平時の学習・気づきのためのコンテンツです。実際の災害発生時は、
+          気象庁・自治体・防災行政無線など公的機関の最新情報に従ってください。
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+        <h2 style={{ marginTop: "2rem", fontSize: "1.15rem" }}>コースを選ぶ</h2>
+        <ul className={styles.courseList}>
+          {courses.map((course) => (
+            <li key={course.id}>
+              <Link
+                href={`/course/${course.id}`}
+                className={`${styles.courseCard} tap-target`}
+              >
+                <div className={styles.courseName}>{course.name}</div>
+                <div className={styles.courseMeta}>
+                  <span className={styles.badge}>{course.kind}</span>
+                  <span className={styles.badge}>{course.heightTransition}</span>
+                  <span
+                    className={`${styles.badge} ${
+                      course.hasConnectedRouteData ? styles.badgeReady : styles.badgePending
+                    }`}
+                  >
+                    {course.hasConnectedRouteData ? "経路データあり（仮）" : "経路データ未取得"}
+                  </span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <p className={styles.footerNote}>
+          実装フェーズ0の対象範囲：豊島区・新宿区・文京区の一部／神田川・東京さくらトラム沿線。
+          MVPの実装優先順位は「claude/備災ジオラマ_チーム共有サマリー.md」§11・§12を参照してください。
+        </p>
       </main>
     </div>
   );

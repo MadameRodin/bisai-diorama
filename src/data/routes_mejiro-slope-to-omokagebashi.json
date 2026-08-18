@@ -1,0 +1,103 @@
+{
+  "routeId": "mejiro-slope-to-omokagebashi",
+  "name": "目白通り坂上 → 面影橋停留場",
+  "direction": "坂上から面影橋へ下る",
+  "purpose": "坂道の高低差を3D・断面図・ピアノ音で体験する",
+  "totalDistanceM": 567.6,
+  "totalElevationChangeM": 21.0,
+  "routePoints": [
+    {
+      "sequence": 1,
+      "label": "目白通り坂上",
+      "latitude": 35.718081,
+      "longitude": 139.715197,
+      "elevationM": 30.3,
+      "level": "surface",
+      "distanceM": 0.0,
+      "confidence": "official",
+      "sourceIds": [
+        "gsi-maps-dem1a"
+      ]
+    },
+    {
+      "sequence": 2,
+      "label": "坂道上部",
+      "latitude": 35.717268,
+      "longitude": 139.715126,
+      "elevationM": 24.0,
+      "level": "surface",
+      "distanceM": 90.6,
+      "confidence": "official",
+      "sourceIds": [
+        "gsi-maps-dem1a"
+      ]
+    },
+    {
+      "sequence": 3,
+      "label": "坂道中腹",
+      "latitude": 35.715954,
+      "longitude": 139.71503,
+      "elevationM": 12.0,
+      "level": "surface",
+      "distanceM": 237.0,
+      "confidence": "official",
+      "sourceIds": [
+        "gsi-maps-dem1a"
+      ]
+    },
+    {
+      "sequence": 4,
+      "label": "坂道下部",
+      "latitude": 35.71489,
+      "longitude": 139.714748,
+      "elevationM": 9.6,
+      "level": "surface",
+      "distanceM": 358.0,
+      "confidence": "official",
+      "sourceIds": [
+        "gsi-maps-dem1a"
+      ]
+    },
+    {
+      "sequence": 5,
+      "label": "面影橋北側",
+      "latitude": 35.714754,
+      "longitude": 139.714555,
+      "elevationM": 9.4,
+      "level": "surface",
+      "distanceM": 381.1,
+      "confidence": "official",
+      "sourceIds": [
+        "gsi-maps-dem1a"
+      ]
+    },
+    {
+      "sequence": 6,
+      "label": "面影橋停留場",
+      "latitude": 35.713098,
+      "longitude": 139.714229,
+      "elevationM": 9.3,
+      "level": "surface",
+      "distanceM": 567.6,
+      "confidence": "official",
+      "sourceIds": [
+        "gsi-maps-dem1a"
+      ]
+    }
+  ],
+  "source": {
+    "id": "gsi-maps-dem1a",
+    "publisher": "国土地理院",
+    "title": "地理院地図",
+    "elevationDataset": "DEM1A",
+    "acquiredAt": "2026-08-18",
+    "confidence": "official"
+  },
+  "notes": [
+    "地理院地図から取得した地表標高であり、現地測量値ではない",
+    "地点間の標高は線形補間してよい（補間区間は体験用の模式表現として扱う）",
+    "元データの6地点（routePoints）は変更しない",
+    "音程は補間後の標高に連動させる",
+    "実際の歩行可能性や安全性を保証するルートとして表示しない"
+  ]
+}
