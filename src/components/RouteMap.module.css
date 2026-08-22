@@ -1,0 +1,166 @@
+.mapWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.mapContainer {
+  width: 100%;
+  height: 62vh;
+  min-height: 340px;
+  max-height: 620px;
+  /* 【2026-08-22追記（31回目改修）】すみれさんの4ページ比較フィードバックに沿い、地図の角丸を
+     4ページ共通の「共通MapFrame」仕様（12px）に統一した（従来は14px）。 */
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.lineOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  border-radius: 12px;
+  /* 【2026-08-21追記（21回目改修）】z-indexを明示し、globals.cssの.maplibregl-marker（z-index: 5）が
+     このSVGオーバーレイより確実に手前（上）に来るようにする（「駅の橙を一番上に」対応）。 */
+  z-index: 1;
+}
+
+.resetButton {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .mapContainer {
+    height: 68vh;
+    min-height: 420px;
+  }
+}
+
+.legendStack {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.legend {
+  padding: 0.45rem 0.6rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  width: 180px;
+}
+
+.hazardSwatches {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hazardSwatchRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.hazardSwatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.legendGradient {
+  height: 10px;
+  border-radius: 999px;
+}
+
+.legendLabels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.25rem;
+  font-size: 0.62rem;
+  color: var(--muted);
+}
+
+.legendCaption {
+  margin: 0.3rem 0 0;
+  font-size: 0.68rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/*
+ * 「駅の階層図」オーバーレイ（12回目改修で追加）。
+ * 地図のPopup／SVGオーバーレイの内部ではなく、ビューポート基準のposition: fixedで
+ * 画面全体を覆う独立したオーバーレイとして表示する。.mapWrapper・.mapContainerの
+ * overflow: hiddenで吹き出しが見切れる問題と、地図に重ねたSVGオーバーレイ（鉄道路線・
+ * 徒歩ルート）がPopupより手前に描画されて文字が隠れる問題の、両方を回避するための変更
+ * （すみれさんの実機確認によるフィードバック）。
+ */
+.stationOverlayBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 16, 8, 0.45);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.stationOverlayPanel {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 82vh;
+  overflow-y: auto;
+  background: var(--card-bg, #ffffff);
+  border-radius: 16px 16px 0 0;
+  padding: 1.1rem 1.1rem 1.4rem;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+}
+
+@media (min-width: 640px) {
+  .stationOverlayBackdrop {
+    align-items: center;
+  }
+
+  .stationOverlayPanel {
+    /* 15回目改修：池袋駅の事業者選択画面（電車の顔4つを横並びで表示）が480pxだと窮屈なため、
+       広い画面ではパネル自体も少し広げる。階層図（縦のリスト）を使う他の駅には影響しない幅。 */
+    max-width: 640px;
+    border-radius: 16px;
+    max-height: 78vh;
+  }
+}
+
+.stationOverlayClose {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.95);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}

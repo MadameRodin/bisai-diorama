@@ -1,0 +1,50 @@
+/* RouteMap.module.cssの.stationOverlay*（12回目改修の「駅の階層図」オーバーレイ）と
+   同じ見た目・配置方針を、汎用オーバーレイとして流用している（2026-08-21追加）。 */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 16, 8, 0.45);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.panel {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 82vh;
+  overflow-y: auto;
+  background: var(--card-bg, #ffffff);
+  border-radius: 16px 16px 0 0;
+  padding: 1.1rem 1.1rem 1.4rem;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+}
+
+@media (min-width: 640px) {
+  .backdrop {
+    align-items: center;
+  }
+
+  .panel {
+    max-width: 640px;
+    border-radius: 16px;
+    max-height: 78vh;
+  }
+}
+
+.close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.95);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}

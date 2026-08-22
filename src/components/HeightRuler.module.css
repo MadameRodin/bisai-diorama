@@ -1,0 +1,144 @@
+.wrapper {
+  padding: 0.95rem 1rem 1.05rem;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid var(--card-border);
+}
+
+.heading {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.lead {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.list {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.barTrack {
+  flex: 0 0 auto;
+  width: 96px;
+  height: 10px;
+  border-radius: 999px;
+  background: #eee9db;
+  overflow: hidden;
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.itemText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+}
+
+.meters {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.label {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+@media (min-width: 480px) {
+  .item {
+    gap: 0.9rem;
+  }
+
+  .barTrack {
+    width: 140px;
+  }
+}
+
+/* ---- コンパクト表示（断面図の隣に置く縦向きの物差し。2026-08-21追加） ---- */
+
+.compactWrapper {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  justify-items: center;
+  gap: 0.4rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.compactTop {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.compactBars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 190px;
+  width: 100%;
+}
+
+.compactBarTrack {
+  display: flex;
+  align-items: flex-end;
+  width: 22px;
+  height: 100%;
+  border-radius: 999px;
+  background: #eee9db;
+  overflow: hidden;
+}
+
+.compactBarRoute {
+  display: block;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--warn-border);
+}
+
+/*
+ * 【2026-08-21追記（22回目改修）】「山手線車両1両分」の単一バーに代えて、都バスの高さ（約3m）
+ * 単位で積み上げた棒を並べる表現に変更した（.busStack／.busUnit）。track自体の背景・overflow
+ * は積み上げた棒どうしの隙間を見せるために解除している。
+ */
+.busStack {
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: 2px;
+  background: none;
+  overflow: visible;
+}
+
+.busUnit {
+  display: block;
+  width: 100%;
+  min-height: 4px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.compactCaption {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.3;
+}

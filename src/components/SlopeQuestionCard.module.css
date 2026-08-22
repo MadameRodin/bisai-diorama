@@ -1,0 +1,63 @@
+.card {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.95rem 1rem 1.05rem;
+  border-radius: 12px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+}
+
+.title {
+  font-size: 1rem;
+}
+
+.body {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.button {
+  justify-self: start;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.expanded {
+  display: grid;
+  gap: 0.4rem;
+}
+
+/* 【2026-08-22追記（29回目・つづき）】すみれさんのご指示「中点でなく☑にしてほしい（徒歩・都電・
+   バス共通）」に沿い、既定の中点（・）ではなくチェックボックス（☑）を先頭に表示する形に変更した。 */
+.checkList {
+  margin: 0;
+  padding-left: 0;
+  font-size: 0.85rem;
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.checkList li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.checkList li::before {
+  content: "☑";
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}

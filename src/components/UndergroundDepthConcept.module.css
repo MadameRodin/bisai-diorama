@@ -1,0 +1,65 @@
+.wrapper {
+  position: relative;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+  background: #efe6d3;
+}
+
+.cards {
+  margin-top: 0.75rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+
+.card {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  background: #f7f5ee;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.card p {
+  margin-top: 0.3rem;
+}
+
+.card p:first-of-type {
+  margin-top: 0;
+}
+
+.cardTitle {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.disclosure {
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.disclosureLead {
+  margin-bottom: 0.35rem;
+}
+
+.disclosureList {
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+/* PCでは3枚のカードを横並びにする */
+@media (min-width: 640px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

@@ -1,0 +1,168 @@
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 4rem;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.pageTitle {
+  font-size: 1.5rem;
+}
+
+.pageLead {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.blockHeading {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.sectionLead {
+  margin-top: 0.3rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.statusSection {
+  margin-top: 1.6rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: white;
+}
+
+.featureList {
+  margin-top: 0.6rem;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.featureItem {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+  border-top: 1px solid #f0ece0;
+  flex-wrap: wrap;
+}
+
+.featureItem:first-child {
+  border-top: none;
+}
+
+.featureLabel {
+  font-size: 0.85rem;
+}
+
+.featureRight {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.featureNote {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.mapSection {
+  margin-top: 1.75rem;
+  width: 100%;
+  /* 【2026-08-22追記（31回目改修）】4ページ共通の「地図の直下に16pxの余白」方針に合わせた。 */
+  margin-bottom: 1rem;
+}
+
+/*
+ * 【2026-08-22追記（32回目改修）】地図の直後「選んだ駅の詳細」。すみれさんのご指摘「駅を選ぶと
+ * でるカードは、地図の下に表示してほしい」に対応し、旧「選んだ駅の概要」（駅名・事業者チップ
+ * だけの簡易版、31回目改修）を廃止して、モーダルの中身と同じ`StationLayerPopoverContent`
+ * （事業者選択・「もし、この駅で」の実際のシナリオ選択まで含む）をそのまま表示する箱に変更した。
+ * 中身の余白・書体は`StationOperatorExplorer.module.css`／`StationLayerPopover.module.css`側が
+ * 持つため、ここでは外枠（白背景・薄い枠・12px角丸）だけを提供する。
+ */
+.detailSection {
+  margin-top: 1.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: white;
+}
+
+.detailEmpty {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.sampleBlock {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.sampleHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.sampleTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.sampleNote {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.moshiSection {
+  margin-top: 1.75rem;
+  padding: 0.9rem 1rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: #f4f1e7;
+}
+
+.moshiList {
+  margin-top: 0.6rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.4rem;
+  list-style: none;
+}
+
+.moshiItem {
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  background: white;
+  font-size: 0.86rem;
+  border: 1px solid var(--card-border);
+}
+
+.moshiGuidance {
+  margin-top: 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+@media (min-width: 560px) {
+  .moshiList {
+    grid-template-columns: 1fr 1fr;
+  }
+}

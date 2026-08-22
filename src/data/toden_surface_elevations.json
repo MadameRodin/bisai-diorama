@@ -1,0 +1,101 @@
+{
+  "datasetTitle": "都電荒川線 早稲田〜鬼子母神前・地表標高",
+  "checkedAt": "2026-08-22",
+  "coordinateSource": "Google Maps（手動確認）",
+  "elevationProvider": "国土地理院・標高取得プログラム",
+  "elevationApi": "https://cyberjapandata2.gsi.go.jp/general/dem/scripts/getelevation.php",
+  "verticalDatumNote": "国土地理院APIが返す地表標高。軌道面・ホーム面の測量値ではない。",
+  "points": [
+    {
+      "id": "sa30-waseda-common",
+      "name": "早稲田",
+      "stopCode": "SA30",
+      "pointType": "tram_stop",
+      "direction": "到着・出発共通",
+      "directions": ["早稲田方面の到着", "三ノ輪橋方面への出発"],
+      "latitude": 35.71178941160445,
+      "longitude": 139.7191782,
+      "groundElevationM": 7.9,
+      "elevationSource": "1m（レーザ）",
+      "note": "終点。同一の乗降地点を到着・出発に使用。"
+    },
+    {
+      "id": "sa29-omokagebashi-waseda",
+      "name": "面影橋",
+      "stopCode": "SA29",
+      "pointType": "tram_stop",
+      "direction": "早稲田方面",
+      "latitude": 35.712936785497796,
+      "longitude": 139.71459738713688,
+      "groundElevationM": 9.0,
+      "elevationSource": "1m（レーザ）"
+    },
+    {
+      "id": "sa29-omokagebashi-minowabashi",
+      "name": "面影橋",
+      "stopCode": "SA29",
+      "pointType": "tram_stop",
+      "direction": "三ノ輪橋方面",
+      "latitude": 35.7132121570788,
+      "longitude": 139.713885379085,
+      "groundElevationM": 9.2,
+      "elevationSource": "1m（レーザ）"
+    },
+    {
+      "id": "takadobashi-curve",
+      "name": "高戸橋カーブ",
+      "stopCode": null,
+      "pointType": "route_control_point",
+      "direction": "上下線共通",
+      "latitude": 35.714388949200426,
+      "longitude": 139.71167281736766,
+      "groundElevationM": 11.1,
+      "elevationSource": "1m（レーザ）",
+      "note": "都電経路の形状・高低差表現に使う手動取得ポイント。"
+    },
+    {
+      "id": "sa28-gakushuinshita-waseda",
+      "name": "学習院下",
+      "stopCode": "SA28",
+      "pointType": "tram_stop",
+      "direction": "早稲田方面",
+      "latitude": 35.71626621014646,
+      "longitude": 139.712511,
+      "groundElevationM": 12.2,
+      "elevationSource": "1m（レーザ）"
+    },
+    {
+      "id": "sa28-gakushuinshita-minowabashi",
+      "name": "学習院下",
+      "stopCode": "SA28",
+      "pointType": "tram_stop",
+      "direction": "三ノ輪橋方面",
+      "latitude": 35.71661029126084,
+      "longitude": 139.712599,
+      "groundElevationM": 12.8,
+      "elevationSource": "1m（レーザ）"
+    },
+    {
+      "id": "sa27-kishibojinmae-waseda",
+      "name": "鬼子母神前",
+      "stopCode": "SA27",
+      "pointType": "tram_stop",
+      "direction": "早稲田方面",
+      "latitude": 35.720012791468704,
+      "longitude": 139.714753,
+      "groundElevationM": 27.2,
+      "elevationSource": "1m（レーザ）"
+    },
+    {
+      "id": "sa27-kishibojinmae-minowabashi",
+      "name": "鬼子母神前",
+      "stopCode": "SA27",
+      "pointType": "tram_stop",
+      "direction": "三ノ輪橋方面",
+      "latitude": 35.72007594273924,
+      "longitude": 139.714673,
+      "groundElevationM": 27.2,
+      "elevationSource": "1m（レーザ）"
+    }
+  ]
+}

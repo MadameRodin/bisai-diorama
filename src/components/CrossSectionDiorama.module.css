@@ -1,0 +1,16 @@
+.wrapper {
+  position: relative;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+}
+
+.note {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}

@@ -1,12 +1,14 @@
 {
-  "name": "bisai-diorama",
+  "name": "bisai-sanpo",
   "version": "0.1.0",
   "private": true,
+  "description": "備災散歩―覗ける地図めぐり：もしもの前に、身近な街を散歩して覗いて確認して考えておくためのサービス（旧称：備災ジオラマ）。",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "generate-contours": "node scripts/generate_contours.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.8",
@@ -24,6 +26,8 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.3.1",
+    "marchingsquares": "^1.3.3",
+    "pngjs": "^7.0.0",
     "typescript": "^5"
   }
 }

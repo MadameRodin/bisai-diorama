@@ -1,0 +1,53 @@
+.wrapper {
+  margin-top: 0.9rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: white;
+}
+
+.masterRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.switchLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.switchLabel input {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.detailsButton {
+  flex-shrink: 0;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: #f7f5ee;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.detailsBody {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #f0ece0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.intro {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}

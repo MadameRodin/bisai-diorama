@@ -1,0 +1,181 @@
+.wrapper {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.countRow {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.emptyMapNotice {
+  padding: 0.85rem 0.95rem;
+  border-radius: 12px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  display: grid;
+  gap: 0.5rem;
+}
+
+.emptyMapText {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.emptyMapLink {
+  justify-self: start;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #a6440c;
+}
+
+.filterGroup {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.filterLegend {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 0;
+  margin-bottom: 0.4rem;
+}
+
+.filterPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filterPillLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: white;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.filterPillLabel input {
+  width: 15px;
+  height: 15px;
+}
+
+.filterPillLabel[data-checked="true"] {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+.filterPillLabel[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.emptyListItem {
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: white;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.listItem {
+  padding: 0.75rem 0.85rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: white;
+}
+
+.listItemHeader {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+}
+
+.listItemTitle {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.listItemStatus {
+  flex-shrink: 0;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: #eee;
+  color: var(--muted);
+}
+
+.listItemStatus[data-status="active"] {
+  background: #fff4e5;
+  color: #a6440c;
+}
+
+.listItemStatus[data-status="preparation"] {
+  background: #eef3ee;
+  color: var(--accent);
+}
+
+.listItemMeta {
+  margin: 0.3rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.listItemDetail {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid #f0ece0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.detailMeta {
+  margin: 0;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+}
+
+.detailMeta dt {
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.detailMeta dd {
+  margin: 0.1rem 0 0;
+}
+
+.sourceLink {
+  justify-self: start;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+}

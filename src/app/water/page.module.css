@@ -1,0 +1,285 @@
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 4rem;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.pageTitle {
+  font-size: 1.5rem;
+}
+
+.pageLead {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.blockHeading {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.sectionLead {
+  margin-top: 0.3rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.sampleBlock {
+  margin-top: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sampleHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.sampleTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.mapSection {
+  width: 100%;
+  /* 【2026-08-22追記（31回目改修）】4ページ共通の「地図の直下に16pxの余白」方針に合わせた。 */
+  margin-bottom: 1rem;
+}
+
+/*
+ * 【2026-08-22追記（34回目改修）】地上/地下の水の道 切替（すみれさんのご依頼「水を学ぶに新たな
+ * 視点と体験を追加したい」に対応）。ページ全体で使われている「選択中＝濃い緑背景＋白文字、
+ * 未選択＝白背景＋薄い枠」の選択UIグラマー（LineModeToggle.module.cssと同じ配色）をそのまま踏襲。
+ */
+.modeToggle {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.modeButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: white;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.modeButton[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+/*
+ * 【2026-08-22追記（31回目改修）】地図直下の注記（「概念表現」ラベル＋説明）。
+ * 以前は見出し横のバッジだけだったものを、地図の下の注記としてここに移した。
+ */
+.mapAnnotation {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.mapAnnotationText {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  flex: 1 1 220px;
+}
+
+.selectedRiverLine {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+/* 【2026-08-22追記（31回目改修）】共通の「もし、ここで」カード（MoshiCard）の外側余白。 */
+.moshiWrapper {
+  margin-top: 1.75rem;
+}
+
+/* 【2026-08-22追記（34回目改修）】もし、ここでカード内の外部リンク3件（指示書§7）。 */
+.moshiLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.moshiLink {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.selectionControls {
+  display: flex;
+}
+
+.resetButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1.5px solid #17644e;
+  background: white;
+  color: #17644e;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.previewSection {
+  margin-top: 0.4rem;
+}
+
+.previewHeading {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.previewGrid {
+  margin-top: 0.6rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.previewTile {
+  padding: 0.75rem 0.6rem;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: white;
+  text-align: center;
+}
+
+.previewIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: #eaf2f6;
+  font-size: 1.1rem;
+  color: #2f6f95;
+}
+
+.previewTitle {
+  margin: 0.5rem 0 0.15rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.previewBody {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+@media (max-width: 420px) {
+  .previewGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cardList {
+  margin-top: 0.4rem;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: white;
+}
+
+.cardItem {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+  border-top: 1px solid #f0ece0;
+  flex-wrap: wrap;
+}
+
+.cardItem:first-child {
+  border-top: none;
+}
+
+.cardLabel {
+  font-size: 0.85rem;
+}
+
+.cardRight {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.cardNote {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.facilitySection {
+  margin-top: 1.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: white;
+}
+
+.facilityList {
+  margin-top: 0.6rem;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.facilityItem {
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+  background: #f7f5ee;
+}
+
+.facilityName {
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin: 0 0 0.15rem;
+}
+
+.facilityNote {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: 0 0 0.1rem;
+}
+
+.facilityConfidence {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-style: italic;
+  margin: 0.2rem 0 0;
+}

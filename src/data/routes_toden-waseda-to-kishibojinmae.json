@@ -1,0 +1,90 @@
+{
+  "routeId": "toden-waseda-to-kishibojinmae",
+  "name": "都電荒川線　早稲田停留場 → 鬼子母神前停留場",
+  "direction": "早稲田停留場から鬼子母神前停留場へ（三ノ輪橋方面）",
+  "purpose": "都電荒川線の停留場間の高低差を、断面図・音で体験する",
+  "totalDistanceM": 1431.4,
+  "totalElevationChangeM": 19.3,
+  "routePoints": [
+    {
+      "sequence": 1,
+      "label": "早稲田停留場",
+      "latitude": 35.71178941160445,
+      "longitude": 139.7191782,
+      "elevationM": 7.9,
+      "level": "surface",
+      "distanceM": 0.0,
+      "confidence": "estimated",
+      "sourceIds": [
+        "toden-surface-elevations-2026-08-22"
+      ]
+    },
+    {
+      "sequence": 2,
+      "label": "面影橋停留場",
+      "latitude": 35.7132121570788,
+      "longitude": 139.713885379085,
+      "elevationM": 9.2,
+      "level": "surface",
+      "distanceM": 503.4,
+      "confidence": "estimated",
+      "sourceIds": [
+        "toden-surface-elevations-2026-08-22"
+      ]
+    },
+    {
+      "sequence": 3,
+      "label": "高戸橋カーブ",
+      "latitude": 35.714388949200426,
+      "longitude": 139.71167281736766,
+      "elevationM": 11.1,
+      "level": "surface",
+      "distanceM": 742.2,
+      "confidence": "estimated",
+      "sourceIds": [
+        "toden-surface-elevations-2026-08-22"
+      ]
+    },
+    {
+      "sequence": 4,
+      "label": "学習院下停留場",
+      "latitude": 35.71661029126084,
+      "longitude": 139.712599,
+      "elevationM": 12.8,
+      "level": "surface",
+      "distanceM": 1002.9,
+      "confidence": "estimated",
+      "sourceIds": [
+        "toden-surface-elevations-2026-08-22"
+      ]
+    },
+    {
+      "sequence": 5,
+      "label": "鬼子母神前停留場",
+      "latitude": 35.72007594273924,
+      "longitude": 139.714673,
+      "elevationM": 27.2,
+      "level": "surface",
+      "distanceM": 1431.4,
+      "confidence": "estimated",
+      "sourceIds": [
+        "toden-surface-elevations-2026-08-22"
+      ]
+    }
+  ],
+  "source": {
+    "id": "toden-surface-elevations-2026-08-22",
+    "publisher": "国土地理院（標高取得プログラム）／すみれさんによるGoogle Maps座標確認",
+    "title": "都電荒川線 早稲田〜鬼子母神前・地表標高",
+    "elevationDataset": "国土地理院 標高取得プログラム（getelevation.php）",
+    "acquiredAt": "2026-08-22",
+    "confidence": "estimated"
+  },
+  "notes": [
+    "標高は国土地理院の標高取得プログラム（地表標高）による値。軌道面・ホーム面の測量値ではない（元データのverticalDatumNoteのとおり）",
+    "座標はすみれさんがGoogle Mapsで手動確認した地点（公式の測量座標ではないため確からしさは「estimated」）",
+    "距離（distanceM）は、確認済み5地点間を直線で結んだ距離の累積であり、実際の軌道の曲線に沿った距離ではない（区間ごとの近似値）",
+    "面影橋・学習院下・鬼子母神前はそれぞれ到着方向（早稲田方面）・出発方向（三ノ輪橋方面）の2点が確認されているが、この区間（早稲田→鬼子母神前）の進行方向に合う「三ノ輪橋方面」側の点を採用した。もう一方の点は元データ（toden_surface_elevations.json）にそのまま残している",
+    "地点間の標高は線形補間してよい（補間区間は体験用の模式表現として扱う。徒歩ルートと同じ方針）"
+  ]
+}

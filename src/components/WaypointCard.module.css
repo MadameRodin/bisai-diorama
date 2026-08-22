@@ -1,0 +1,48 @@
+.card {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-top: 0.9rem;
+  padding: 0.85rem;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: white;
+}
+
+.guideImage {
+  flex-shrink: 0;
+  border-radius: 8px;
+  object-fit: contain;
+  background: #f4f1e8;
+}
+
+.textArea {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.message {
+  margin-top: 0.2rem;
+  font-size: 0.95rem;
+}
+
+.detailButton {
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.85rem;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  background: #f7f5ee;
+  cursor: pointer;
+}
+
+.detail {
+  margin-top: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}

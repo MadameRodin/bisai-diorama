@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="620" viewBox="0 0 760 620">
+  <rect width="760" height="620" rx="24" fill="#fffaf2"/>
+  <style>
+    text{font-family:"Noto Sans JP","Yu Gothic",sans-serif;fill:#24362f}
+    .orange{fill:#e87312}.main{font-size:30px;font-weight:700}.name{font-size:20px;font-weight:700}.note{font-size:17px}
+  </style>
+
+  <text x="380" y="52" text-anchor="middle" class="main orange">21mって、どのくらい？</text>
+
+  <!-- 共通の地面 -->
+  <line x1="70" y1="500" x2="700" y2="500" stroke="#34463e" stroke-width="2"/>
+
+  <!-- 21mの基準線：山手線・ガンダム・各補足より上 -->
+  <line x1="56" y1="206" x2="704" y2="206" stroke="#e87312" stroke-width="3"/>
+  <rect x="55" y="158" width="130" height="44" rx="8" fill="#fffaf2"/>
+  <text x="62" y="176" class="note orange">今回の高低差</text>
+  <text x="62" y="198" font-size="24" font-weight="700" class="orange">21m</text>
+
+  <!-- 山手線：20m。上端220、21m線との差14px＝1m -->
+  <rect x="125" y="220" width="104" height="280" rx="18" fill="#f5f6f2" stroke="#354941" stroke-width="3"/>
+  <rect x="141" y="240" width="72" height="52" rx="6" fill="#bedbd6"/>
+  <rect x="141" y="310" width="72" height="52" rx="6" fill="#bedbd6"/>
+  <rect x="141" y="380" width="72" height="52" rx="6" fill="#bedbd6"/>
+  <rect x="125" y="444" width="104" height="16" fill="#75a94e"/>
+  <!-- 縦置きを伝える、片側だけの車輪 -->
+  <circle cx="235" cy="274" r="11" fill="#39443f"/><circle cx="235" cy="430" r="11" fill="#39443f"/>
+  <!-- 1mの隙間 -->
+  <path d="M244 206 h12 M250 206 v14 M244 220 h12" fill="none" stroke="#59655f" stroke-width="2"/>
+  <rect x="260" y="202" width="42" height="22" rx="4" fill="#fffaf2"/>
+  <text x="263" y="218" class="note">約1m</text>
+
+  <!-- ガンダム相当：19.7m。上端224.2、21m線との差18.2px＝1.3m -->
+  <g fill="#747d79" stroke="#3d4944" stroke-width="2">
+    <path d="M367 243 L375 224 L383 243 L391 224 L399 243 Z"/>
+    <circle cx="383" cy="257" r="21"/>
+    <rect x="350" y="279" width="66" height="104" rx="14"/>
+    <rect x="324" y="286" width="22" height="118" rx="10"/>
+    <rect x="420" y="286" width="22" height="118" rx="10"/>
+    <rect x="352" y="378" width="26" height="122" rx="11"/>
+    <rect x="388" y="378" width="26" height="122" rx="11"/>
+  </g>
+  <!-- 1.3mの隙間 -->
+  <path d="M448 206 h12 M454 206 v18 M448 224 h12" fill="none" stroke="#59655f" stroke-width="2"/>
+  <rect x="464" y="202" width="56" height="22" rx="4" fill="#fffaf2"/>
+  <text x="467" y="218" class="note">約1.3m</text>
+
+  <!-- 25mプール：上端150。21m線より上56px＝4m -->
+  <rect x="555" y="150" width="110" height="350" rx="6" fill="#8fd4e5" stroke="#24778e" stroke-width="3"/>
+  <line x1="578" y1="162" x2="578" y2="488" stroke="#fff" stroke-width="3" stroke-dasharray="15 9"/>
+  <line x1="610" y1="162" x2="610" y2="488" stroke="#fff" stroke-width="3" stroke-dasharray="15 9"/>
+  <line x1="642" y1="162" x2="642" y2="488" stroke="#fff" stroke-width="3" stroke-dasharray="15 9"/>
+  <!-- あと4mは21m線より上 -->
+  <path d="M676 150 h15 M684 150 v56 M676 206 h15" fill="none" stroke="#e87312" stroke-width="2"/>
+  <text x="696" y="184" class="note orange">あと4m</text>
+
+  <text x="177" y="535" text-anchor="middle" class="name">山手線1両</text><text x="177" y="560" text-anchor="middle" class="note">約20m</text>
+  <text x="383" y="535" text-anchor="middle" class="name">実物大ガンダム</text><text x="383" y="560" text-anchor="middle" class="note">約19.7m</text>
+  <text x="610" y="535" text-anchor="middle" class="name">25mプール</text><text x="610" y="560" text-anchor="middle" class="note">25m</text>
+
+  <text x="380" y="596" text-anchor="middle" class="note">山手線1両やガンダムより少し高く、25mプールより4m低い。</text>
+</svg>

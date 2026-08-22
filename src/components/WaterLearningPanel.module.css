@@ -1,0 +1,301 @@
+.panel {
+  width: 100%;
+  color: var(--foreground);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.modeControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.modeButton {
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--card-border);
+  background: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.modeButtonActive {
+  border-color: #2f6f95;
+  background: #2f6f95;
+  color: #ffffff;
+}
+
+.question {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 190px;
+  border-radius: 12px;
+  background: #eef5f8;
+}
+
+.sceneSky {
+  fill: #eef5f8;
+}
+
+.sceneGround {
+  fill: #eee5cf;
+}
+
+.sceneRiverHalo {
+  fill: none;
+  stroke: #2f6f95;
+  stroke-width: 26;
+  opacity: 0.18;
+}
+
+.sceneRiver {
+  fill: none;
+  stroke: #2f6f95;
+  stroke-width: 16;
+  opacity: 0.75;
+}
+
+.sceneLabel {
+  fill: var(--foreground);
+  font-size: 12px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: #eef5f8;
+  stroke-width: 4px;
+}
+
+.sceneFeatureLabel {
+  fill: var(--foreground);
+  font-size: 11px;
+  paint-order: stroke;
+  stroke: #eef5f8;
+  stroke-width: 4px;
+}
+
+.rainGroup path {
+  stroke: #2f6f95;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.inlet {
+  fill: #ffffff;
+  stroke: var(--foreground);
+  stroke-width: 1.5;
+}
+
+.sewerPipe {
+  fill: none;
+  stroke: #8f7a5a;
+  stroke-width: 9;
+  stroke-dasharray: 6 5;
+  stroke-linecap: round;
+}
+
+.outfall {
+  fill: #2f6f95;
+  stroke: #eef5f8;
+  stroke-width: 2;
+}
+
+.storageBox {
+  fill: #f4efe0;
+  stroke: #8f7a5a;
+  stroke-width: 2.5;
+}
+
+.storedWater {
+  fill: #2f6f95;
+  opacity: 0.6;
+}
+
+.gaugePole {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 2.5;
+}
+
+.gaugeTop {
+  fill: #2f6f95;
+  stroke: #eef5f8;
+  stroke-width: 2;
+}
+
+.conceptNote {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.topicGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.topicButton {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 10px;
+  border: 1.5px solid var(--card-border);
+  background: #ffffff;
+  text-align: left;
+}
+
+.topicButtonActive {
+  border-color: #2f6f95;
+  background: #eaf2f6;
+}
+
+.topicTitle {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.topicSub {
+  font-size: 0.66rem;
+  color: var(--muted);
+}
+
+.detailCard {
+  padding: 0.7rem 0.75rem;
+  border-radius: 12px;
+  background: #f0ece0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.detailKind {
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.detailTitle {
+  margin: 0.05rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.detailBody {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.detailMeta {
+  margin: 0.2rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 0.6rem;
+  font-size: 0.72rem;
+}
+
+.detailMeta dt {
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.detailMeta dd {
+  margin: 0.05rem 0 0;
+}
+
+.detailMetaScope {
+  grid-column: 1 / -1;
+}
+
+.officialLink {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 8px;
+  background: #2f6f95;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.unconfirmedLink {
+  align-self: flex-start;
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.moshiCard {
+  padding: 0.75rem 0.8rem;
+  border-radius: 12px;
+  background: #fff3df;
+  border: 1px solid #e6a34b;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.moshiLabel {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #9b5d0d;
+}
+
+.moshiQuestion {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.moshiNote {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.moshiLink {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  background: #17644e;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  margin-top: 0.15rem;
+}
+
+@media (max-width: 480px) {
+  .topicGrid {
+    grid-template-columns: 1fr;
+  }
+  .detailMeta {
+    grid-template-columns: 1fr;
+  }
+  .detailMetaScope {
+    grid-column: auto;
+  }
+}

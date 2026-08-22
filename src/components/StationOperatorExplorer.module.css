@@ -1,0 +1,296 @@
+.wrapper {
+  /* StationLayerPopover.module.cssの.popoverと同じく、幅・スクロールは
+     RouteMap.tsx側のposition: fixedオーバーレイパネルに任せる */
+  width: 100%;
+  font-size: 0.82rem;
+  color: var(--foreground);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.intro {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* 【2026-08-21追記（24回目改修）】StationLayerPopover.module.cssの.constructionNoticeと同じ見た目 */
+.constructionNotice {
+  margin: 0;
+  padding: 0.4rem 0.55rem;
+  border-radius: 8px;
+  background: #fbe9d9;
+  border: 1px solid #d99a4e;
+  font-size: 0.74rem;
+  color: #6b4114;
+}
+
+.constructionNotice p {
+  margin: 0.15rem 0;
+}
+
+/* すみれさんのご指定：スマートフォンでは2列、広い画面では4列 */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.operatorButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.55rem 0.4rem;
+  border-radius: 12px;
+  border: 2px solid var(--card-border);
+  background: #f7f5ee;
+  cursor: pointer;
+  text-align: center;
+}
+
+.operatorButton[data-selected="true"] {
+  border-color: #1f6fa8;
+  background: #eaf3fa;
+  box-shadow: 0 0 0 2px rgba(31, 111, 168, 0.25);
+}
+
+.trainIcon {
+  display: block;
+}
+
+.operatorName {
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.operatorRoutes {
+  font-size: 0.68rem;
+  color: var(--muted);
+  line-height: 1.2;
+}
+
+.infoPanel {
+  padding: 0.7rem 0.75rem;
+  border-radius: 12px;
+  background: #f0ece0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.infoPanelLabel {
+  margin: 0;
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.infoPanelName {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.infoPanelRoutes {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.infoPanelDescription {
+  margin: 0.1rem 0 0.2rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.linkSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 0.4rem;
+  border-top: 1px dashed var(--card-border);
+}
+
+.linkSection:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.linkSectionHeading {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.linkButton,
+.linkButtonSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  align-self: flex-start;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.linkButton {
+  background: #1f6fa8;
+  color: #ffffff;
+}
+
+.linkButtonSecondary {
+  background: #ffffff;
+  color: #1f6fa8;
+  border: 1.5px solid #1f6fa8;
+}
+
+.externalIcon {
+  font-size: 0.85em;
+}
+
+.scopeNote {
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.disclaimer {
+  margin: 0;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--card-border);
+  font-size: 0.7rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/*
+ * ---- もし、この駅で（2026-08-21追加。駅覗き窓サンプル station-ikebukuro-sample.html 反映） ----
+ * 【2026-08-22追記（32回目改修）】すみれさんのご指摘「もし、この駅で　も　『もし、ここで』と
+ * 同じ見た目でそろえてほしい」に対応。これまでは上に区切り線を引くだけだったが、共通の
+ * 「もし、ここで」カード（MoshiCard.module.cssの.card/.title）と同じ、オレンジ系の枠・背景を持つ
+ * カードに変更した。中のシナリオ選択（4ケースから選ぶボタン＋選んだケースの詳細）はこのページ
+ * 固有の操作のため、MoshiCardのコンポーネント自体は流用せず、見た目（色・角丸・余白・タイトルの
+ * 書体）だけをここに複製している（他ページのページ固有CSSと同じ方針。31回目改修時点の
+ * 「共通ユーティリティ化はせず、各ページ・コンポーネントのCSSモジュールで見た目のパターンを
+ * 踏襲する」という判断を踏襲）。
+ */
+
+.ifHereSection {
+  margin-top: 0.3rem;
+  padding: 0.95rem 1rem 1.05rem;
+  border-radius: 12px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  display: grid;
+  gap: 0.5rem;
+}
+
+.ifHereTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.ifHereIntro {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.scenarioControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.2rem;
+}
+
+.scenarioButton {
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--card-border);
+  background: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.scenarioButtonActive {
+  border-color: #a6440c;
+  background: #a6440c;
+  color: #ffffff;
+}
+
+/*
+ * 【2026-08-22追記（32回目改修）】.ifHereSection自体がオレンジ系の背景（var(--warn-bg)）を
+ * 持つカードになったため、この中の「選んだケースの詳細」は同じ色で塗りつぶすと境目が
+ * 分からなくなる。白地に変更し、外側のカードの中に浮かぶ「詳細」であることが分かるようにした。
+ */
+.scenarioDetail {
+  padding: 0.7rem 0.75rem;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #c97b16;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.scenarioPlace {
+  align-self: flex-start;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: var(--warn-bg);
+  color: #a6440c;
+}
+
+.scenarioTitle {
+  margin: 0.1rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.scenarioBody {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.scenarioCheck {
+  margin: 0;
+  padding-top: 0.35rem;
+  border-top: 1px dashed #c97b16;
+  font-size: 0.78rem;
+}
+
+.scenarioLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.1rem;
+}
+
+.scenarioNote {
+  margin: 0.15rem 0 0;
+  font-size: 0.68rem;
+  color: var(--muted);
+}

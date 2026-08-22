@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="620" viewBox="0 0 420 620">
+  <!--
+    height_comparison_21m.svg（すみれさん提供、25回目改修で採用）から、山手線1両・25mプールの
+    グループを取り除き、実物大ガンダムだけを残した派生版（30回目改修、都電ルート専用）。
+
+    スケールは元のSVGと同じ「地面y=500、1m=14px」を踏襲している（元のSVGのコメント
+    「山手線：20m。上端220、21m線との差14px＝1m」等から逆算）。ガンダムの図形（V字アンテナ・頭部・
+    胴体・腕・脚のパス座標）は元のSVGから寸法・形状を変更せず、水平位置だけ狭いキャンバス
+    （760px→420px）の中央に来るよう-173pxシフトしている。「今回の高低差」の基準線は、今回のルート
+    （都電、実測19.3m）に合わせて計算し直した位置（y = 500 - 19.3*14 = 229.8）に描画している。
+  -->
+  <rect width="420" height="620" rx="24" fill="#fffaf2"/>
+  <style>
+    text{font-family:"Noto Sans JP","Yu Gothic",sans-serif;fill:#24362f}
+    .orange{fill:#e87312}.main{font-size:26px;font-weight:700}.name{font-size:20px;font-weight:700}.note{font-size:17px}
+  </style>
+
+  <text x="210" y="52" text-anchor="middle" class="main orange">19.3mって、どのくらい？</text>
+
+  <!-- 共通の地面 -->
+  <line x1="40" y1="500" x2="380" y2="500" stroke="#34463e" stroke-width="2"/>
+
+  <!-- 今回の高低差（19.3m）の基準線：y = 500 - 19.3*14 = 229.8 -->
+  <line x1="40" y1="229.8" x2="380" y2="229.8" stroke="#e87312" stroke-width="3"/>
+  <rect x="39" y="181.8" width="130" height="44" rx="8" fill="#fffaf2"/>
+  <text x="46" y="199.8" class="note orange">今回の高低差</text>
+  <text x="46" y="221.8" font-size="24" font-weight="700" class="orange">19.3m</text>
+
+  <!-- ガンダム相当：19.7m。上端224.2（元のSVGと同じ形状・比率、水平方向のみ-173pxシフトして中央寄せ） -->
+  <g fill="#747d79" stroke="#3d4944" stroke-width="2">
+    <path d="M194 243 L202 224 L210 243 L218 224 L226 243 Z"/>
+    <circle cx="210" cy="257" r="21"/>
+    <rect x="177" y="279" width="66" height="104" rx="14"/>
+    <rect x="151" y="286" width="22" height="118" rx="10"/>
+    <rect x="247" y="286" width="22" height="118" rx="10"/>
+    <rect x="179" y="378" width="26" height="122" rx="11"/>
+    <rect x="215" y="378" width="26" height="122" rx="11"/>
+  </g>
+
+  <text x="210" y="535" text-anchor="middle" class="name">実物大ガンダム</text>
+  <text x="210" y="560" text-anchor="middle" class="note">約19.7m（お台場）</text>
+
+  <text x="210" y="596" text-anchor="middle" class="note">実物大ガンダムとほぼ同じ高さです。</text>
+</svg>

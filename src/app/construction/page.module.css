@@ -1,0 +1,302 @@
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 4rem;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.pageTitle {
+  font-size: 1.5rem;
+}
+
+.pageLead {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.blockHeading {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.sectionLead {
+  margin-top: 0.3rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.filterSection,
+.legendSection,
+.detailSection,
+.experienceSection,
+.summarySection {
+  margin-top: 1.6rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: white;
+}
+
+/*
+ * 【2026-08-22追記（34回目改修）】サンプル切替（文京区で見渡す／知りたかった工事）。すみれさんの
+ * ご依頼「工事を覗くに文京区の工事の地図を追加したい」に対応。水を学ぶページの地上/地下切替
+ * （page.module.css、同じ34回目改修）と同じ「選択中＝濃い緑背景＋白文字、未選択＝白背景＋薄い枠」
+ * の選択UIグラマー（LineModeToggle.module.cssと同じ配色）をそのまま踏襲。
+ */
+.modeToggle {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 1.2rem;
+}
+
+.modeButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: white;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.modeButton[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+/*
+ * 【2026-08-22追記（31回目改修）】すみれさんのご指定「絞り込みは、状態（工事中／計画中）を主、
+ * 種類（道路／水道／下水道／交通）を絞り込みとして2段に分ける」に対応。分類のもとになるデータが
+ * まだ無いため、いずれもaria-disabled="true"の受け皿のままだが、見た目のグラマー（角丸・枠線）は
+ * 他ページの選択ボタンと揃えている（選択中の緑・タップ領域44pxは、実際に選べるようになってから
+ * 適用する）。
+ */
+.filterGroup + .filterGroup {
+  margin-top: 0.7rem;
+}
+
+.filterGroupLabel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.filterPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filterPill {
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: white;
+  color: var(--muted);
+  border: 1.5px dashed var(--card-border);
+}
+
+.filterChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.filterChip {
+  font-size: 0.8rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: #f2efe4;
+  color: var(--muted);
+  border: 1px dashed var(--card-border);
+}
+
+.legendList {
+  margin-top: 0.5rem;
+  padding-left: 1.1rem;
+  font-size: 0.84rem;
+  color: var(--foreground);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.mapSection {
+  margin-top: 1.6rem;
+  /* 【2026-08-22追記（31回目改修）】4ページ共通の「地図の直下に16pxの余白」方針に合わせた。 */
+  margin-bottom: 1rem;
+}
+
+.mapCaption {
+  margin-bottom: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/*
+ * 【2026-08-22追記（31回目改修）】地図の直下「地図で選んだ工事」概要カード。全件一覧より先に、
+ * 選んだ工事を優先して見せるというすみれさんのご指示に対応。
+ */
+.summaryEmpty {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.summaryCard {
+  margin-top: 0.6rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.summaryName {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.summaryFacts {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.summaryFacts div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.6rem;
+  padding: 0.35rem 0;
+  border-top: 1px solid #f0ece0;
+}
+
+.summaryFacts div:first-child {
+  border-top: none;
+}
+
+.summaryFacts dt {
+  font-size: 0.78rem;
+  color: var(--muted);
+  flex: 0 0 auto;
+  min-width: 6.5rem;
+}
+
+.summaryFacts dd {
+  font-size: 0.85rem;
+  flex: 1 1 auto;
+}
+
+.summaryLink {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* 【2026-08-22追記（31回目改修）】共通の「もし、ここで」カード（MoshiCard）の外側余白。
+   MoshiCard自身は他の箱型セクションと違い上余白を持たない汎用コンポーネントのため、ここで足す。 */
+.moshiWrapper {
+  margin-top: 1.6rem;
+}
+
+.summaryOpenButton {
+  justify-self: start;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.sampleHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.stationList {
+  margin-top: 0.9rem;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.stationItem {
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+  background: #f7f5ee;
+}
+
+.stationName {
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin: 0 0 0.15rem;
+}
+
+.stationNote {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: 0 0 0.1rem;
+}
+
+.sampleBlock {
+  margin-top: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sampleTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.sampleNote {
+  font-size: 0.82rem;
+  color: var(--muted);
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+}
+
+.featureList {
+  margin-top: 0.6rem;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.featureItem {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+  border-top: 1px solid #f0ece0;
+  flex-wrap: wrap;
+}
+
+.featureItem:first-child {
+  border-top: none;
+}
+
+.featureLabel {
+  font-size: 0.85rem;
+}

@@ -1,18 +1,104 @@
 .page {
-  max-width: 720px;
+  max-width: 760px;
   margin: 0 auto;
   padding: 2rem 1.25rem 4rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.78fr) minmax(0, 1.22fr);
+  align-items: stretch;
+  min-height: 210px;
+  border-radius: 0 28px 28px 0;
+  overflow: hidden;
+}
+
+.heroGuideImage {
+  width: 100%;
+  height: 100%;
+  min-height: 210px;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 0 28px 28px 0;
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.1rem 0.5rem 1rem 1.4rem;
+  text-align: left;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.7rem;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+}
+
+.serviceName {
+  margin: 0.15rem 0 0.9rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.tagline {
+  margin: 0 0 0.9rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.walkLine {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.thinkLine {
+  margin: 0.3rem 0 0;
+  text-align: right;
+  font-size: 1.02rem;
+  font-weight: 700;
 }
 
 .lead {
   color: var(--muted);
   font-size: 1rem;
-  margin-top: 0.5rem;
+  margin-top: 0.6rem;
 }
 
-.title {
-  font-size: 1.5rem;
-  line-height: 1.4;
+@media (max-width: 480px) {
+  .hero {
+    grid-template-columns: 34% 66%;
+    min-height: 175px;
+    border-radius: 0 22px 22px 0;
+  }
+  .heroGuideImage {
+    min-height: 175px;
+    border-radius: 0 22px 22px 0;
+  }
+  .heroCopy {
+    padding: 0.8rem 0.4rem 0.8rem 0.9rem;
+  }
+  .title {
+    font-size: 1.4rem;
+  }
+  .serviceName {
+    margin-bottom: 0.6rem;
+  }
+  .tagline {
+    margin-bottom: 0.6rem;
+    font-size: 0.92rem;
+  }
 }
 
 .noticeBox {
@@ -24,61 +110,148 @@
   font-size: 0.95rem;
 }
 
-.courseList {
-  list-style: none;
-  margin-top: 1.75rem;
+/* ---- 4つののぞき窓 ---- */
+
+.peepholeGrid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem;
+}
+
+@media (max-width: 360px) {
+  .peepholeGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 720px) {
+  .peepholeGrid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.1rem;
+  }
+}
+
+.peephole {
+  --peephole-accent: var(--accent);
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
+  padding: 1.3rem 0.9rem 1.1rem;
+  background: #ffffff;
+  border: 1.5px solid var(--card-border);
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
-.courseCard {
-  display: block;
-  border: 1px solid var(--card-border);
-  border-radius: 12px;
-  padding: 1rem 1.1rem;
-  background: white;
+.peephole:hover,
+.peephole:focus-visible {
+  border-color: var(--peephole-accent);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
 }
 
-.courseCard:hover,
-.courseCard:focus-visible {
-  border-color: var(--accent);
-}
-
-.courseName {
-  font-size: 1.1rem;
+.peepholeTitle {
+  margin-top: 0.3rem;
+  font-size: 1.08rem;
   font-weight: 700;
 }
 
-.courseMeta {
+.peepholeSubtitle {
+  font-size: 0.86rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.peepholeCta {
   margin-top: 0.4rem;
-  font-size: 0.95rem;
-  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--peephole-accent);
+}
+
+.peepholeArrow {
+  font-size: 0.95em;
+}
+
+/* ---- 体験の流れ ---- */
+
+.flowSection {
+  margin-top: 2.25rem;
+}
+
+.flowHeading {
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* 5つの箱を横一列に並べる（すみれさんのご指示：改行にはしない）。1列に収まらない幅では
+   行全体を折り返さず、横スクロールで対応する。スクロールバーが目立たない環境でも、
+   箱の右端が少し見切れることで続きがあると分かるよう、コンテナ内側に余白を持たせている。 */
+.flowList {
+  margin-top: 0.9rem;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1rem;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0.55rem;
+  overflow-x: auto;
+  padding: 0.15rem 0.15rem 0.4rem;
+  list-style: none;
+  scroll-snap-type: x proximity;
 }
 
-.badge {
-  display: inline-block;
-  padding: 0.15rem 0.5rem;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  background: #eef1ee;
+.flowBox {
+  flex: 0 0 108px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.4rem;
+  padding: 0.75rem 0.5rem;
+  background: #ffffff;
+  border: 1.5px solid var(--card-border);
+  border-radius: 14px;
+  scroll-snap-align: start;
 }
 
-.badgeReady {
-  background: #e3f2e9;
-  color: #1d5f4a;
+.flowStepNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 0.78rem;
+  font-weight: 700;
+  flex-shrink: 0;
 }
 
-.badgePending {
-  background: #f1ede2;
-  color: #8a6d1f;
+.flowStepText {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--foreground);
 }
 
-.footerNote {
-  margin-top: 2.5rem;
-  font-size: 0.85rem;
+.secondaryLinkRow {
+  margin-top: 1.4rem;
+  text-align: center;
+}
+
+.secondaryLink {
+  font-size: 0.88rem;
   color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.secondaryLink:hover,
+.secondaryLink:focus-visible {
+  color: var(--accent);
 }

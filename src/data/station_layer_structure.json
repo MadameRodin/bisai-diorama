@@ -1,0 +1,1862 @@
+{
+  "datasetId": "station-layer-structure",
+  "description": "地図上で駅を選択したときに表示する「駅の階層図」吹き出し用データ。地上・高架・地下の構造を、公式資料で確認できた階数のみ具体的な階（B1F等）に割り当て、階数が確認できない要素は levelId: \"unconfirmed\"（地下・階数未確認）に分類している。深さのメートル数値は公式資料に明記がある場合のみ記載し、非公式サイトのみに記載の数値（例：雑司が谷駅33.8m、飯田橋駅32.1m）は採用していない。",
+  "retrievedAt": "2026-08-20",
+  "stations": [
+    {
+      "id": "ikebukuro",
+      "displayName": "池袋駅",
+      "highlightNote": "JR・東武・西武と地下鉄3線の積層",
+      "latitude": 35.7304,
+      "longitude": 139.711,
+      "coordinateConfidence": "estimated",
+      "coordinateNote": "MapFan掲載の2地点（JR山手線口 35.730341/139.711227、東京メトロ丸ノ内線口 35.730488/139.710850）の中間値。両地点は約40m離れており、駅全体を代表する単一点ではない",
+      "levels": [
+        {
+          "levelId": "elevated",
+          "levelLabel": "地上・高架",
+          "items": [
+            {
+              "operatorKey": "jr-east",
+              "operatorLabel": "JR東日本",
+              "line": "山手線・埼京線・湘南新宿ライン",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "official",
+              "note": "豊島区「池袋駅地区バリアフリー基本構想」のフロア対応表で「地上」と分類。地上か高架かの厳密な区別、階数表記（1F/2F相当等）は各社公式サイトでは未確認"
+            },
+            {
+              "operatorKey": "tobu",
+              "operatorLabel": "東武鉄道",
+              "line": "東武東上線",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "official",
+              "note": "同上（豊島区資料で「地上」と分類）"
+            },
+            {
+              "operatorKey": "seibu",
+              "operatorLabel": "西武鉄道",
+              "line": "西武池袋線",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "official",
+              "note": "同上（豊島区資料で「地上」と分類）"
+            }
+          ]
+        },
+        {
+          "levelId": "B1",
+          "levelLabel": "B1F",
+          "items": [
+            {
+              "operatorKey": "tobu",
+              "operatorLabel": "東武鉄道",
+              "line": "東武東上線",
+              "label": "改札口・定期券うりば",
+              "itemType": "concourse",
+              "confidence": "official"
+            },
+            {
+              "operatorKey": "seibu",
+              "operatorLabel": "西武鉄道",
+              "line": "西武池袋線",
+              "label": "改札口・定期券うりば",
+              "itemType": "concourse",
+              "confidence": "official"
+            }
+          ]
+        },
+        {
+          "levelId": "B2",
+          "levelLabel": "B2F",
+          "items": [
+            {
+              "operatorKey": "tokyo-metro",
+              "operatorLabel": "東京メトロ",
+              "line": "丸ノ内線（M25）",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "official",
+              "note": "豊島区公式資料のフロア対応表で確認。東京メトロ公式サイト単独では階数のテキスト明記なし（構内立体図が画像のため）"
+            },
+            {
+              "operatorKey": "tokyo-metro",
+              "operatorLabel": "東京メトロ",
+              "line": "有楽町線（Y09）",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "official",
+              "note": "同上"
+            }
+          ]
+        },
+        {
+          "levelId": "B4",
+          "levelLabel": "B4F",
+          "items": [
+            {
+              "operatorKey": "tokyo-metro",
+              "operatorLabel": "東京メトロ",
+              "line": "副都心線（F09）",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "official",
+              "note": "豊島区公式資料で確認。東京メトロ公式バリアフリーページにも「ホーム中央～中二階～西通路東改札」という中二階経由の経路記載があり、ホーム～改札間に中間階が存在することは公式に確認できる"
+            }
+          ]
+        }
+      ],
+      "constructionNotes": [
+        {
+          "note": "東武東上線池袋駅を含む池袋駅西口地区市街地再開発に向けた都市計画手続きが開始（東武鉄道・準備組合の共同発表、2024年3月26日）。具体的な着工・完成時期は東武鉄道の公式資料からは確認できていない",
+          "confirmedAt": "2026-08-20"
+        }
+      ],
+      "officialLinks": [
+        {
+          "operatorLabel": "JR東日本（駅構内図・バリアフリー情報）",
+          "url": "https://www.jreast.co.jp/estation/stations/108.html"
+        },
+        {
+          "operatorLabel": "東京メトロ（構内図）",
+          "url": "https://www.tokyometro.jp/station/ikebukuro/yardmap/index_print.html"
+        },
+        {
+          "operatorLabel": "東武鉄道（駅情報）",
+          "url": "https://www.tobu.co.jp/railway/guide/station/info/7105/"
+        },
+        {
+          "operatorLabel": "西武鉄道（駅情報）",
+          "url": "https://www.seiburailway.jp/railway/station/ikebukuro/"
+        }
+      ],
+      "dataQualityNote": "各社公式サイトの構内立体図はいずれも画像ファイルで提供されており、今回のツールでは画像内の階数表記を直接読み取れなかった。豊島区「池袋駅地区バリアフリー基本構想」（公的機関の公表資料）のフロア対応表を主な根拠として使用している。",
+      "sources": [
+        "https://www.city.toshima.lg.jp/documents/15443/ikebukuro-barifuri2019.pdf",
+        "https://www.city.toshima.lg.jp/405/2503121147.html",
+        "https://www.jreast.co.jp/estation/stations/108.html",
+        "https://www.tokyometro.jp/station/ikebukuro/accessibility/index.html",
+        "https://www.tobu.co.jp/cms-pdf/releases/20240326163646grM2XOPaw_bgEhNtCVzkFw.pdf"
+      ],
+      "operatorExplorer": {
+        "intro": "池袋駅には、4つの鉄道事業者がいます。電車の顔から、駅の構造と安全への取り組みを覗けます。",
+        "operators": [
+          {
+            "operatorKey": "jr-east",
+            "operatorName": "JR東日本",
+            "routeNames": [
+              "山手線",
+              "埼京線",
+              "湘南新宿ライン"
+            ],
+            "lineColors": [
+              "#2e7d32"
+            ],
+            "description": "池袋駅の構内図・のりば案内・バリアフリー情報を確認できます。山手線・埼京線・湘南新宿ラインが乗り入れます。",
+            "stationInfoLink": {
+              "label": "構内図・バリアフリー情報",
+              "url": "https://www.jreast.co.jp/estation/stations/108.html"
+            },
+            "safetyLink": {
+              "label": "安心して利用するための取り組み",
+              "url": "https://www.jreast.co.jp/saferelief/"
+            },
+            "safetyScopeNote": "この情報は池袋駅専用ではなく、JR東日本全体の安全への取り組みです。"
+          },
+          {
+            "operatorKey": "seibu",
+            "operatorName": "西武鉄道",
+            "routeNames": [
+              "池袋線"
+            ],
+            "lineColors": [
+              "#7a4fa0"
+            ],
+            "description": "池袋駅の駅設備・バリアフリー設備（エレベーター・多目的トイレなど）を確認できます。西武池袋線の起点駅です。",
+            "stationInfoLink": {
+              "label": "駅設備・バリアフリー情報",
+              "url": "https://www.seiburailway.jp/railway/station/ikebukuro/"
+            },
+            "safetyLink": {
+              "label": "より安全に・快適に",
+              "url": "https://www.seiburailway.jp/safety/"
+            },
+            "safetyScopeNote": "この情報は池袋駅専用ではなく、西武鉄道全体の取り組みです。"
+          },
+          {
+            "operatorKey": "tobu",
+            "operatorName": "東武鉄道",
+            "routeNames": [
+              "東上線"
+            ],
+            "lineColors": [
+              "#c1440e"
+            ],
+            "description": "池袋駅の駅情報を確認できます。東武東上線の起点駅です。",
+            "stationInfoLink": {
+              "label": "池袋駅の駅情報",
+              "url": "https://www.tobu.co.jp/railway/guide/station/info/7105/"
+            },
+            "safetyLink": {
+              "label": "安全・安心への取り組み",
+              "url": "https://www.tobu.co.jp/anzen/"
+            },
+            "safetyScopeNote": "この情報は池袋駅専用ではなく、東武鉄道全体の取り組みです。"
+          },
+          {
+            "operatorKey": "tokyo-metro",
+            "operatorName": "東京メトロ",
+            "routeNames": [
+              "丸ノ内線",
+              "有楽町線",
+              "副都心線"
+            ],
+            "lineColors": [
+              "#e60012",
+              "#c1a470",
+              "#9c5e31"
+            ],
+            "description": "池袋駅の構内立体図、出口案内、周辺地図を、丸ノ内線・有楽町線・副都心線を切り替えながら確認できます。",
+            "stationInfoLink": {
+              "label": "構内立体図・出口案内",
+              "url": "https://www.tokyometro.jp/station/ikebukuro/index.html"
+            },
+            "safetyLink": {
+              "label": "安心への取り組み",
+              "url": "https://www.tokyometro.jp/safety/"
+            },
+            "safetyScopeNote": "この情報は池袋駅専用ではなく、東京メトロ全体の取り組みです。"
+          }
+        ],
+        "disclaimer": "安全への取り組みは、池袋駅だけでなく各事業者全体の情報を含みます。緊急時には各事業者および公的機関の最新情報を確認してください。",
+        "ifHere": {
+          "intro": "途中下車したトイレで地震が起こるかもしれない。電車が止まるかもしれない。ケースによって違うから、この駅で「命を守る行動」を考えておこう。",
+          "scenarios": [
+            {
+              "buttonLabel": "トイレで地震",
+              "place": "トイレにいるとき",
+              "title": "閉じ込められたら、どう連絡する？",
+              "body": "非常ボタンや呼出設備、扉が開かないときの連絡方法を、利用したときに確認してみよう。携帯電話を荷物に入れたままにしていないかも、自分の場合として考えておく。",
+              "check": "トイレの呼出設備・出口・駅員との連絡方法",
+              "publicLabel": "豊島区の防災情報",
+              "publicLink": "https://www.city.toshima.lg.jp/042/bosai/taisaku/yobo/kokorogamae/007197.html"
+            },
+            {
+              "buttonLabel": "電車が止まる",
+              "place": "知らない駅で止まったとき",
+              "title": "地上へ出る？ 駅にとどまる？",
+              "body": "事故、地震、停電など、止まった理由によって状況は変わる。構内図、駅員の案内を聞ける場所、家族への連絡方法をあらかじめ確認しておこう。",
+              "check": "改札・地上出口・案内表示・家族との連絡方法",
+              "publicLabel": "東京都防災マップ",
+              "publicLink": "https://map.bosai.metro.tokyo.lg.jp/"
+            },
+            {
+              "buttonLabel": "大雨・浸水",
+              "place": "大雨・浸水のおそれがあるとき",
+              "title": "地下へ降りてよい状況か？",
+              "body": "駅の出入口や地下通路は、地上の水から離れる場所とは限らない。浸水想定、駅の風水害対策、閉鎖される出入口、地上の高低差を平時に確認しておこう。",
+              "check": "浸水想定・出入口・止水設備・地上の高い方向",
+              "publicLabel": "豊島区洪水・内水ハザードマップ",
+              "publicLink": "https://www.city.toshima.lg.jp/042/bosai/taisaku/hazard-map/010305.html"
+            },
+            {
+              "buttonLabel": "大雪",
+              "place": "大雪で運行が止まりそうなとき",
+              "title": "早めに帰るだけで足りる？",
+              "body": "途中で運行が止まることも考え、別路線、地上出口、長く待てる場所、帰宅を中止する判断を家族で話しておこう。実際の運行情報は各事業者で確認する。",
+              "check": "別路線・地上出口・待機できる場所・家族との約束",
+              "publicLabel": "気象庁の防災情報",
+              "publicLink": "https://www.jma.go.jp/bosai/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "takadanobaba",
+      "displayName": "高田馬場駅",
+      "highlightNote": "JR・西武の高架と地下の東西線",
+      "latitude": 35.7124,
+      "longitude": 139.7038,
+      "coordinateConfidence": "estimated",
+      "coordinateNote": "この実装環境では地図サービスの座標を自動取得できなかったため、一般に知られる駅の位置に基づく概算値。地理院地図での確認を推奨",
+      "levels": [
+        {
+          "levelId": "elevated",
+          "levelLabel": "地上・高架",
+          "items": [
+            {
+              "operatorKey": "jr-east",
+              "operatorLabel": "JR東日本",
+              "line": "山手線",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "estimated",
+              "note": "JR公式ページの構内図に「1F」「2F」のフロアタブがあるが、どちらが何の用途かの本文記載はなかった。高架であることの明記も公式資料本文では確認できず、一般に知られる情報として扱う"
+            },
+            {
+              "operatorKey": "seibu",
+              "operatorLabel": "西武鉄道",
+              "line": "西武新宿線",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "estimated",
+              "note": "同上（公式資料本文での「高架」の明記なし）"
+            }
+          ]
+        },
+        {
+          "levelId": "unconfirmed",
+          "levelLabel": "地下（階数未確認）",
+          "items": [
+            {
+              "operatorKey": "tokyo-metro",
+              "operatorLabel": "東京メトロ",
+              "line": "東西線（T03）",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "official",
+              "note": "地下駅であること、ホーム～JR・西武新宿線方面改札間がエレベーターで結ばれていることは東京メトロ公式のバリアフリー設備ページで確認済み。具体的な階数（地下◯階）は公式資料に記載がなかった"
+            }
+          ]
+        }
+      ],
+      "officialLinks": [
+        {
+          "operatorLabel": "JR東日本（駅構内図・バリアフリー情報）",
+          "url": "https://www.jreast.co.jp/estation/stations/938.html"
+        },
+        {
+          "operatorLabel": "西武鉄道（駅情報）",
+          "url": "https://www.seiburailway.jp/railway/station/takadanobaba/"
+        },
+        {
+          "operatorLabel": "東京メトロ（構内図）",
+          "url": "https://www.tokyometro.jp/station/takadanobaba/yardmap/index_print.html"
+        }
+      ],
+      "dataQualityNote": "東京メトロ公式ページの出入口案内取得時、他駅（大手町駅）の内容が混入する既知の不具合（本プロジェクトで複数回確認済み）が再発したため、出入口の詳細は採用していない。",
+      "sources": [
+        "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=938",
+        "https://www.seiburailway.jp/railway/station/takadanobaba/",
+        "https://www.tokyometro.jp/station/takadanobaba/accessibility/index.html"
+      ],
+      "operatorExplorer": {
+        "intro": "高田馬場駅には、3つの鉄道事業者がいます。電車の顔から、駅の構造と安全への取り組みを覗けます。",
+        "operators": [
+          {
+            "operatorKey": "jr-east",
+            "operatorName": "JR東日本",
+            "routeNames": [
+              "山手線"
+            ],
+            "lineColors": [
+              "#2e7d32"
+            ],
+            "description": "高田馬場駅の構内図・バリアフリー情報を確認できます。山手線が乗り入れます。",
+            "stationInfoLink": {
+              "label": "駅構内図・バリアフリー情報",
+              "url": "https://www.jreast.co.jp/estation/stations/938.html"
+            },
+            "safetyLink": {
+              "label": "安心して利用するための取り組み",
+              "url": "https://www.jreast.co.jp/saferelief/"
+            },
+            "safetyScopeNote": "この情報は高田馬場駅専用ではなく、JR東日本全体の取り組みです。"
+          },
+          {
+            "operatorKey": "seibu",
+            "operatorName": "西武鉄道",
+            "routeNames": [
+              "西武新宿線"
+            ],
+            "lineColors": [
+              "#7a4fa0"
+            ],
+            "description": "高田馬場駅の駅情報を確認できます。西武新宿線の駅です。",
+            "stationInfoLink": {
+              "label": "駅情報",
+              "url": "https://www.seiburailway.jp/railway/station/takadanobaba/"
+            },
+            "safetyLink": {
+              "label": "より安全に・快適に",
+              "url": "https://www.seiburailway.jp/safety/"
+            },
+            "safetyScopeNote": "この情報は高田馬場駅専用ではなく、西武鉄道全体の取り組みです。"
+          },
+          {
+            "operatorKey": "tokyo-metro",
+            "operatorName": "東京メトロ",
+            "routeNames": [
+              "東西線"
+            ],
+            "lineColors": [
+              "#93613a"
+            ],
+            "description": "高田馬場駅の構内図を確認できます。東西線の駅です。",
+            "stationInfoLink": {
+              "label": "構内図",
+              "url": "https://www.tokyometro.jp/station/takadanobaba/yardmap/index_print.html"
+            },
+            "safetyLink": {
+              "label": "安心への取り組み",
+              "url": "https://www.tokyometro.jp/safety/"
+            },
+            "safetyScopeNote": "この情報は高田馬場駅専用ではなく、東京メトロ全体の取り組みです。"
+          }
+        ],
+        "disclaimer": "安全への取り組みは、高田馬場駅だけでなく各事業者全体の情報を含みます。緊急時には各事業者および公的機関の最新情報を確認してください。",
+        "ifHere": {
+          "intro": "途中下車したトイレで地震が起こるかもしれない。電車が止まるかもしれない。ケースによって違うから、この駅で「命を守る行動」を考えておこう。",
+          "scenarios": [
+            {
+              "buttonLabel": "トイレで地震",
+              "place": "トイレにいるとき",
+              "title": "閉じ込められたら、どう連絡する？",
+              "body": "非常ボタンや呼出設備、扉が開かないときの連絡方法を、利用したときに確認してみよう。携帯電話を荷物に入れたままにしていないかも、自分の場合として考えておく。",
+              "check": "トイレの呼出設備・出口・駅員との連絡方法",
+              "publicLabel": "新宿区の防災情報",
+              "publicLink": "https://www.city.shinjuku.lg.jp/kusei/bousai2.html"
+            },
+            {
+              "buttonLabel": "電車が止まる",
+              "place": "知らない駅で止まったとき",
+              "title": "地上へ出る？ 駅にとどまる？",
+              "body": "事故、地震、停電など、止まった理由によって状況は変わる。構内図、駅員の案内を聞ける場所、家族への連絡方法をあらかじめ確認しておこう。",
+              "check": "改札・地上出口・案内表示・家族との連絡方法",
+              "publicLabel": "東京都防災マップ",
+              "publicLink": "https://map.bosai.metro.tokyo.lg.jp/"
+            },
+            {
+              "buttonLabel": "大雨・浸水",
+              "place": "大雨・浸水のおそれがあるとき",
+              "title": "地下へ降りてよい状況か？",
+              "body": "駅の出入口や地下通路は、地上の水から離れる場所とは限らない。浸水想定、駅の風水害対策、閉鎖される出入口、地上の高低差を平時に確認しておこう。",
+              "check": "浸水想定・出入口・止水設備・地上の高い方向",
+              "publicLabel": "新宿区洪水ハザードマップ",
+              "publicLink": "https://www.city.shinjuku.lg.jp/anzen/file03_00016.html"
+            },
+            {
+              "buttonLabel": "大雪",
+              "place": "大雪で運行が止まりそうなとき",
+              "title": "早めに帰るだけで足りる？",
+              "body": "途中で運行が止まることも考え、別路線、地上出口、長く待てる場所、帰宅を中止する判断を家族で話しておこう。実際の運行情報は各事業者で確認する。",
+              "check": "別路線・地上出口・待機できる場所・家族との約束",
+              "publicLabel": "気象庁の防災情報",
+              "publicLink": "https://www.jma.go.jp/bosai/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "iidabashi",
+      "displayName": "飯田橋駅",
+      "highlightNote": "JR高架から深い大江戸線まで",
+      "latitude": 35.7022,
+      "longitude": 139.7454,
+      "coordinateConfidence": "estimated",
+      "coordinateNote": "この実装環境では地図サービスの座標を自動取得できなかったため、一般に知られる駅の位置に基づく概算値。地理院地図での確認を推奨",
+      "levels": [
+        {
+          "levelId": "elevated",
+          "levelLabel": "地上・高架",
+          "items": [
+            {
+              "operatorKey": "jr-east",
+              "operatorLabel": "JR東日本",
+              "line": "中央・総武線各駅停車",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "estimated",
+              "note": "公式構内図に「1F-2F」の表記のみ確認。高架であることの本文記載・詳細な用途分担は未確認"
+            }
+          ]
+        },
+        {
+          "levelId": "unconfirmed",
+          "levelLabel": "地下（階数未確認）",
+          "items": [
+            {
+              "operatorKey": "tokyo-metro",
+              "operatorLabel": "東京メトロ",
+              "line": "東西線（T06）",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "estimated",
+              "note": "地下駅。具体的な階数は公式資料に記載なし"
+            },
+            {
+              "operatorKey": "tokyo-metro",
+              "operatorLabel": "東京メトロ",
+              "line": "有楽町線・南北線（Y13・N10）",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "estimated",
+              "note": "同上"
+            },
+            {
+              "operatorKey": "toei",
+              "operatorLabel": "都営地下鉄",
+              "line": "大江戸線（E06）",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "official",
+              "note": "「ホーム階行きエレベーター」「地上行きエレベーター」という記載から、地上とホーム階が別階層であることは東京都交通局公式ページで確認できる。一般に都内でも深い駅として知られるが、具体的な階数・メートル単位の深さは公式資料に記載がなく、二次情報の「32.1m」は出典不明のため不採用"
+            }
+          ]
+        }
+      ],
+      "constructionNotes": [
+        {
+          "note": "東京都「飯田橋駅周辺基盤整備計画」（2025年7月策定、2026年7月改定）でJR東口高架下整備・駅前立体広場・飯田橋交差点の歩行者デッキ整備等が計画されている。都庁公式ページ本文は本セッションでは403エラーとなり直接確認できず、報道記事経由の確認にとどまる",
+          "confirmedAt": "2026-08-20"
+        }
+      ],
+      "officialLinks": [
+        {
+          "operatorLabel": "JR東日本（駅構内図）",
+          "url": "https://www.jreast.co.jp/e/estation/stations/99.html"
+        },
+        {
+          "operatorLabel": "東京メトロ（構内図）",
+          "url": "https://www.tokyometro.jp/station/iidabashi/yardmap/index.html"
+        },
+        {
+          "operatorLabel": "東京都交通局（大江戸線）",
+          "url": "https://www.kotsu.metro.tokyo.jp/subway/stations/iidabashi.html"
+        }
+      ],
+      "dataQualityNote": "3社局とも構内図の詳細は画像ファイルのみで提供されており、今回のツールでは階層表記を直接確認できなかった。",
+      "sources": [
+        "https://www.jreast.co.jp/e/estation/stations/99.html",
+        "https://www.kotsu.metro.tokyo.jp/subway/stations/iidabashi.html",
+        "https://www.metro.tokyo.lg.jp/information/press/2025/07/2025073001",
+        "https://www.metro.tokyo.lg.jp/information/press/2026/07/2026072204"
+      ],
+      "operatorExplorer": {
+        "intro": "飯田橋駅には、3つの鉄道事業者がいます。電車の顔から、駅の構造と安全への取り組みを覗けます。",
+        "operators": [
+          {
+            "operatorKey": "jr-east",
+            "operatorName": "JR東日本",
+            "routeNames": [
+              "中央・総武線各駅停車"
+            ],
+            "lineColors": [
+              "#2e7d32"
+            ],
+            "description": "飯田橋駅の構内図を確認できます。中央・総武線各駅停車の駅です。",
+            "stationInfoLink": {
+              "label": "駅構内図",
+              "url": "https://www.jreast.co.jp/e/estation/stations/99.html"
+            },
+            "safetyLink": {
+              "label": "安心して利用するための取り組み",
+              "url": "https://www.jreast.co.jp/saferelief/"
+            },
+            "safetyScopeNote": "この情報は飯田橋駅専用ではなく、JR東日本全体の取り組みです。"
+          },
+          {
+            "operatorKey": "tokyo-metro",
+            "operatorName": "東京メトロ",
+            "routeNames": [
+              "東西線",
+              "有楽町線",
+              "南北線"
+            ],
+            "lineColors": [
+              "#93613a"
+            ],
+            "description": "飯田橋駅の構内図を確認できます。東西線・有楽町線・南北線が乗り入れます。",
+            "stationInfoLink": {
+              "label": "構内図",
+              "url": "https://www.tokyometro.jp/station/iidabashi/yardmap/index.html"
+            },
+            "safetyLink": {
+              "label": "安心への取り組み",
+              "url": "https://www.tokyometro.jp/safety/"
+            },
+            "safetyScopeNote": "この情報は飯田橋駅専用ではなく、東京メトロ全体の取り組みです。"
+          },
+          {
+            "operatorKey": "toei",
+            "operatorName": "都営地下鉄",
+            "routeNames": [
+              "大江戸線"
+            ],
+            "lineColors": [
+              "#1f6fa8"
+            ],
+            "description": "飯田橋駅の駅情報を確認できます。都営大江戸線の駅です。",
+            "stationInfoLink": {
+              "label": "駅情報",
+              "url": "https://www.kotsu.metro.tokyo.jp/subway/stations/iidabashi.html"
+            },
+            "safetyLink": {
+              "label": "安全・安心に向けた取組",
+              "url": "https://www.kotsu.metro.tokyo.jp/initiatives/safety/"
+            },
+            "safetyScopeNote": "この情報は飯田橋駅専用ではなく、東京都交通局全体の取り組みです。"
+          }
+        ],
+        "disclaimer": "安全への取り組みは、飯田橋駅だけでなく各事業者全体の情報を含みます。緊急時には各事業者および公的機関の最新情報を確認してください。",
+        "ifHere": {
+          "intro": "途中下車したトイレで地震が起こるかもしれない。電車が止まるかもしれない。ケースによって違うから、この駅で「命を守る行動」を考えておこう。",
+          "scenarios": [
+            {
+              "buttonLabel": "トイレで地震",
+              "place": "トイレにいるとき",
+              "title": "閉じ込められたら、どう連絡する？",
+              "body": "非常ボタンや呼出設備、扉が開かないときの連絡方法を、利用したときに確認してみよう。携帯電話を荷物に入れたままにしていないかも、自分の場合として考えておく。",
+              "check": "トイレの呼出設備・出口・駅員との連絡方法",
+              "publicLabel": "新宿区の防災情報（飯田橋駅は新宿区・千代田区・文京区にまたがります）",
+              "publicLink": "https://www.city.shinjuku.lg.jp/kusei/bousai2.html"
+            },
+            {
+              "buttonLabel": "電車が止まる",
+              "place": "知らない駅で止まったとき",
+              "title": "地上へ出る？ 駅にとどまる？",
+              "body": "事故、地震、停電など、止まった理由によって状況は変わる。構内図、駅員の案内を聞ける場所、家族への連絡方法をあらかじめ確認しておこう。",
+              "check": "改札・地上出口・案内表示・家族との連絡方法",
+              "publicLabel": "東京都防災マップ",
+              "publicLink": "https://map.bosai.metro.tokyo.lg.jp/"
+            },
+            {
+              "buttonLabel": "大雨・浸水",
+              "place": "大雨・浸水のおそれがあるとき",
+              "title": "地下へ降りてよい状況か？",
+              "body": "駅の出入口や地下通路は、地上の水から離れる場所とは限らない。浸水想定、駅の風水害対策、閉鎖される出入口、地上の高低差を平時に確認しておこう。",
+              "check": "浸水想定・出入口・止水設備・地上の高い方向",
+              "publicLabel": "新宿区洪水ハザードマップ（飯田橋駅は新宿区・千代田区・文京区にまたがります）",
+              "publicLink": "https://www.city.shinjuku.lg.jp/anzen/file03_00016.html"
+            },
+            {
+              "buttonLabel": "大雪",
+              "place": "大雪で運行が止まりそうなとき",
+              "title": "早めに帰るだけで足りる？",
+              "body": "途中で運行が止まることも考え、別路線、地上出口、長く待てる場所、帰宅を中止する判断を家族で話しておこう。実際の運行情報は各事業者で確認する。",
+              "check": "別路線・地上出口・待機できる場所・家族との約束",
+              "publicLabel": "気象庁の防災情報",
+              "publicLink": "https://www.jma.go.jp/bosai/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shinjuku",
+      "displayName": "新宿駅",
+      "highlightNote": "地上・地下に広がる巨大ターミナル",
+      "latitude": 35.6896,
+      "longitude": 139.7006,
+      "coordinateConfidence": "estimated",
+      "coordinateNote": "対象地域_一次情報リサーチメモ.md §1.1で標高API確認例として使用した新宿駅付近の座標を代表点として流用。駅全体（複数事業者・広範囲）を代表する単一点ではない",
+      "levels": [
+        {
+          "levelId": "surface",
+          "levelLabel": "地上（1F相当）",
+          "items": [
+            {
+              "operatorKey": "jr-east",
+              "operatorLabel": "JR東日本",
+              "line": "山手線（14番線、内回り）",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "official",
+              "note": "JR公式の駅構内図・バリアフリー情報で「1F」と確認済み（対象地域_一次情報リサーチメモ.md §4.1.1）"
+            },
+            {
+              "operatorKey": "odakyu",
+              "operatorLabel": "小田急電鉄",
+              "line": "小田原線（一部番線）",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "official",
+              "note": "地上ホームの存在自体は小田急公式サイトで確認済み。番線ごとの詳細な階層は未確認"
+            }
+          ]
+        },
+        {
+          "levelId": "B2",
+          "levelLabel": "B2F",
+          "items": [
+            {
+              "operatorKey": "keio",
+              "operatorLabel": "京王電鉄",
+              "line": "京王線（本線）",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "official",
+              "note": "京王電鉄公式プレスリリース（2023-08-02）・新宿区都市計画部公式ページの双方で確認"
+            }
+          ]
+        },
+        {
+          "levelId": "unconfirmed",
+          "levelLabel": "地下（階数未確認・一部で資料間の食い違いあり）",
+          "items": [
+            {
+              "operatorKey": "odakyu",
+              "operatorLabel": "小田急電鉄",
+              "line": "小田原線（一部番線）",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "official",
+              "note": "地下ホームの存在自体は小田急公式サイトで確認済み。具体的な階数は未確認"
+            },
+            {
+              "operatorKey": "keio",
+              "operatorLabel": "京王電鉄",
+              "line": "京王新線（都営新宿線と相互直通）",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "estimated",
+              "note": "⚠️京王電鉄の2つの公式資料間で階数表記が食い違う：総合構内図（2025年3月末現在）は「B2F」、車いす経路の階層図（2026年3月末現在）は「B5F」と記載。本セッションでは確定できず、要データ確認"
+            },
+            {
+              "operatorKey": "tokyo-metro",
+              "operatorLabel": "東京メトロ",
+              "line": "丸ノ内線",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "estimated",
+              "note": "地下駅であることは確認済みだが、公式資料に階数の本文記載なし"
+            },
+            {
+              "operatorKey": "toei",
+              "operatorLabel": "都営地下鉄",
+              "line": "新宿線・大江戸線",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "estimated",
+              "note": "同上"
+            }
+          ]
+        }
+      ],
+      "constructionNotes": [
+        {
+          "note": "新宿駅西口地区開発計画（小田急電鉄・東京メトロ・東急不動産、地上48階・地下5階・高さ約260m、竣工予定2029年度）",
+          "confirmedAt": "2026-08-20"
+        },
+        {
+          "note": "京王線新宿駅総合改善事業（京王電鉄、工期令和6〜13年度。地下2階ホームを丸ノ内線側へ約25m延伸予定。2025年度時点は解体工事段階）",
+          "confirmedAt": "2026-08-20"
+        },
+        {
+          "note": "新宿駅西口駅前広場再整備（2025年5月着工、2025〜2026年に順次切替え予定）",
+          "confirmedAt": "2026-08-20"
+        }
+      ],
+      "officialLinks": [
+        {
+          "operatorLabel": "東京メトロ（駅情報）",
+          "url": "https://www.tokyometro.jp/station/shinjuku/index.html"
+        },
+        {
+          "operatorLabel": "都営地下鉄（駅情報）",
+          "url": "https://www.kotsu.metro.tokyo.jp/subway/stations/shinjuku.html"
+        },
+        {
+          "operatorLabel": "京王電鉄（構内図PDF）",
+          "url": "https://www.keio.co.jp/train/station/station_map/pdf/ko01_shinjuku.pdf"
+        },
+        {
+          "operatorLabel": "京王電鉄（京王新線 階層図PDF）",
+          "url": "https://www.keio.co.jp/train/station/station_map/pdf/ko01_newline_shinjuku_floor_map.pdf"
+        }
+      ],
+      "dataQualityNote": "新宿駅は事業者数・路線数が非常に多く、今回のツールでは各社構内図（多くが画像）から階数を網羅的に確認しきれていない。とくに京王新線・都営新宿線側ホームの階数は資料間で食い違いがあり要確認。",
+      "sources": [
+        "https://www.jreast.co.jp/estation/stations/1246.html",
+        "https://www.tokyometro.jp/station/shinjuku/index.html",
+        "https://www.kotsu.metro.tokyo.jp/subway/stations/shinjuku.html",
+        "https://www.keio.co.jp/train/station/station_map/pdf/ko01_shinjuku.pdf",
+        "https://www.keio.co.jp/train/station/station_map/pdf/ko01_newline_shinjuku_floor_map.pdf"
+      ],
+      "operatorExplorer": {
+        "intro": "新宿駅には、5つの鉄道事業者がいます。電車の顔から、駅の構造と安全への取り組みを覗けます。",
+        "operators": [
+          {
+            "operatorKey": "jr-east",
+            "operatorName": "JR東日本",
+            "routeNames": [
+              "山手線ほか"
+            ],
+            "lineColors": [
+              "#2e7d32"
+            ],
+            "description": "新宿駅の構内図・バリアフリー情報を確認できます。山手線ほか複数路線が乗り入れます。",
+            "stationInfoLink": {
+              "label": "駅構内図・バリアフリー情報",
+              "url": "https://www.jreast.co.jp/estation/stations/866.html"
+            },
+            "safetyLink": {
+              "label": "安心して利用するための取り組み",
+              "url": "https://www.jreast.co.jp/saferelief/"
+            },
+            "safetyScopeNote": "この情報は新宿駅専用ではなく、JR東日本全体の取り組みです。"
+          },
+          {
+            "operatorKey": "tokyo-metro",
+            "operatorName": "東京メトロ",
+            "routeNames": [
+              "丸ノ内線"
+            ],
+            "lineColors": [
+              "#93613a"
+            ],
+            "description": "新宿駅の駅情報を確認できます。丸ノ内線の駅です。",
+            "stationInfoLink": {
+              "label": "駅情報",
+              "url": "https://www.tokyometro.jp/station/shinjuku/index.html"
+            },
+            "safetyLink": {
+              "label": "安心への取り組み",
+              "url": "https://www.tokyometro.jp/safety/"
+            },
+            "safetyScopeNote": "この情報は新宿駅専用ではなく、東京メトロ全体の取り組みです。"
+          },
+          {
+            "operatorKey": "toei",
+            "operatorName": "都営地下鉄",
+            "routeNames": [
+              "新宿線",
+              "大江戸線"
+            ],
+            "lineColors": [
+              "#1f6fa8"
+            ],
+            "description": "新宿駅の駅情報を確認できます。都営新宿線・大江戸線が乗り入れます。",
+            "stationInfoLink": {
+              "label": "駅情報",
+              "url": "https://www.kotsu.metro.tokyo.jp/subway/stations/shinjuku.html"
+            },
+            "safetyLink": {
+              "label": "安全・安心に向けた取組",
+              "url": "https://www.kotsu.metro.tokyo.jp/initiatives/safety/"
+            },
+            "safetyScopeNote": "この情報は新宿駅専用ではなく、東京都交通局全体の取り組みです。"
+          },
+          {
+            "operatorKey": "keio",
+            "operatorName": "京王電鉄",
+            "routeNames": [
+              "京王線",
+              "京王新線"
+            ],
+            "lineColors": [
+              "#b8860b"
+            ],
+            "description": "新宿駅の駅情報・構内図を確認できます。京王線・京王新線の駅です。",
+            "stationInfoLink": {
+              "label": "新宿駅｜電車に乗る｜京王電鉄",
+              "url": "https://www.keio.co.jp/train/station/ko01_shinjuku/"
+            },
+            "safetyLink": {
+              "label": "自然災害対策",
+              "url": "https://www.keio.co.jp/train/safety/security_feature/natural_calamity.html"
+            },
+            "safetyScopeNote": "この情報は新宿駅専用ではなく、京王電鉄全体の取り組みです。"
+          },
+          {
+            "operatorKey": "odakyu",
+            "operatorName": "小田急電鉄",
+            "routeNames": [
+              "小田原線"
+            ],
+            "lineColors": [
+              "#1f9e7a"
+            ],
+            "description": "新宿駅の構内図・バリアフリー設備を確認できます。小田急小田原線の起点駅です。",
+            "stationInfoLink": {
+              "label": "新宿駅のご案内",
+              "url": "https://www.odakyu.jp/station/shinjuku/"
+            },
+            "safetyLink": {
+              "label": "安全対策の強化",
+              "url": "https://www.odakyu.jp/sustainability/safety/countermeasure/"
+            },
+            "safetyScopeNote": "この情報は新宿駅専用ではなく、小田急電鉄全体の取り組みです。"
+          }
+        ],
+        "disclaimer": "安全への取り組みは、新宿駅だけでなく各事業者全体の情報を含みます。緊急時には各事業者および公的機関の最新情報を確認してください。",
+        "ifHere": {
+          "intro": "途中下車したトイレで地震が起こるかもしれない。電車が止まるかもしれない。ケースによって違うから、この駅で「命を守る行動」を考えておこう。",
+          "scenarios": [
+            {
+              "buttonLabel": "トイレで地震",
+              "place": "トイレにいるとき",
+              "title": "閉じ込められたら、どう連絡する？",
+              "body": "非常ボタンや呼出設備、扉が開かないときの連絡方法を、利用したときに確認してみよう。携帯電話を荷物に入れたままにしていないかも、自分の場合として考えておく。",
+              "check": "トイレの呼出設備・出口・駅員との連絡方法",
+              "publicLabel": "新宿区の防災情報",
+              "publicLink": "https://www.city.shinjuku.lg.jp/kusei/bousai2.html"
+            },
+            {
+              "buttonLabel": "電車が止まる",
+              "place": "知らない駅で止まったとき",
+              "title": "地上へ出る？ 駅にとどまる？",
+              "body": "事故、地震、停電など、止まった理由によって状況は変わる。構内図、駅員の案内を聞ける場所、家族への連絡方法をあらかじめ確認しておこう。",
+              "check": "改札・地上出口・案内表示・家族との連絡方法",
+              "publicLabel": "東京都防災マップ",
+              "publicLink": "https://map.bosai.metro.tokyo.lg.jp/"
+            },
+            {
+              "buttonLabel": "大雨・浸水",
+              "place": "大雨・浸水のおそれがあるとき",
+              "title": "地下へ降りてよい状況か？",
+              "body": "駅の出入口や地下通路は、地上の水から離れる場所とは限らない。浸水想定、駅の風水害対策、閉鎖される出入口、地上の高低差を平時に確認しておこう。",
+              "check": "浸水想定・出入口・止水設備・地上の高い方向",
+              "publicLabel": "新宿区洪水ハザードマップ",
+              "publicLink": "https://www.city.shinjuku.lg.jp/anzen/file03_00016.html"
+            },
+            {
+              "buttonLabel": "大雪",
+              "place": "大雪で運行が止まりそうなとき",
+              "title": "早めに帰るだけで足りる？",
+              "body": "途中で運行が止まることも考え、別路線、地上出口、長く待てる場所、帰宅を中止する判断を家族で話しておこう。実際の運行情報は各事業者で確認する。",
+              "check": "別路線・地上出口・待機できる場所・家族との約束",
+              "publicLabel": "気象庁の防災情報",
+              "publicLink": "https://www.jma.go.jp/bosai/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shinjuku-sanchome",
+      "displayName": "新宿三丁目駅",
+      "highlightNote": "丸ノ内線・副都心線・都営新宿線",
+      "latitude": 35.691003,
+      "longitude": 139.704781,
+      "coordinateConfidence": "estimated",
+      "coordinateNote": "既存データ（station_ground_points.json「新宿三丁目駅・伊勢丹角」）の座標を再利用。街の代表地点（伊勢丹角）であり、駅全体の中心点ではない",
+      "levels": [
+        {
+          "levelId": "surface",
+          "levelLabel": "地上",
+          "items": [
+            {
+              "operatorKey": "tokyo-metro",
+              "operatorLabel": "東京メトロ",
+              "label": "伊勢丹角（街の代表出入口、B4出口付近）",
+              "itemType": "entrance",
+              "confidence": "official",
+              "note": "対象地域_一次情報リサーチメモ.md §5.2で確認済み。丸ノ内線側のエレベーターが稼働（6:00〜23:00）"
+            }
+          ]
+        },
+        {
+          "levelId": "unconfirmed",
+          "levelLabel": "地下（階数未確認）",
+          "items": [
+            {
+              "operatorKey": "tokyo-metro",
+              "operatorLabel": "東京メトロ",
+              "line": "丸ノ内線（M09）",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "estimated",
+              "note": "地下駅であることは確認済みだが、公式資料に階数・深度の記載なし（§5.1.1、既存調査結果）"
+            },
+            {
+              "operatorKey": "tokyo-metro",
+              "operatorLabel": "東京メトロ",
+              "line": "副都心線（F13）",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "estimated",
+              "note": "同上"
+            },
+            {
+              "operatorKey": "toei",
+              "operatorLabel": "都営地下鉄",
+              "line": "新宿線（S02）",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "estimated",
+              "note": "地下駅であることは確認済みだが、公式資料に階数の記載なし"
+            }
+          ]
+        }
+      ],
+      "officialLinks": [
+        {
+          "operatorLabel": "東京メトロ（駅情報）",
+          "url": "https://www.tokyometro.jp/station/shinjuku-sanchome/index.html"
+        },
+        {
+          "operatorLabel": "都営地下鉄（駅情報）",
+          "url": "https://www.kotsu.metro.tokyo.jp/subway/stations/shinjuku-sanchome.html"
+        }
+      ],
+      "dataQualityNote": "丸ノ内線・副都心線・都営新宿線いずれも、ホームの正確な階層（地下◯階）は公式資料で確認できていない。3路線の乗換が改札内か改札外かも未確認。",
+      "sources": [
+        "https://www.tokyometro.jp/station/shinjuku-sanchome/index.html",
+        "https://www.kotsu.metro.tokyo.jp/subway/stations/shinjuku-sanchome.html"
+      ],
+      "operatorExplorer": {
+        "intro": "新宿三丁目駅には、2つの鉄道事業者がいます。電車の顔から、駅の構造と安全への取り組みを覗けます。",
+        "operators": [
+          {
+            "operatorKey": "tokyo-metro",
+            "operatorName": "東京メトロ",
+            "routeNames": [
+              "丸ノ内線",
+              "副都心線"
+            ],
+            "lineColors": [
+              "#93613a"
+            ],
+            "description": "新宿三丁目駅の駅情報を確認できます。丸ノ内線・副都心線が乗り入れます。",
+            "stationInfoLink": {
+              "label": "駅情報",
+              "url": "https://www.tokyometro.jp/station/shinjuku-sanchome/index.html"
+            },
+            "safetyLink": {
+              "label": "安心への取り組み",
+              "url": "https://www.tokyometro.jp/safety/"
+            },
+            "safetyScopeNote": "この情報は新宿三丁目駅専用ではなく、東京メトロ全体の取り組みです。"
+          },
+          {
+            "operatorKey": "toei",
+            "operatorName": "都営地下鉄",
+            "routeNames": [
+              "新宿線"
+            ],
+            "lineColors": [
+              "#1f6fa8"
+            ],
+            "description": "新宿三丁目駅の駅情報を確認できます。都営新宿線の駅です。",
+            "stationInfoLink": {
+              "label": "駅情報",
+              "url": "https://www.kotsu.metro.tokyo.jp/subway/stations/shinjuku-sanchome.html"
+            },
+            "safetyLink": {
+              "label": "安全・安心に向けた取組",
+              "url": "https://www.kotsu.metro.tokyo.jp/initiatives/safety/"
+            },
+            "safetyScopeNote": "この情報は新宿三丁目駅専用ではなく、東京都交通局全体の取り組みです。"
+          }
+        ],
+        "disclaimer": "安全への取り組みは、新宿三丁目駅だけでなく各事業者全体の情報を含みます。緊急時には各事業者および公的機関の最新情報を確認してください。",
+        "ifHere": {
+          "intro": "途中下車したトイレで地震が起こるかもしれない。電車が止まるかもしれない。ケースによって違うから、この駅で「命を守る行動」を考えておこう。",
+          "scenarios": [
+            {
+              "buttonLabel": "トイレで地震",
+              "place": "トイレにいるとき",
+              "title": "閉じ込められたら、どう連絡する？",
+              "body": "非常ボタンや呼出設備、扉が開かないときの連絡方法を、利用したときに確認してみよう。携帯電話を荷物に入れたままにしていないかも、自分の場合として考えておく。",
+              "check": "トイレの呼出設備・出口・駅員との連絡方法",
+              "publicLabel": "新宿区の防災情報",
+              "publicLink": "https://www.city.shinjuku.lg.jp/kusei/bousai2.html"
+            },
+            {
+              "buttonLabel": "電車が止まる",
+              "place": "知らない駅で止まったとき",
+              "title": "地上へ出る？ 駅にとどまる？",
+              "body": "事故、地震、停電など、止まった理由によって状況は変わる。構内図、駅員の案内を聞ける場所、家族への連絡方法をあらかじめ確認しておこう。",
+              "check": "改札・地上出口・案内表示・家族との連絡方法",
+              "publicLabel": "東京都防災マップ",
+              "publicLink": "https://map.bosai.metro.tokyo.lg.jp/"
+            },
+            {
+              "buttonLabel": "大雨・浸水",
+              "place": "大雨・浸水のおそれがあるとき",
+              "title": "地下へ降りてよい状況か？",
+              "body": "駅の出入口や地下通路は、地上の水から離れる場所とは限らない。浸水想定、駅の風水害対策、閉鎖される出入口、地上の高低差を平時に確認しておこう。",
+              "check": "浸水想定・出入口・止水設備・地上の高い方向",
+              "publicLabel": "新宿区洪水ハザードマップ",
+              "publicLink": "https://www.city.shinjuku.lg.jp/anzen/file03_00016.html"
+            },
+            {
+              "buttonLabel": "大雪",
+              "place": "大雪で運行が止まりそうなとき",
+              "title": "早めに帰るだけで足りる？",
+              "body": "途中で運行が止まることも考え、別路線、地上出口、長く待てる場所、帰宅を中止する判断を家族で話しておこう。実際の運行情報は各事業者で確認する。",
+              "check": "別路線・地上出口・待機できる場所・家族との約束",
+              "publicLabel": "気象庁の防災情報",
+              "publicLink": "https://www.jma.go.jp/bosai/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "zoshigaya-kishibojin",
+      "displayName": "雑司が谷駅／鬼子母神前停留場",
+      "highlightNote": "地下の副都心線と地上の都電",
+      "latitude": 35.72057,
+      "longitude": 139.71296,
+      "coordinateConfidence": "official",
+      "coordinateNote": "都電荒川線「鬼子母神前」停留場の代表座標（国土数値情報N02由来、公式サイト埋め込み地図座標）を、乗換駅としてのマーカー位置に使用。雑司が谷駅（副都心線）自体の座標は地図サービス3社で最大約200m食い違い未確定（station_ground_points.json参照）",
+      "levels": [
+        {
+          "levelId": "surface",
+          "levelLabel": "地上",
+          "items": [
+            {
+              "operatorKey": "toden",
+              "operatorLabel": "東京都交通局（都電荒川線）",
+              "line": "東京さくらトラム",
+              "label": "鬼子母神前停留場",
+              "itemType": "platform",
+              "confidence": "official",
+              "note": "対象地域_一次情報リサーチメモ.md §3参照。前停留場：都電雑司ヶ谷、次停留場：学習院下"
+            }
+          ]
+        },
+        {
+          "levelId": "unconfirmed",
+          "levelLabel": "地下（階数未確認）",
+          "items": [
+            {
+              "operatorKey": "tokyo-metro",
+              "operatorLabel": "東京メトロ",
+              "line": "副都心線（F10）",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "estimated",
+              "note": "「開削工法による地下4階建て構造（B4Fホーム）」という記述が独立した2つの二次情報源（Reports for the future、東京メトロ公式の出入口・エレベーター経路の記載内容）で整合するが、東京メトロ公式の構内立体図そのものでは確認できていない。地表から33.8mという二次情報の数値は出典不明のため不採用（対象地域_一次情報リサーチメモ.md §5.3）"
+            }
+          ]
+        }
+      ],
+      "officialLinks": [
+        {
+          "operatorLabel": "東京メトロ（駅情報）",
+          "url": "https://www.tokyometro.jp/station/zoshigaya/index.html"
+        },
+        {
+          "operatorLabel": "東京都交通局（鬼子母神前停留場）",
+          "url": "https://www.kotsu.metro.tokyo.jp/toden/stations/kishibojimmae/"
+        }
+      ],
+      "officialLinksNote": "都電荒川線は東京都交通局公式サイト内の停留場ページ、副都心線は東京メトロ公式サイト内の駅ページを別々に案内する",
+      "sources": [
+        "https://www.tokyometro.jp/station/zoshigaya/index.html",
+        "https://www.tokyometro.jp/station/zoshigaya/accessibility/index.html",
+        "https://www.kotsu.metro.tokyo.jp/toden/stations/kishibojimmae/"
+      ],
+      "operatorExplorer": {
+        "intro": "雑司が谷駅／鬼子母神前停留場には、2つの事業者があります。電車の顔から、駅の構造と安全への取り組みを覗けます。",
+        "operators": [
+          {
+            "operatorKey": "tokyo-metro",
+            "operatorName": "東京メトロ",
+            "routeNames": [
+              "副都心線"
+            ],
+            "lineColors": [
+              "#93613a"
+            ],
+            "description": "雑司が谷駅の駅情報を確認できます。副都心線が乗り入れます。",
+            "stationInfoLink": {
+              "label": "雑司が谷駅の駅情報",
+              "url": "https://www.tokyometro.jp/station/zoshigaya/index.html"
+            },
+            "safetyLink": {
+              "label": "安心への取り組み",
+              "url": "https://www.tokyometro.jp/safety/"
+            },
+            "safetyScopeNote": "この情報は雑司が谷駅専用ではなく、東京メトロ全体の取り組みです。"
+          },
+          {
+            "operatorKey": "toden",
+            "operatorName": "東京都交通局（都電荒川線）",
+            "routeNames": [
+              "東京さくらトラム（都電荒川線）"
+            ],
+            "lineColors": [
+              "#546e7a"
+            ],
+            "description": "鬼子母神前停留場の情報を確認できます。東京さくらトラム（都電荒川線）の停留場です。",
+            "stationInfoLink": {
+              "label": "鬼子母神前停留場の情報",
+              "url": "https://www.kotsu.metro.tokyo.jp/toden/stations/kishibojimmae/"
+            },
+            "safetyLink": {
+              "label": "安全・安心に向けた取組",
+              "url": "https://www.kotsu.metro.tokyo.jp/initiatives/safety/"
+            },
+            "safetyScopeNote": "この情報は鬼子母神前停留場専用ではなく、東京都交通局全体（都営地下鉄・都電荒川線・都営バス等共通）の取り組みです。"
+          }
+        ],
+        "disclaimer": "安全への取り組みは、雑司が谷駅／鬼子母神前停留場だけでなく各事業者全体の情報を含みます。緊急時には各事業者および公的機関の最新情報を確認してください。",
+        "ifHere": {
+          "intro": "途中下車したトイレで地震が起こるかもしれない。電車が止まるかもしれない。ケースによって違うから、この駅で「命を守る行動」を考えておこう。",
+          "scenarios": [
+            {
+              "buttonLabel": "トイレで地震",
+              "place": "トイレにいるとき",
+              "title": "閉じ込められたら、どう連絡する？",
+              "body": "非常ボタンや呼出設備、扉が開かないときの連絡方法を、利用したときに確認してみよう。携帯電話を荷物に入れたままにしていないかも、自分の場合として考えておく。",
+              "check": "トイレの呼出設備・出口・駅員との連絡方法",
+              "publicLabel": "豊島区の防災情報",
+              "publicLink": "https://www.city.toshima.lg.jp/042/bosai/taisaku/yobo/kokorogamae/007197.html"
+            },
+            {
+              "buttonLabel": "電車が止まる",
+              "place": "知らない駅で止まったとき",
+              "title": "地上へ出る？ 駅にとどまる？",
+              "body": "事故、地震、停電など、止まった理由によって状況は変わる。構内図、駅員の案内を聞ける場所、家族への連絡方法をあらかじめ確認しておこう。",
+              "check": "改札・地上出口・案内表示・家族との連絡方法",
+              "publicLabel": "東京都防災マップ",
+              "publicLink": "https://map.bosai.metro.tokyo.lg.jp/"
+            },
+            {
+              "buttonLabel": "大雨・浸水",
+              "place": "大雨・浸水のおそれがあるとき",
+              "title": "地下へ降りてよい状況か？",
+              "body": "駅の出入口や地下通路は、地上の水から離れる場所とは限らない。浸水想定、駅の風水害対策、閉鎖される出入口、地上の高低差を平時に確認しておこう。",
+              "check": "浸水想定・出入口・止水設備・地上の高い方向",
+              "publicLabel": "豊島区洪水・内水ハザードマップ",
+              "publicLink": "https://www.city.toshima.lg.jp/042/bosai/taisaku/hazard-map/010305.html"
+            },
+            {
+              "buttonLabel": "大雪",
+              "place": "大雪で運行が止まりそうなとき",
+              "title": "早めに帰るだけで足りる？",
+              "body": "途中で運行が止まることも考え、別路線、地上出口、長く待てる場所、帰宅を中止する判断を家族で話しておこう。実際の運行情報は各事業者で確認する。",
+              "check": "別路線・地上出口・待機できる場所・家族との約束",
+              "publicLabel": "気象庁の防災情報",
+              "publicLink": "https://www.jma.go.jp/bosai/"
+            }
+          ]
+        }
+      },
+      "entrancePoints": [
+        {
+          "id": "zoshigaya-entrance-1",
+          "label": "雑司が谷駅 出入口１",
+          "latitude": 35.72080975587344,
+          "longitude": 139.71549072295906,
+          "confidence": "estimated",
+          "coordinateNote": "すみれさんから提供された座標（雑1）。取得方法の詳細（使用地図サービス等）は明記されていないため、他の手動確認座標と同じ基準で確からしさ区分は「estimated」としている"
+        },
+        {
+          "id": "zoshigaya-entrance-2",
+          "label": "雑司が谷駅 出入口２",
+          "latitude": 35.719665584571516,
+          "longitude": 139.71409597812374,
+          "confidence": "estimated",
+          "coordinateNote": "すみれさんから提供された座標（雑2）。取得方法の詳細（使用地図サービス等）は明記されていないため、他の手動確認座標と同じ基準で確からしさ区分は「estimated」としている"
+        },
+        {
+          "id": "zoshigaya-entrance-3",
+          "label": "雑司が谷駅 出入口３",
+          "latitude": 35.71862248800621,
+          "longitude": 139.7143802922567,
+          "confidence": "estimated",
+          "coordinateNote": "すみれさんから提供された座標（雑3）。取得方法の詳細（使用地図サービス等）は明記されていないため、他の手動確認座標と同じ基準で確からしさ区分は「estimated」としている"
+        }
+      ]
+    },
+    {
+      "id": "otsuka",
+      "displayName": "大塚駅／大塚駅前停留場",
+      "highlightNote": "JR高架と都電の交差",
+      "latitude": 35.732064,
+      "longitude": 139.728491,
+      "coordinateConfidence": "official",
+      "coordinateNote": "JR大塚駅北口の代表地点（station_ground_points.json「otsuka-north-exit-ground」、地理院地図での位置調整・DEM1A標高取得済み）",
+      "levels": [
+        {
+          "levelId": "elevated",
+          "levelLabel": "地上・高架（2F相当）",
+          "items": [
+            {
+              "operatorKey": "jr-east",
+              "operatorLabel": "JR東日本",
+              "line": "山手線内回り（1番線）",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "official",
+              "note": "JR公式「駅構内図・バリアフリー情報」で「2F相当」と確認済み（対象地域_一次情報リサーチメモ.md §4.1.1）。高架の正確な高さは要データ確認"
+            }
+          ]
+        },
+        {
+          "levelId": "surface",
+          "levelLabel": "地上",
+          "items": [
+            {
+              "operatorKey": "toden",
+              "operatorLabel": "東京都交通局（都電荒川線）",
+              "line": "東京さくらトラム",
+              "label": "大塚駅前停留場",
+              "itemType": "platform",
+              "confidence": "official",
+              "note": "国土数値情報N02由来の代表座標を使用（対象地域_一次情報リサーチメモ.md §3.1）。JR高架の下を都電が地上で横切る位置関係"
+            }
+          ]
+        }
+      ],
+      "officialLinks": [
+        {
+          "operatorLabel": "JR東日本（駅の情報）",
+          "url": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=330"
+        },
+        {
+          "operatorLabel": "東京都交通局（大塚駅前停留場）",
+          "url": "https://www.kotsu.metro.tokyo.jp/toden/stations/otsuka-ekimae/"
+        }
+      ],
+      "sources": [
+        "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=330",
+        "https://www.kotsu.metro.tokyo.jp/toden/stations/otsuka-ekimae/"
+      ],
+      "operatorExplorer": {
+        "intro": "大塚駅／大塚駅前停留場には、2つの鉄道事業者がいます。電車の顔から、駅の構造と安全への取り組みを覗けます。",
+        "operators": [
+          {
+            "operatorKey": "jr-east",
+            "operatorName": "JR東日本",
+            "routeNames": [
+              "山手線"
+            ],
+            "lineColors": [
+              "#2e7d32"
+            ],
+            "description": "大塚駅の駅情報を確認できます。山手線の駅です。",
+            "stationInfoLink": {
+              "label": "駅の情報",
+              "url": "https://www.jreast.co.jp/estation/station/info.aspx?StationCd=330"
+            },
+            "safetyLink": {
+              "label": "安心して利用するための取り組み",
+              "url": "https://www.jreast.co.jp/saferelief/"
+            },
+            "safetyScopeNote": "この情報は大塚駅専用ではなく、JR東日本全体の取り組みです。"
+          },
+          {
+            "operatorKey": "toden",
+            "operatorName": "東京都交通局（都電荒川線）",
+            "routeNames": [
+              "東京さくらトラム"
+            ],
+            "lineColors": [
+              "#546e7a"
+            ],
+            "description": "大塚駅前停留場の情報を確認できます。都電荒川線（東京さくらトラム）の停留場です。",
+            "stationInfoLink": {
+              "label": "駅情報",
+              "url": "https://www.kotsu.metro.tokyo.jp/toden/stations/otsuka-ekimae/"
+            },
+            "safetyLink": {
+              "label": "安全・安心に向けた取組",
+              "url": "https://www.kotsu.metro.tokyo.jp/initiatives/safety/"
+            },
+            "safetyScopeNote": "この情報は大塚駅前停留場専用ではなく、東京都交通局全体の取り組みです。"
+          }
+        ],
+        "disclaimer": "安全への取り組みは、大塚駅／大塚駅前停留場だけでなく各事業者全体の情報を含みます。緊急時には各事業者および公的機関の最新情報を確認してください。",
+        "ifHere": {
+          "intro": "途中下車したトイレで地震が起こるかもしれない。電車が止まるかもしれない。ケースによって違うから、この駅で「命を守る行動」を考えておこう。",
+          "scenarios": [
+            {
+              "buttonLabel": "トイレで地震",
+              "place": "トイレにいるとき",
+              "title": "閉じ込められたら、どう連絡する？",
+              "body": "非常ボタンや呼出設備、扉が開かないときの連絡方法を、利用したときに確認してみよう。携帯電話を荷物に入れたままにしていないかも、自分の場合として考えておく。",
+              "check": "トイレの呼出設備・出口・駅員との連絡方法",
+              "publicLabel": "豊島区の防災情報",
+              "publicLink": "https://www.city.toshima.lg.jp/042/bosai/taisaku/yobo/kokorogamae/007197.html"
+            },
+            {
+              "buttonLabel": "電車が止まる",
+              "place": "知らない駅で止まったとき",
+              "title": "地上へ出る？ 駅にとどまる？",
+              "body": "事故、地震、停電など、止まった理由によって状況は変わる。構内図、駅員の案内を聞ける場所、家族への連絡方法をあらかじめ確認しておこう。",
+              "check": "改札・地上出口・案内表示・家族との連絡方法",
+              "publicLabel": "東京都防災マップ",
+              "publicLink": "https://map.bosai.metro.tokyo.lg.jp/"
+            },
+            {
+              "buttonLabel": "大雨・浸水",
+              "place": "大雨・浸水のおそれがあるとき",
+              "title": "地下へ降りてよい状況か？",
+              "body": "駅の出入口や地下通路は、地上の水から離れる場所とは限らない。浸水想定、駅の風水害対策、閉鎖される出入口、地上の高低差を平時に確認しておこう。",
+              "check": "浸水想定・出入口・止水設備・地上の高い方向",
+              "publicLabel": "豊島区洪水・内水ハザードマップ",
+              "publicLink": "https://www.city.toshima.lg.jp/042/bosai/taisaku/hazard-map/010305.html"
+            },
+            {
+              "buttonLabel": "大雪",
+              "place": "大雪で運行が止まりそうなとき",
+              "title": "早めに帰るだけで足りる？",
+              "body": "途中で運行が止まることも考え、別路線、地上出口、長く待てる場所、帰宅を中止する判断を家族で話しておこう。実際の運行情報は各事業者で確認する。",
+              "check": "別路線・地上出口・待機できる場所・家族との約束",
+              "publicLabel": "気象庁の防災情報",
+              "publicLink": "https://www.jma.go.jp/bosai/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "higashi-shinjuku",
+      "displayName": "東新宿駅",
+      "highlightNote": "大江戸線と上下に分かれた副都心線ホーム",
+      "latitude": 35.6958,
+      "longitude": 139.7057,
+      "coordinateConfidence": "estimated",
+      "coordinateNote": "この実装環境では地図サービスの座標を自動取得できなかったため、一般に知られる駅の位置に基づく概算値。地理院地図での確認を推奨",
+      "levels": [
+        {
+          "levelId": "unconfirmed",
+          "levelLabel": "地下（階数未確認）",
+          "items": [
+            {
+              "operatorKey": "toei",
+              "operatorLabel": "都営地下鉄",
+              "line": "大江戸線（E-02）",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "official",
+              "note": "地下駅であることは東京都交通局公式ページで確認済み（エレベーター・エスカレーター設置台数の記載あり）。具体的な階数は公式資料に記載なし"
+            },
+            {
+              "operatorKey": "tokyo-metro",
+              "operatorLabel": "東京メトロ",
+              "line": "副都心線（F-12）",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "official",
+              "note": "地下駅であることは東京メトロ公式ページで確認済み。「渋谷方面・池袋方面ホームが上下2層に分かれる」という情報はWikipediaにのみ記載があり、公式資料での確認はできていないため、階層図には反映していない（参考情報として本欄に記載するにとどめる）"
+            }
+          ]
+        }
+      ],
+      "officialLinks": [
+        {
+          "operatorLabel": "東京メトロ（構内図）",
+          "url": "https://www.tokyometro.jp/station/higashi-shinjuku/yardmap/index_print.html"
+        },
+        {
+          "operatorLabel": "東京都交通局（駅情報）",
+          "url": "https://www.kotsu.metro.tokyo.jp/subway/stations/higashi-shinjuku.html"
+        }
+      ],
+      "dataQualityNote": "出入口案内の取得時、他駅（大手町駅）の内容が混入する既知の不具合が再発したため、出入口の詳細は採用していない。副都心線ホームの上下2層構造・大江戸線の深さのメートル数値は、いずれもWikipedia等の二次情報にのみ記載があり公式資料で確認できないため未採用。",
+      "sources": [
+        "https://www.tokyometro.jp/station/higashi-shinjuku/index.html",
+        "https://www.kotsu.metro.tokyo.jp/subway/stations/higashi-shinjuku.html"
+      ],
+      "operatorExplorer": {
+        "intro": "東新宿駅には、2つの鉄道事業者がいます。電車の顔から、駅の構造と安全への取り組みを覗けます。",
+        "operators": [
+          {
+            "operatorKey": "tokyo-metro",
+            "operatorName": "東京メトロ",
+            "routeNames": [
+              "副都心線"
+            ],
+            "lineColors": [
+              "#93613a"
+            ],
+            "description": "東新宿駅の構内図を確認できます。副都心線の駅です。",
+            "stationInfoLink": {
+              "label": "構内図",
+              "url": "https://www.tokyometro.jp/station/higashi-shinjuku/yardmap/index_print.html"
+            },
+            "safetyLink": {
+              "label": "安心への取り組み",
+              "url": "https://www.tokyometro.jp/safety/"
+            },
+            "safetyScopeNote": "この情報は東新宿駅専用ではなく、東京メトロ全体の取り組みです。"
+          },
+          {
+            "operatorKey": "toei",
+            "operatorName": "都営地下鉄",
+            "routeNames": [
+              "大江戸線"
+            ],
+            "lineColors": [
+              "#1f6fa8"
+            ],
+            "description": "東新宿駅の駅情報を確認できます。都営大江戸線の駅です。",
+            "stationInfoLink": {
+              "label": "駅情報",
+              "url": "https://www.kotsu.metro.tokyo.jp/subway/stations/higashi-shinjuku.html"
+            },
+            "safetyLink": {
+              "label": "安全・安心に向けた取組",
+              "url": "https://www.kotsu.metro.tokyo.jp/initiatives/safety/"
+            },
+            "safetyScopeNote": "この情報は東新宿駅専用ではなく、東京都交通局全体の取り組みです。"
+          }
+        ],
+        "disclaimer": "安全への取り組みは、東新宿駅だけでなく各事業者全体の情報を含みます。緊急時には各事業者および公的機関の最新情報を確認してください。",
+        "ifHere": {
+          "intro": "途中下車したトイレで地震が起こるかもしれない。電車が止まるかもしれない。ケースによって違うから、この駅で「命を守る行動」を考えておこう。",
+          "scenarios": [
+            {
+              "buttonLabel": "トイレで地震",
+              "place": "トイレにいるとき",
+              "title": "閉じ込められたら、どう連絡する？",
+              "body": "非常ボタンや呼出設備、扉が開かないときの連絡方法を、利用したときに確認してみよう。携帯電話を荷物に入れたままにしていないかも、自分の場合として考えておく。",
+              "check": "トイレの呼出設備・出口・駅員との連絡方法",
+              "publicLabel": "新宿区の防災情報",
+              "publicLink": "https://www.city.shinjuku.lg.jp/kusei/bousai2.html"
+            },
+            {
+              "buttonLabel": "電車が止まる",
+              "place": "知らない駅で止まったとき",
+              "title": "地上へ出る？ 駅にとどまる？",
+              "body": "事故、地震、停電など、止まった理由によって状況は変わる。構内図、駅員の案内を聞ける場所、家族への連絡方法をあらかじめ確認しておこう。",
+              "check": "改札・地上出口・案内表示・家族との連絡方法",
+              "publicLabel": "東京都防災マップ",
+              "publicLink": "https://map.bosai.metro.tokyo.lg.jp/"
+            },
+            {
+              "buttonLabel": "大雨・浸水",
+              "place": "大雨・浸水のおそれがあるとき",
+              "title": "地下へ降りてよい状況か？",
+              "body": "駅の出入口や地下通路は、地上の水から離れる場所とは限らない。浸水想定、駅の風水害対策、閉鎖される出入口、地上の高低差を平時に確認しておこう。",
+              "check": "浸水想定・出入口・止水設備・地上の高い方向",
+              "publicLabel": "新宿区洪水ハザードマップ",
+              "publicLink": "https://www.city.shinjuku.lg.jp/anzen/file03_00016.html"
+            },
+            {
+              "buttonLabel": "大雪",
+              "place": "大雪で運行が止まりそうなとき",
+              "title": "早めに帰るだけで足りる？",
+              "body": "途中で運行が止まることも考え、別路線、地上出口、長く待てる場所、帰宅を中止する判断を家族で話しておこう。実際の運行情報は各事業者で確認する。",
+              "check": "別路線・地上出口・待機できる場所・家族との約束",
+              "publicLabel": "気象庁の防災情報",
+              "publicLink": "https://www.jma.go.jp/bosai/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "edogawabashi",
+      "displayName": "江戸川橋駅",
+      "highlightNote": "有楽町線・神田川・首都高の位置関係",
+      "latitude": 35.7096,
+      "longitude": 139.7333,
+      "coordinateConfidence": "estimated",
+      "coordinateNote": "地図サービス2社（ホームメイト、MapFan）の掲載値の平均。2社間で約55〜65mの差があり、いずれも東京メトロ公式の座標ではない",
+      "levels": [
+        {
+          "levelId": "unconfirmed",
+          "levelLabel": "地下（階数未確認）",
+          "items": [
+            {
+              "operatorKey": "tokyo-metro",
+              "operatorLabel": "東京メトロ",
+              "line": "有楽町線（Y12）",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "estimated",
+              "note": "地下駅であることは確認済みだが、階数の本文記載は公式資料に見つからなかった。ホームがS字カーブ状という情報はWikipediaのみで、公式資料での確認はできていない"
+            }
+          ]
+        }
+      ],
+      "relatedFeatures": [
+        {
+          "featureType": "river",
+          "name": "神田川",
+          "note": "駅名の由来である「江戸川橋」（目白通りが神田川を渡る橋）の付近に位置する。ホームがS字カーブ状になっている一因として神田川・神田川分水路が挙げられるとする二次情報（Wikipedia）があるが、東京メトロ公式資料での確認はできていない。神田川沿いの治水施設「江戸川橋分水路」（対象地域_一次情報リサーチメモ.md §2.7で確認済み）とも近接するエリアだが、駅から分水路取水口までの正確な距離は未確認",
+          "confidence": "estimated"
+        },
+        {
+          "featureType": "expressway",
+          "name": "首都高速5号池袋線",
+          "note": "4番出入口付近を通っているとする二次情報（東京フォト鉄道）があるが、東京メトロ公式資料での確認はできていない",
+          "confidence": "unverified"
+        }
+      ],
+      "officialLinks": [
+        {
+          "operatorLabel": "東京メトロ（駅情報）",
+          "url": "https://www.tokyometro.jp/station/edogawabashi/index.html"
+        },
+        {
+          "operatorLabel": "東京メトロ（構内図）",
+          "url": "https://www.tokyometro.jp/station/edogawabashi/yardmap/index_print.html"
+        }
+      ],
+      "dataQualityNote": "出入口・エレベーター経路のページ取得時、他駅（大手町駅）の内容が混入する既知の不具合が再発したため、出入口の詳細は採用していない。",
+      "sources": [
+        "https://www.tokyometro.jp/station/edogawabashi/index.html",
+        "https://www.tokyometro.jp/station/edogawabashi/accessibility/index.html",
+        "https://ja.wikipedia.org/wiki/江戸川橋駅"
+      ],
+      "operatorExplorer": {
+        "intro": "江戸川橋駅は、東京メトロの駅です。電車の顔から、駅の構造と安全への取り組みを覗けます。",
+        "operators": [
+          {
+            "operatorKey": "tokyo-metro",
+            "operatorName": "東京メトロ",
+            "routeNames": [
+              "有楽町線"
+            ],
+            "lineColors": [
+              "#93613a"
+            ],
+            "description": "江戸川橋駅の駅情報を確認できます。有楽町線の駅です。",
+            "stationInfoLink": {
+              "label": "駅情報",
+              "url": "https://www.tokyometro.jp/station/edogawabashi/index.html"
+            },
+            "safetyLink": {
+              "label": "安心への取り組み",
+              "url": "https://www.tokyometro.jp/safety/"
+            },
+            "safetyScopeNote": "この情報は江戸川橋駅専用ではなく、東京メトロ全体の取り組みです。"
+          }
+        ],
+        "disclaimer": "安全への取り組みは、江戸川橋駅だけでなく東京メトロ全体の情報を含みます。緊急時には事業者および公的機関の最新情報を確認してください。",
+        "ifHere": {
+          "intro": "途中下車したトイレで地震が起こるかもしれない。電車が止まるかもしれない。ケースによって違うから、この駅で「命を守る行動」を考えておこう。",
+          "scenarios": [
+            {
+              "buttonLabel": "トイレで地震",
+              "place": "トイレにいるとき",
+              "title": "閉じ込められたら、どう連絡する？",
+              "body": "非常ボタンや呼出設備、扉が開かないときの連絡方法を、利用したときに確認してみよう。携帯電話を荷物に入れたままにしていないかも、自分の場合として考えておく。",
+              "check": "トイレの呼出設備・出口・駅員との連絡方法",
+              "publicLabel": "文京区の防災情報（備蓄品の準備）",
+              "publicLink": "https://www.city.bunkyo.lg.jp/b009/p000047.html"
+            },
+            {
+              "buttonLabel": "電車が止まる",
+              "place": "知らない駅で止まったとき",
+              "title": "地上へ出る？ 駅にとどまる？",
+              "body": "事故、地震、停電など、止まった理由によって状況は変わる。構内図、駅員の案内を聞ける場所、家族への連絡方法をあらかじめ確認しておこう。",
+              "check": "改札・地上出口・案内表示・家族との連絡方法",
+              "publicLabel": "東京都防災マップ",
+              "publicLink": "https://map.bosai.metro.tokyo.lg.jp/"
+            },
+            {
+              "buttonLabel": "大雨・浸水",
+              "place": "大雨・浸水のおそれがあるとき",
+              "title": "地下へ降りてよい状況か？",
+              "body": "駅の出入口や地下通路は、地上の水から離れる場所とは限らない。浸水想定、駅の風水害対策、閉鎖される出入口、地上の高低差を平時に確認しておこう。",
+              "check": "浸水想定・出入口・止水設備・地上の高い方向",
+              "publicLabel": "文京区水害ハザードマップ",
+              "publicLink": "https://www.city.bunkyo.lg.jp/b009/p000028.html"
+            },
+            {
+              "buttonLabel": "大雪",
+              "place": "大雪で運行が止まりそうなとき",
+              "title": "早めに帰るだけで足りる？",
+              "body": "途中で運行が止まることも考え、別路線、地上出口、長く待てる場所、帰宅を中止する判断を家族で話しておこう。実際の運行情報は各事業者で確認する。",
+              "check": "別路線・地上出口・待機できる場所・家族との約束",
+              "publicLabel": "気象庁の防災情報",
+              "publicLink": "https://www.jma.go.jp/bosai/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "korakuen-kasuga",
+      "displayName": "後楽園駅／春日駅",
+      "highlightNote": "地上の丸ノ内線から深い大江戸線まで",
+      "latitude": 35.7056,
+      "longitude": 139.7519,
+      "coordinateConfidence": "estimated",
+      "coordinateNote": "後楽園駅を代表点とした概算値（この実装環境では地図サービスの座標を自動取得できず）。春日駅（都営三田線・大江戸線）は後楽園駅と改札内連絡通路で接続された至近の乗換駅",
+      "levels": [
+        {
+          "levelId": "elevated",
+          "levelLabel": "地上・高架",
+          "items": [
+            {
+              "operatorKey": "tokyo-metro",
+              "operatorLabel": "東京メトロ",
+              "line": "丸ノ内線（M22、後楽園駅）",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "estimated",
+              "note": "地上にあることは複数の独立情報源で一致するが、東京メトロ公式サイト本文には「地上」という明記が見つからなかった"
+            }
+          ]
+        },
+        {
+          "levelId": "B2",
+          "levelLabel": "B2F",
+          "items": [
+            {
+              "operatorKey": "toei",
+              "operatorLabel": "都営地下鉄",
+              "line": "三田線・大江戸線（春日駅）",
+              "label": "改札外コンコース",
+              "itemType": "concourse",
+              "confidence": "official",
+              "note": "東京都交通局公式ページで「B2階」と確認済み"
+            }
+          ]
+        },
+        {
+          "levelId": "unconfirmed",
+          "levelLabel": "地下（階数未確認）",
+          "items": [
+            {
+              "operatorKey": "tokyo-metro",
+              "operatorLabel": "東京メトロ",
+              "line": "南北線（N11、後楽園駅）",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "estimated",
+              "note": "地下駅であることは確認済みだが、公式資料に階数の記載なし"
+            },
+            {
+              "operatorKey": "toei",
+              "operatorLabel": "都営地下鉄",
+              "line": "三田線（I-12、春日駅）",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "estimated",
+              "note": "同上"
+            },
+            {
+              "operatorKey": "toei",
+              "operatorLabel": "都営地下鉄",
+              "line": "大江戸線（E-07、春日駅）",
+              "label": "ホーム",
+              "itemType": "platform",
+              "confidence": "estimated",
+              "note": "都内でも深い駅として知られる大江戸線だが、階数・深さのメートル数値は公式資料に記載がなかった"
+            },
+            {
+              "operatorKey": "tokyo-metro",
+              "operatorLabel": "東京メトロ",
+              "line": "南北線～都営線",
+              "label": "改札内連絡通路（後楽園駅～春日駅）",
+              "itemType": "passage",
+              "confidence": "official",
+              "note": "東京メトロ公式のバリアフリー設備ページに「ホーム（目黒寄り）～都営線乗換コンコース～春日通り方面改札」という記載があり、改札内連絡通路の存在自体は確認できる。正確な階数・距離は未確認"
+            }
+          ]
+        }
+      ],
+      "constructionNotes": [
+        {
+          "note": "都営大江戸線 春日駅改修工事（隣接ビルとの接続、2024年6月〜2025年10月末予定）。本セッションの確認日（2026-08-20）時点で予定終了日を過ぎており、最新の完了状況は未確認",
+          "confirmedAt": "2026-08-20"
+        }
+      ],
+      "officialLinks": [
+        {
+          "operatorLabel": "東京メトロ（後楽園駅、構内図）",
+          "url": "https://www.tokyometro.jp/station/korakuen/yardmap/index_print.html"
+        },
+        {
+          "operatorLabel": "東京都交通局（春日駅）",
+          "url": "https://www.kotsu.metro.tokyo.jp/subway/stations/kasuga.html"
+        },
+        {
+          "operatorLabel": "東京都交通局（春日駅・関連施設）",
+          "url": "https://www.kotsu.metro.tokyo.jp/other/kanren/stores/kasuga.html"
+        }
+      ],
+      "dataQualityNote": "丸ノ内線・南北線・三田線・大江戸線いずれも、ホームの正確な階層（地下◯階）は事業者公式サイト本文からは確認できず、Wikipedia等の二次情報にのみ記載がある。春日駅の改札外コンコースがB2階であることのみ、東京都交通局公式ページで直接確認できた。",
+      "sources": [
+        "https://www.tokyometro.jp/station/korakuen/index.html",
+        "https://www.tokyometro.jp/station/korakuen/accessibility/index.html",
+        "https://www.kotsu.metro.tokyo.jp/subway/stations/kasuga.html",
+        "https://www.kotsu.metro.tokyo.jp/other/kanren/stores/kasuga.html"
+      ],
+      "operatorExplorer": {
+        "intro": "後楽園駅／春日駅には、2つの鉄道事業者がいます。電車の顔から、駅の構造と安全への取り組みを覗けます。",
+        "operators": [
+          {
+            "operatorKey": "tokyo-metro",
+            "operatorName": "東京メトロ",
+            "routeNames": [
+              "丸ノ内線",
+              "南北線"
+            ],
+            "lineColors": [
+              "#93613a"
+            ],
+            "description": "後楽園駅の構内図を確認できます。丸ノ内線・南北線が乗り入れます。",
+            "stationInfoLink": {
+              "label": "構内図",
+              "url": "https://www.tokyometro.jp/station/korakuen/yardmap/index_print.html"
+            },
+            "safetyLink": {
+              "label": "安心への取り組み",
+              "url": "https://www.tokyometro.jp/safety/"
+            },
+            "safetyScopeNote": "この情報は後楽園駅専用ではなく、東京メトロ全体の取り組みです。"
+          },
+          {
+            "operatorKey": "toei",
+            "operatorName": "都営地下鉄",
+            "routeNames": [
+              "三田線",
+              "大江戸線"
+            ],
+            "lineColors": [
+              "#1f6fa8"
+            ],
+            "description": "春日駅の駅情報を確認できます。都営三田線・大江戸線が乗り入れます。",
+            "stationInfoLink": {
+              "label": "駅情報",
+              "url": "https://www.kotsu.metro.tokyo.jp/subway/stations/kasuga.html"
+            },
+            "safetyLink": {
+              "label": "安全・安心に向けた取組",
+              "url": "https://www.kotsu.metro.tokyo.jp/initiatives/safety/"
+            },
+            "safetyScopeNote": "この情報は春日駅専用ではなく、東京都交通局全体の取り組みです。"
+          }
+        ],
+        "disclaimer": "安全への取り組みは、後楽園駅／春日駅だけでなく各事業者全体の情報を含みます。緊急時には各事業者および公的機関の最新情報を確認してください。",
+        "ifHere": {
+          "intro": "途中下車したトイレで地震が起こるかもしれない。電車が止まるかもしれない。ケースによって違うから、この駅で「命を守る行動」を考えておこう。",
+          "scenarios": [
+            {
+              "buttonLabel": "トイレで地震",
+              "place": "トイレにいるとき",
+              "title": "閉じ込められたら、どう連絡する？",
+              "body": "非常ボタンや呼出設備、扉が開かないときの連絡方法を、利用したときに確認してみよう。携帯電話を荷物に入れたままにしていないかも、自分の場合として考えておく。",
+              "check": "トイレの呼出設備・出口・駅員との連絡方法",
+              "publicLabel": "文京区の防災情報（備蓄品の準備）",
+              "publicLink": "https://www.city.bunkyo.lg.jp/b009/p000047.html"
+            },
+            {
+              "buttonLabel": "電車が止まる",
+              "place": "知らない駅で止まったとき",
+              "title": "地上へ出る？ 駅にとどまる？",
+              "body": "事故、地震、停電など、止まった理由によって状況は変わる。構内図、駅員の案内を聞ける場所、家族への連絡方法をあらかじめ確認しておこう。",
+              "check": "改札・地上出口・案内表示・家族との連絡方法",
+              "publicLabel": "東京都防災マップ",
+              "publicLink": "https://map.bosai.metro.tokyo.lg.jp/"
+            },
+            {
+              "buttonLabel": "大雨・浸水",
+              "place": "大雨・浸水のおそれがあるとき",
+              "title": "地下へ降りてよい状況か？",
+              "body": "駅の出入口や地下通路は、地上の水から離れる場所とは限らない。浸水想定、駅の風水害対策、閉鎖される出入口、地上の高低差を平時に確認しておこう。",
+              "check": "浸水想定・出入口・止水設備・地上の高い方向",
+              "publicLabel": "文京区水害ハザードマップ",
+              "publicLink": "https://www.city.bunkyo.lg.jp/b009/p000028.html"
+            },
+            {
+              "buttonLabel": "大雪",
+              "place": "大雪で運行が止まりそうなとき",
+              "title": "早めに帰るだけで足りる？",
+              "body": "途中で運行が止まることも考え、別路線、地上出口、長く待てる場所、帰宅を中止する判断を家族で話しておこう。実際の運行情報は各事業者で確認する。",
+              "check": "別路線・地上出口・待機できる場所・家族との約束",
+              "publicLabel": "気象庁の防災情報",
+              "publicLink": "https://www.jma.go.jp/bosai/"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

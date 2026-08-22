@@ -1,0 +1,399 @@
+.panel {
+  width: 100%;
+  color: var(--foreground);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.introRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+}
+
+.badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: #f2efe4;
+  color: var(--accent);
+}
+
+.introMeta {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.why {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+/* 工事中概略範囲ポリゴンについての固定注意文（27回目改修で追加）。すみれさんのご指示により、
+   この覗き窓を開いたときは常に表示する（どの地点・どの表示〔地上／地下〕を見ていても隠れない位置）。 */
+.overlayDisclaimer {
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  background: #fff3df;
+  border: 1px solid #e6a34b;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.overlayDisclaimerText {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  font-weight: 700;
+  color: #9b5d0d;
+}
+
+.overlayDisclaimerMeta {
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.viewControls {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.viewButton {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--card-border);
+  background: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.viewButtonActive {
+  border-color: #a06211;
+  background: #a06211;
+  color: #ffffff;
+}
+
+/* ---- 地上から覗く（概念図。実座標とは独立した模式表現） ---- */
+
+.planPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.planRoute {
+  position: relative;
+  min-height: 300px;
+  background: #f4f1e7;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.roadLabel {
+  position: absolute;
+  left: 48%;
+  top: 12px;
+  bottom: 12px;
+  width: 56px;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.06);
+  writing-mode: vertical-rl;
+  text-align: center;
+  padding: 8px 16px;
+  font-size: 0.78rem;
+  border-radius: 6px;
+}
+
+.crossRoad {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  height: 30px;
+  padding: 6px 10px;
+  background: rgba(0, 0, 0, 0.06);
+  font-size: 0.72rem;
+  border-radius: 6px;
+}
+
+.mejiro {
+  top: 70px;
+}
+
+.higashi {
+  top: 190px;
+  text-align: right;
+}
+
+.tramLine {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 118px;
+  border-top: 4px double #a06211;
+  transform: rotate(-6deg);
+}
+
+.tramLine span {
+  position: absolute;
+  right: 2%;
+  top: 6px;
+  font-size: 0.72rem;
+}
+
+.projectLine {
+  position: absolute;
+  left: 43%;
+  top: 20px;
+  bottom: 20px;
+  width: 14px;
+  background: #c1440e;
+  opacity: 0.7;
+  border-radius: 7px;
+}
+
+.place {
+  position: absolute;
+  z-index: 2;
+  max-width: 150px;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  background: #ffffff;
+  text-align: left;
+}
+
+.place span {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.place small {
+  display: block;
+  font-size: 0.66rem;
+  color: var(--muted);
+}
+
+.placeActive {
+  outline: 3px solid #a06211;
+}
+
+.takada {
+  left: 5%;
+  bottom: 14px;
+}
+
+.zoshigaya {
+  right: 5%;
+  top: 100px;
+}
+
+.minami {
+  right: 5%;
+  top: 14px;
+}
+
+.planNote {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* ---- 地下を覗く（概念断面） ---- */
+
+.sectionPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.sectionSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 260px;
+  border-radius: 12px;
+}
+
+.air {
+  fill: #f2f7fa;
+}
+
+.surface {
+  stroke: var(--foreground);
+  stroke-width: 3;
+}
+
+.buildings rect {
+  fill: #e6e2d4;
+  stroke: var(--card-border);
+}
+
+.surfaceRoad {
+  stroke: var(--foreground);
+  stroke-width: 12;
+}
+
+.toden path {
+  stroke: #a06211;
+  stroke-width: 4;
+}
+
+.toden rect {
+  fill: #a06211;
+}
+
+.toden circle {
+  fill: #ffffff;
+  stroke: var(--foreground);
+}
+
+.newRoad rect {
+  fill: #f6ddc4;
+  stroke: #c1440e;
+  stroke-width: 3;
+}
+
+.newRoad path {
+  fill: none;
+  stroke: var(--foreground);
+  stroke-width: 3;
+}
+
+.metro ellipse {
+  fill: #eee3f2;
+  stroke: #7a4fa0;
+  stroke-width: 3;
+}
+
+.metro rect {
+  fill: #7a4fa0;
+  opacity: 0.7;
+}
+
+.sectionLabel {
+  fill: var(--foreground);
+  font-size: 12px;
+  paint-order: stroke;
+  stroke: #f2f7fa;
+  stroke-width: 4px;
+}
+
+/* ---- 詳細カード ---- */
+
+.detailCard {
+  padding: 0.75rem 0.8rem;
+  border-radius: 12px;
+  background: #f0ece0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.detailHeadRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.detailKicker {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.detailNote {
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.detailTitle {
+  margin: 0.1rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.detailBody {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.coordinateNote {
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.facts {
+  margin: 0.2rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 8em minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--card-border);
+  font-size: 0.78rem;
+}
+
+.facts dt {
+  font-weight: 700;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.2rem;
+}
+
+.linkPrimary,
+.linkSecondary {
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.linkPrimary {
+  background: #a06211;
+  color: #ffffff;
+}
+
+.linkSecondary {
+  background: #ffffff;
+  color: #a06211;
+  border: 1.5px solid #a06211;
+}
+
+@media (max-width: 480px) {
+  .planRoute {
+    min-height: 340px;
+  }
+  .place {
+    max-width: 120px;
+  }
+  .facts div {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+}

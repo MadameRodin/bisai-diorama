@@ -1,0 +1,104 @@
+{
+  "routeId": "bus-ike86-takadanobaba-to-ikebukuro",
+  "name": "都営バス　池86　高田馬場二丁目 → 池袋駅東口",
+  "direction": "高田馬場二丁目から池袋駅東口へ（池袋駅東口方面）",
+  "purpose": "都営バス池86系統の停留所間の高低差を、断面図・音で体験する",
+  "totalDistanceM": 1995.7,
+  "totalElevationChangeM": 21.0,
+  "routePoints": [
+    {
+      "sequence": 1,
+      "label": "高田馬場二丁目",
+      "latitude": 35.712138020040264,
+      "longitude": 139.71008,
+      "elevationM": 20.8,
+      "level": "surface",
+      "distanceM": 0.0,
+      "confidence": "estimated",
+      "sourceIds": [
+        "bus-ike86-surface-elevations-2026-08-22"
+      ]
+    },
+    {
+      "sequence": 2,
+      "label": "学習院下",
+      "latitude": 35.71619742183327,
+      "longitude": 139.712094,
+      "elevationM": 11.6,
+      "level": "surface",
+      "distanceM": 486.6,
+      "confidence": "estimated",
+      "sourceIds": [
+        "bus-ike86-surface-elevations-2026-08-22"
+      ]
+    },
+    {
+      "sequence": 3,
+      "label": "千登世橋",
+      "latitude": 35.72092732229837,
+      "longitude": 139.712745,
+      "elevationM": 30.7,
+      "level": "surface",
+      "distanceM": 1015.8,
+      "confidence": "estimated",
+      "sourceIds": [
+        "bus-ike86-surface-elevations-2026-08-22"
+      ]
+    },
+    {
+      "sequence": 4,
+      "label": "南池袋一丁目",
+      "latitude": 35.72340019569897,
+      "longitude": 139.711692,
+      "elevationM": 26.6,
+      "level": "surface",
+      "distanceM": 1306.8,
+      "confidence": "estimated",
+      "sourceIds": [
+        "bus-ike86-surface-elevations-2026-08-22"
+      ]
+    },
+    {
+      "sequence": 5,
+      "label": "南池袋三丁目",
+      "latitude": 35.72736798703287,
+      "longitude": 139.712362,
+      "elevationM": 32.6,
+      "level": "surface",
+      "distanceM": 1752.1,
+      "confidence": "estimated",
+      "sourceIds": [
+        "bus-ike86-surface-elevations-2026-08-22"
+      ]
+    },
+    {
+      "sequence": 6,
+      "label": "池袋駅東口",
+      "latitude": 35.729378305346714,
+      "longitude": 139.713434,
+      "elevationM": 30.9,
+      "level": "surface",
+      "distanceM": 1995.7,
+      "confidence": "estimated",
+      "sourceIds": [
+        "bus-ike86-surface-elevations-2026-08-22"
+      ]
+    }
+  ],
+  "source": {
+    "id": "bus-ike86-surface-elevations-2026-08-22",
+    "publisher": "国土地理院（標高取得プログラム）／すみれさんによるGoogle Maps座標確認",
+    "title": "都営バス 池86 高田馬場二丁目〜池袋駅東口・地表標高",
+    "elevationDataset": "国土地理院 標高取得プログラム（getelevation.php、1mメッシュ・レーザ測量）",
+    "acquiredAt": "2026-08-22",
+    "confidence": "estimated"
+  },
+  "notes": [
+    "標高は国土地理院の標高取得プログラム（地表標高、1m（レーザ）メッシュ）による値。バス停標識・歩道・車道・橋面の測量値ではない（元データのverticalDatumNoteのとおり）",
+    "座標はすみれさんがGoogle Mapsで手動確認した地点（公式の測量座標ではないため確からしさは「estimated」）",
+    "距離（distanceM）は、確認済み6停留所間を直線で結んだ距離の累積であり、実際の道路の曲線に沿った距離ではない（区間ごとの近似値）",
+    "「池袋駅東口方面」「渋谷駅東口方面」は元データ（bus_ike86_surface_elevations.json）の路線方向表記をそのまま使用。今回確認できた区間は高田馬場二丁目～池袋駅東口間のみで、渋谷駅東口までの区間ではない（系統の行き先表示に基づく方向名）",
+    "同じ停留所名でも、方向ごとに座標がわずかに異なる（道路の反対側に停留所があるため）。元データの各方向の座標をそのまま採用しており、統合・平均化はしていない",
+    "地点間の標高は線形補間してよい（補間区間は体験用の模式表現として扱う。徒歩・都電ルートと同じ方針）"
+  ]
+}

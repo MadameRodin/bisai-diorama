@@ -1,0 +1,69 @@
+/*
+ * 「もし、ここで」カード（共通デザイン）。もともとSlopeQuestionCard.module.css（28回目・
+ * 29回目・つづき改修）にあったデザインを、31回目改修ですみれさんのご指示
+ * 「4ページの最後に、共通デザインの『もし、ここで』カードを配置してください。内容はページごとに
+ * 変えます。」に沿ってこのコンポーネントへ切り出した。見た目（オレンジ系の枠・背景、☑つき
+ * チェックリスト）はSlopeQuestionCardのものと完全に同一で、坂・駅・工事・水の4ページ共通で使う。
+ */
+
+.card {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.95rem 1rem 1.05rem;
+  border-radius: 12px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+}
+
+.title {
+  font-size: 1rem;
+}
+
+.body {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.button {
+  justify-self: start;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.expanded {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.checkList {
+  margin: 0;
+  padding-left: 0;
+  font-size: 0.85rem;
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.checkList li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.checkList li::before {
+  content: "☑";
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.disclaimer {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}

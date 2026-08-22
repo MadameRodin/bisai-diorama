@@ -1,0 +1,261 @@
+.page {
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 4rem;
+  /*
+   * 【2026-08-22追記（29回目改修）】globals.cssのbodyがdisplay:flex（flex-direction:column）の
+   * ため、このページ全体がbodyのflexアイテムとして扱われる。`.page`にはbody中央寄せ用の
+   * margin:0 autoが指定されているが、flexアイテムに水平方向のauto marginがあると、align-itemsの
+   * stretchが効かなくなり、幅がコンテンツの内容（max-content）に応じて決まってしまう。地点カード
+   * （PointStrip、固定幅・横スクロール想定）のような横に長い内容があると、本来.strip内部で
+   * 横スクロールされるべき超過分がページ全体を押し広げ、bodyのoverflow-x:hiddenで見えなくなって
+   * いた（実機確認で発覚）。width:100%とmin-width:0を明示し、ページ自体は常にビューポート幅
+   * （max-width:760pxを超えない範囲）に収まるようにする。
+   */
+  min-width: 0;
+}
+
+.intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.pageTitle {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.pageLead {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---- ルート切替タブ（徒歩／都電）2026-08-21追加 ---- */
+
+.modeSwitchLabel {
+  margin: 1.4rem 0 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.modeSwitch {
+  margin-top: 0;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.modeButton {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--card-border);
+  background: white;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.modeButtonActive {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.routeSwitch {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tabButton {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--card-border);
+  background: white;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.tabButtonActive {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.routeCaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.routeCaptionMeta {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ---- 断面図の折れ線チャート＋操作エリア 2026-08-21追加 ---- */
+/* 【2026-08-21変更（23回目改修）】断面図の左に置いていたコンパクトな物差し（HeightRuler）を
+   削除し、2カラムのグリッド（旧.profileLayout）は不要になったため削除した。 */
+
+.profileColumn {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.audioFallbackNote {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.syncNote {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.blockHeading {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.statusSection {
+  margin-top: 1.6rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: white;
+}
+
+.featureList {
+  margin-top: 0.6rem;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.featureItem {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+  border-top: 1px solid #f0ece0;
+  flex-wrap: wrap;
+}
+
+.featureItem:first-child {
+  border-top: none;
+}
+
+.featureLabel {
+  font-size: 0.85rem;
+}
+
+.featureRight {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.featureNote {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.sampleBlock {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sampleHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.sampleTitle {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.sampleNote {
+  font-size: 0.82rem;
+  color: var(--muted);
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+}
+
+.statsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.statItem {
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: #f2efe4;
+  color: var(--accent);
+}
+
+.mapSection {
+  width: 100%;
+  /* 【2026-08-22追記（31回目改修）】4ページ共通の「地図の直下に16pxの余白」方針に合わせた。 */
+  margin-bottom: 1rem;
+}
+
+.crossSectionRow {
+  width: 100%;
+}
+
+.sectionBlock {
+  width: 100%;
+}
+
+.stopList {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.stopItem {
+  font-size: 0.8rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: #f2efe4;
+}
+
+.shortNote {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+

@@ -1,0 +1,116 @@
+.details {
+  margin-top: 0.9rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: white;
+}
+
+.summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.2rem 0;
+}
+
+.body {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.group {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.groupLabel {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 0;
+  margin-bottom: 0.1rem;
+}
+
+.checkboxRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.checkboxRow input {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hazardOption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.detailToggle {
+  flex-shrink: 0;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: #f7f5ee;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.detailBody {
+  margin-left: calc(17px + 0.5rem);
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  background: #f7f5ee;
+}
+
+.detailText {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.hazardSwatches {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 0.35rem;
+}
+
+.hazardSwatchRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.hazardSwatch {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.note {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: 0;
+}

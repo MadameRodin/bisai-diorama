@@ -1,0 +1,120 @@
+.panel {
+  margin-top: 1.5rem;
+  padding: 1rem 1.1rem 1.1rem;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: white;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.kind {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.title {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.lead {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.body {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.factList {
+  margin: 0.3rem 0 0;
+  display: grid;
+  gap: 0.4rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid #f0ece0;
+}
+
+.factList div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+
+.factList dt {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.factList dd {
+  margin: 0;
+}
+
+.perspectiveGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #f0ece0;
+}
+
+.perspectiveTile {
+  padding: 0.6rem 0.7rem;
+  border-radius: 8px;
+  background: #f7f5ee;
+}
+
+.perspectiveTitle {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.perspectiveLead {
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.perspectiveBody {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.mapNote {
+  margin: 0;
+  padding-top: 0.5rem;
+  border-top: 1px solid #f0ece0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.linkRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.officialLink {
+  justify-self: start;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+@media (min-width: 560px) {
+  .perspectiveGrid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}

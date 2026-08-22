@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 備災散歩―覗ける地図めぐり
+
+もしもの前に。あなたの身近な街を散歩して、覗いて、確認して、考えておこう。想定外が起こるから。
+
+緊急時に避難経路や安全を保証するサービスではありません。平時に身近な街を散歩しながら、街の高低差・
+駅や交通の構造・水の流れと治水対策・現在と将来の公共工事・過去の災害や事故・想定されている安全対策を
+覗き、「もし、ここで災害が起きたら」を自分や家族で確認し、考えるきっかけをつくるサービスです。
+
+（旧称：備災ジオラマ。東京知事杯ハッカソン2026 展示用プロジェクト）
+
+## 4つの覗き窓
+
+- `/slope`　坂道を聴く
+- `/stations`　駅を観る
+- `/construction`　工事を覗く
+- `/water`　水を学ぶ
+- `/notes`　開発ノート
+
+## 開発の進め方
+
+各ページの中心となるサンプル画面（構成・見せ方・文言・配色）は、制作者側で別途作成して渡します。
+Claude Codeは、渡されたサンプルの構成・見せ方・文言・配色を、既存アプリへ合わせて実装する役割です。
+サンプルと仕様が食い違う場合は、勝手に補完せず確認してください。実データがない場所は「未取得」
+「確認中」と表示し、架空のデータ・図は作りません。詳細は `claude/` 配下のドキュメントを参照してください。
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+[http://localhost:3000](http://localhost:3000) で確認できます。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`npm run lint` / `npx tsc --noEmit` / `npm run build` がすべてエラーなしであることを変更のたびに確認してください。

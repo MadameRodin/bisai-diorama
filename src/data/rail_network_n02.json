@@ -1,0 +1,1463 @@
+{
+  "datasetId": "local-rail-network-n02",
+  "description": "対象ルート（目白通り坂上→面影橋停留場）周辺の鉄道路線・駅（停留場）データ。都電荒川線・東京メトロ副都心線・JR山手線の3路線を、路線名で全国データから抽出し、対象範囲の緯度経度バウンディングボックスで絞り込んだもの。地形全体を巨大なGeoJSONにしないという方針に基づき、範囲を対象ルート周辺に限定している。",
+  "boundingBoxUsed": {
+    "latMin": 35.695,
+    "latMax": 35.735,
+    "lonMin": 139.695,
+    "lonMax": 139.735,
+    "note": "路線形状（segments）と駅代表点（stations）の両方をこの範囲で抽出した。範囲外の区間・駅は含まれない。"
+  },
+  "sourceMetadata": {
+    "title": "国土数値情報（鉄道）　N02-22",
+    "publisher": "国土交通省 不動産・建設経済局 情報活用推進課",
+    "publicationDate": "2023-02-28",
+    "abstract": "全国の旅客鉄道・軌道の路線・駅のラインデータおよび属性情報",
+    "sourceCrs": "JGD2011",
+    "datasets": [
+      "N02-22_RailroadSection（路線形状）",
+      "N02-22_Station（駅・停留場）"
+    ]
+  },
+  "method": {
+    "segments": "N02_003（路線名）・N02_004（事業者名）で対象3路線を抽出し、上記バウンディングボックスに座標が含まれるLineStringのみを採用。座標は原本のまま（間引き・簡略化なし）。",
+    "stations": "同じ抽出条件で対象駅のLineString（駅データもLineString形状）を取得し、既存のtoden_stop_points_n02.jsonと同じ方式（UTM 54N/EPSG:32654へ変換のうえ弧長50%地点を算出し、JGD2011緯度経度へ逆変換）で代表点を算出。",
+    "processingScript": "本セッションでのインライン処理（scripts/process_n02_stations.pyと同じ方式をN02-22_RailroadSection・N02-22_Stationに適用）。再現用のロジックはclaude/実装ログ_雛形.mdに記載。"
+  },
+  "levelTypeDisclaimer": "国土数値情報N02データ自体には地上・地下（levelType）の区分は含まれていない。ここでのlevelType（surface/underground）は、各事業者が公表している一般的な運行形態（都電荒川線・JR山手線は地上、東京メトロ副都心線はこの範囲において地下）に基づく表示上の区分であり、区間ごとの正確な地上・地下境界を測量等で確認したものではない。地図・断面図での線種（実線／破線）による区別は、この一般的な運行形態に基づく模式的な表現として扱うこと。",
+  "colorDisclaimer": "Googleマップや各社公式路線図の配色・タイルを複製したものではない。副都心線の色は東京メトロ公式ラインカラー（#93613A、出典：まろりかの自由帳 東京メトロ線と都営線のカラーコード＆RGB値の一覧）、JR山手線は国鉄時代から使われてきた「黄緑6号（ウグイス色、#84AD54、出典：colordic.org）」を参考値として使用。都電荒川線はいわゆる路線図の配色に寄せた独自の深緑とした。いずれも各社公式の配色データそのものの複製ではない。",
+  "retrievedAt": "2026-08-20",
+  "lines": [
+    {
+      "lineKey": "toden-arakawa",
+      "routeName": "荒川線",
+      "displayName": "都電荒川線（東京さくらトラム）",
+      "operator": "東京都",
+      "levelType": "surface",
+      "lineStyle": "solid",
+      "displayColor": "#1f7d57",
+      "colorNote": "独自配色（深緑）。いわゆる路線図の配色に寄せて視認性を調整（公式ラインカラーの複製ではない）。",
+      "segmentCount": 17,
+      "segments": [
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.71929,
+                35.71181
+              ],
+              [
+                139.71882,
+                35.71194
+              ]
+            ]
+          },
+          "lengthM": 44.9
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.71443,
+                35.7129
+              ],
+              [
+                139.7143,
+                35.71292
+              ],
+              [
+                139.71219,
+                35.714
+              ],
+              [
+                139.71201,
+                35.71412
+              ],
+              [
+                139.71193,
+                35.7142
+              ],
+              [
+                139.71188,
+                35.71435
+              ],
+              [
+                139.71186,
+                35.71451
+              ],
+              [
+                139.71189,
+                35.71468
+              ],
+              [
+                139.71191,
+                35.71479
+              ],
+              [
+                139.71195,
+                35.71494
+              ],
+              [
+                139.71221,
+                35.71554
+              ]
+            ]
+          },
+          "lengthM": 423.9
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.71882,
+                35.71194
+              ],
+              [
+                139.71697,
+                35.71243
+              ],
+              [
+                139.7151,
+                35.71277
+              ],
+              [
+                139.71492,
+                35.71281
+              ]
+            ]
+          },
+          "lengthM": 366.2
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.71492,
+                35.71281
+              ],
+              [
+                139.71443,
+                35.7129
+              ]
+            ]
+          },
+          "lengthM": 45.4
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.71221,
+                35.71554
+              ],
+              [
+                139.71241,
+                35.71596
+              ]
+            ]
+          },
+          "lengthM": 50.0
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.71241,
+                35.71596
+              ],
+              [
+                139.71265,
+                35.71645
+              ],
+              [
+                139.71344,
+                35.71807
+              ],
+              [
+                139.71366,
+                35.71842
+              ],
+              [
+                139.71502,
+                35.7204
+              ]
+            ]
+          },
+          "lengthM": 547.3
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.72498,
+                35.72893
+              ],
+              [
+                139.72602,
+                35.72989
+              ],
+              [
+                139.72623,
+                35.73004
+              ],
+              [
+                139.72718,
+                35.7305
+              ],
+              [
+                139.72794,
+                35.73087
+              ],
+              [
+                139.72815,
+                35.73094
+              ],
+              [
+                139.72831,
+                35.73096
+              ],
+              [
+                139.72862,
+                35.73093
+              ],
+              [
+                139.72887,
+                35.73091
+              ],
+              [
+                139.72895,
+                35.73094
+              ],
+              [
+                139.72902,
+                35.73102
+              ],
+              [
+                139.72917,
+                35.73115
+              ],
+              [
+                139.7294,
+                35.73145
+              ]
+            ]
+          },
+          "lengthM": 511.4
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.7181,
+                35.72433
+              ],
+              [
+                139.71838,
+                35.7245
+              ],
+              [
+                139.71883,
+                35.72472
+              ],
+              [
+                139.7205,
+                35.7254
+              ]
+            ]
+          },
+          "lengthM": 247.9
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.7205,
+                35.7254
+              ],
+              [
+                139.72097,
+                35.7256
+              ]
+            ]
+          },
+          "lengthM": 48.0
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.72463,
+                35.7286
+              ],
+              [
+                139.72498,
+                35.72893
+              ]
+            ]
+          },
+          "lengthM": 48.4
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.71529,
+                35.72076
+              ],
+              [
+                139.71577,
+                35.72139
+              ],
+              [
+                139.71756,
+                35.72382
+              ]
+            ]
+          },
+          "lengthM": 396.7
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.72097,
+                35.7256
+              ],
+              [
+                139.72112,
+                35.72566
+              ],
+              [
+                139.72231,
+                35.72619
+              ],
+              [
+                139.72263,
+                35.7264
+              ],
+              [
+                139.7229,
+                35.72662
+              ],
+              [
+                139.72308,
+                35.7268
+              ],
+              [
+                139.72358,
+                35.72736
+              ],
+              [
+                139.72415,
+                35.72808
+              ],
+              [
+                139.72463,
+                35.7286
+              ]
+            ]
+          },
+          "lengthM": 479.3
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.7294,
+                35.73145
+              ],
+              [
+                139.72951,
+                35.73179
+              ]
+            ]
+          },
+          "lengthM": 39.0
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.72804,
+                35.73496
+              ],
+              [
+                139.72778,
+                35.73536
+              ]
+            ]
+          },
+          "lengthM": 50.2
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.7181,
+                35.72433
+              ],
+              [
+                139.71779,
+                35.72405
+              ],
+              [
+                139.71756,
+                35.72382
+              ]
+            ]
+          },
+          "lengthM": 74.8
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.71502,
+                35.7204
+              ],
+              [
+                139.71529,
+                35.72076
+              ]
+            ]
+          },
+          "lengthM": 46.8
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.72951,
+                35.73179
+              ],
+              [
+                139.7296,
+                35.73226
+              ],
+              [
+                139.72959,
+                35.73241
+              ],
+              [
+                139.72953,
+                35.73267
+              ],
+              [
+                139.72928,
+                35.73315
+              ],
+              [
+                139.72897,
+                35.73369
+              ],
+              [
+                139.72804,
+                35.73496
+              ]
+            ]
+          },
+          "lengthM": 386.8
+        }
+      ],
+      "stations": [
+        {
+          "stationName": "早稲田",
+          "stationCode": "003514",
+          "groupCode": "003514",
+          "representativePoint": {
+            "latitude": 35.711875,
+            "longitude": 139.719055,
+            "method": "midpoint_along_station_linestring"
+          },
+          "totalLineLengthM": 44.9
+        },
+        {
+          "stationName": "面影橋",
+          "stationCode": "003509",
+          "groupCode": "003509",
+          "representativePoint": {
+            "latitude": 35.712855,
+            "longitude": 139.714675,
+            "method": "midpoint_along_station_linestring"
+          },
+          "totalLineLengthM": 45.4
+        },
+        {
+          "stationName": "学習院下",
+          "stationCode": "003490",
+          "groupCode": "003490",
+          "representativePoint": {
+            "latitude": 35.71575,
+            "longitude": 139.71231,
+            "method": "midpoint_along_station_linestring"
+          },
+          "totalLineLengthM": 50.0
+        },
+        {
+          "stationName": "東池袋四丁目",
+          "stationCode": "003436",
+          "groupCode": "003436",
+          "representativePoint": {
+            "latitude": 35.7255,
+            "longitude": 139.720735,
+            "method": "midpoint_along_station_linestring"
+          },
+          "totalLineLengthM": 48.0
+        },
+        {
+          "stationName": "向原",
+          "stationCode": "003407",
+          "groupCode": "003407",
+          "representativePoint": {
+            "latitude": 35.728765,
+            "longitude": 139.724805,
+            "method": "midpoint_along_station_linestring"
+          },
+          "totalLineLengthM": 48.4
+        },
+        {
+          "stationName": "大塚駅前",
+          "stationCode": "003378",
+          "groupCode": "003378",
+          "representativePoint": {
+            "latitude": 35.73162,
+            "longitude": 139.729455,
+            "method": "midpoint_along_station_linestring"
+          },
+          "totalLineLengthM": 39.0
+        },
+        {
+          "stationName": "都電雑司ヶ谷",
+          "stationCode": "003443",
+          "groupCode": "003443",
+          "representativePoint": {
+            "latitude": 35.72408,
+            "longitude": 139.717823,
+            "method": "midpoint_along_station_linestring"
+          },
+          "totalLineLengthM": 74.8
+        },
+        {
+          "stationName": "鬼子母神前",
+          "stationCode": "003468",
+          "groupCode": "003468",
+          "representativePoint": {
+            "latitude": 35.72058,
+            "longitude": 139.715155,
+            "method": "midpoint_along_station_linestring"
+          },
+          "totalLineLengthM": 46.8
+        }
+      ]
+    },
+    {
+      "lineKey": "fukutoshin",
+      "routeName": "13号線副都心線",
+      "displayName": "東京メトロ副都心線",
+      "operator": "東京地下鉄",
+      "levelType": "underground",
+      "lineStyle": "dashed",
+      "displayColor": "#93613a",
+      "colorNote": "東京メトロ公式ラインカラー（#93613A）を参考にした近似値。公式素材の複製ではない。",
+      "segmentCount": 12,
+      "segments": [
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.70655,
+                35.73178
+              ],
+              [
+                139.70889,
+                35.73118
+              ]
+            ]
+          },
+          "lengthM": 221.9
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.71385,
+                35.71901
+              ],
+              [
+                139.71126,
+                35.7141
+              ],
+              [
+                139.71041,
+                35.71266
+              ],
+              [
+                139.70933,
+                35.70892
+              ]
+            ]
+          },
+          "lengthM": 1196.4
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.70745,
+                35.69779
+              ],
+              [
+                139.70687,
+                35.69484
+              ],
+              [
+                139.70673,
+                35.6939
+              ]
+            ]
+          },
+          "lengthM": 436.5
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.70823,
+                35.70187
+              ],
+              [
+                139.70801,
+                35.70066
+              ],
+              [
+                139.70745,
+                35.69779
+              ]
+            ]
+          },
+          "lengthM": 458.1
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.70933,
+                35.70892
+              ],
+              [
+                139.70918,
+                35.70838
+              ],
+              [
+                139.70897,
+                35.70668
+              ]
+            ]
+          },
+          "lengthM": 251.0
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.70897,
+                35.70668
+              ],
+              [
+                139.70864,
+                35.70407
+              ],
+              [
+                139.70823,
+                35.70187
+              ]
+            ]
+          },
+          "lengthM": 537.9
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.70889,
+                35.73118
+              ],
+              [
+                139.710009,
+                35.73066075
+              ],
+              [
+                139.71213267,
+                35.72993621
+              ],
+              [
+                139.71387,
+                35.72911
+              ],
+              [
+                139.71616,
+                35.72768
+              ],
+              [
+                139.71681,
+                35.72727
+              ],
+              [
+                139.71705,
+                35.72703
+              ],
+              [
+                139.71723,
+                35.72662
+              ],
+              [
+                139.71735,
+                35.72557
+              ],
+              [
+                139.71735,
+                35.72395
+              ],
+              [
+                139.71719,
+                35.72359
+              ],
+              [
+                139.71558,
+                35.72139
+              ]
+            ]
+          },
+          "lengthM": 1547.8
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.71558,
+                35.72139
+              ],
+              [
+                139.71385,
+                35.71901
+              ]
+            ]
+          },
+          "lengthM": 306.9
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.70509,
+                35.73228
+              ],
+              [
+                139.70548,
+                35.73212
+              ],
+              [
+                139.70655,
+                35.73178
+              ]
+            ]
+          },
+          "lengthM": 143.4
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.69029,
+                35.73751
+              ],
+              [
+                139.69129,
+                35.73677
+              ],
+              [
+                139.69332,
+                35.73527
+              ],
+              [
+                139.69414,
+                35.73462
+              ],
+              [
+                139.69465,
+                35.73429
+              ],
+              [
+                139.69542,
+                35.73396
+              ],
+              [
+                139.69606,
+                35.73371
+              ],
+              [
+                139.69669,
+                35.73355
+              ],
+              [
+                139.69736,
+                35.73342
+              ]
+            ]
+          },
+          "lengthM": 797.1
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.6996,
+                35.73301
+              ],
+              [
+                139.70077,
+                35.73282
+              ],
+              [
+                139.70163,
+                35.73276
+              ],
+              [
+                139.70313,
+                35.7328
+              ],
+              [
+                139.70374,
+                35.7328
+              ],
+              [
+                139.70439,
+                35.73263
+              ],
+              [
+                139.70509,
+                35.73228
+              ]
+            ]
+          },
+          "lengthM": 512.9
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.69736,
+                35.73342
+              ],
+              [
+                139.6996,
+                35.73301
+              ]
+            ]
+          },
+          "lengthM": 207.6
+        }
+      ],
+      "stations": [
+        {
+          "stationName": "池袋",
+          "stationCode": "003379",
+          "groupCode": "003379",
+          "representativePoint": {
+            "latitude": 35.73148,
+            "longitude": 139.70772,
+            "method": "midpoint_along_station_linestring"
+          },
+          "totalLineLengthM": 221.9
+        },
+        {
+          "stationName": "東新宿",
+          "stationCode": "003612",
+          "groupCode": "003612",
+          "representativePoint": {
+            "latitude": 35.699829,
+            "longitude": 139.707848,
+            "method": "midpoint_along_station_linestring"
+          },
+          "totalLineLengthM": 458.1
+        },
+        {
+          "stationName": "西早稲田",
+          "stationCode": "003544",
+          "groupCode": "003544",
+          "representativePoint": {
+            "latitude": 35.707805,
+            "longitude": 139.709109,
+            "method": "midpoint_along_station_linestring"
+          },
+          "totalLineLengthM": 251.0
+        },
+        {
+          "stationName": "雑司が谷",
+          "stationCode": "003471",
+          "groupCode": "003471",
+          "representativePoint": {
+            "latitude": 35.7202,
+            "longitude": 139.714715,
+            "method": "midpoint_along_station_linestring"
+          },
+          "totalLineLengthM": 306.9
+        },
+        {
+          "stationName": "要町",
+          "stationCode": "003361",
+          "groupCode": "003361",
+          "representativePoint": {
+            "latitude": 35.733215,
+            "longitude": 139.69848,
+            "method": "midpoint_along_station_linestring"
+          },
+          "totalLineLengthM": 207.6
+        }
+      ]
+    },
+    {
+      "lineKey": "yamanote",
+      "routeName": "山手線",
+      "displayName": "JR山手線",
+      "operator": "東日本旅客鉄道",
+      "levelType": "surface",
+      "lineStyle": "solid",
+      "displayColor": "#84ad54",
+      "colorNote": "国鉄時代から山手線で使われてきた「黄緑6号（ウグイス色、#84AD54）」を参考値として使用（出典：colordic.org「国鉄黄緑6号 萌黄色」）。公式素材の複製ではない。",
+      "segmentCount": 12,
+      "segments": [
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.70915,
+                35.72618
+              ],
+              [
+                139.70802,
+                35.72406
+              ],
+              [
+                139.7068,
+                35.72181
+              ],
+              [
+                139.7066,
+                35.72145
+              ]
+            ]
+          },
+          "lengthM": 573.2
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.7105,
+                35.72903
+              ],
+              [
+                139.70915,
+                35.72618
+              ]
+            ]
+          },
+          "lengthM": 338.9
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.71167,
+                35.73152
+              ],
+              [
+                139.7105,
+                35.72903
+              ]
+            ]
+          },
+          "lengthM": 295.8
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.72695,
+                35.73203
+              ],
+              [
+                139.72422,
+                35.73276
+              ],
+              [
+                139.72087,
+                35.73365
+              ],
+              [
+                139.71958,
+                35.73399
+              ],
+              [
+                139.71811,
+                35.73433
+              ],
+              [
+                139.71732,
+                35.7345
+              ],
+              [
+                139.71692,
+                35.73453
+              ],
+              [
+                139.71626,
+                35.73455
+              ],
+              [
+                139.7157,
+                35.7345
+              ],
+              [
+                139.71515,
+                35.73439
+              ],
+              [
+                139.7146,
+                35.73423
+              ],
+              [
+                139.71398,
+                35.73401
+              ],
+              [
+                139.71363,
+                35.73381
+              ],
+              [
+                139.7133,
+                35.73362
+              ],
+              [
+                139.71308,
+                35.73349
+              ],
+              [
+                139.71258,
+                35.73304
+              ],
+              [
+                139.71236,
+                35.73273
+              ],
+              [
+                139.71167,
+                35.73152
+              ]
+            ]
+          },
+          "lengthM": 1580.3
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.70423,
+                35.7141
+              ],
+              [
+                139.70418,
+                35.71395
+              ],
+              [
+                139.70403,
+                35.71349
+              ],
+              [
+                139.70342,
+                35.71171
+              ]
+            ]
+          },
+          "lengthM": 275.1
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.7066,
+                35.72145
+              ],
+              [
+                139.70596,
+                35.71933
+              ]
+            ]
+          },
+          "lengthM": 242.2
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.72893,
+                35.73154
+              ],
+              [
+                139.72695,
+                35.73203
+              ]
+            ]
+          },
+          "lengthM": 187.2
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.70596,
+                35.71933
+              ],
+              [
+                139.70582,
+                35.71889
+              ],
+              [
+                139.70578,
+                35.71875
+              ],
+              [
+                139.70495,
+                35.71621
+              ],
+              [
+                139.70492,
+                35.7161
+              ],
+              [
+                139.70485,
+                35.7159
+              ],
+              [
+                139.70473,
+                35.71557
+              ],
+              [
+                139.70466,
+                35.71535
+              ],
+              [
+                139.70461,
+                35.71521
+              ],
+              [
+                139.70448,
+                35.71482
+              ],
+              [
+                139.70438,
+                35.71454
+              ],
+              [
+                139.70423,
+                35.7141
+              ]
+            ]
+          },
+          "lengthM": 600.9
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.73926,
+                35.73325
+              ],
+              [
+                139.73863,
+                35.73298
+              ],
+              [
+                139.73686,
+                35.7322
+              ],
+              [
+                139.73539,
+                35.73157
+              ],
+              [
+                139.73449,
+                35.7312
+              ],
+              [
+                139.73372,
+                35.731
+              ],
+              [
+                139.73296,
+                35.73088
+              ],
+              [
+                139.73229,
+                35.73087
+              ],
+              [
+                139.73173,
+                35.7309
+              ],
+              [
+                139.73113,
+                35.731
+              ],
+              [
+                139.7304,
+                35.73117
+              ],
+              [
+                139.72996,
+                35.73128
+              ],
+              [
+                139.72971,
+                35.73135
+              ],
+              [
+                139.72906,
+                35.73151
+              ],
+              [
+                139.72893,
+                35.73154
+              ]
+            ]
+          },
+          "lengthM": 1005.4
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.70019,
+                35.70011
+              ],
+              [
+                139.70006,
+                35.6989
+              ],
+              [
+                139.69999,
+                35.69828
+              ],
+              [
+                139.69986,
+                35.69775
+              ],
+              [
+                139.69952,
+                35.69644
+              ],
+              [
+                139.69943,
+                35.69595
+              ],
+              [
+                139.69942,
+                35.69572
+              ],
+              [
+                139.6994,
+                35.69531
+              ],
+              [
+                139.69947,
+                35.6948
+              ],
+              [
+                139.69967,
+                35.69392
+              ],
+              [
+                139.69994,
+                35.69286
+              ],
+              [
+                139.69999,
+                35.69264
+              ],
+              [
+                139.70002,
+                35.69228
+              ],
+              [
+                139.70003,
+                35.69201
+              ],
+              [
+                139.70004,
+                35.69167
+              ]
+            ]
+          },
+          "lengthM": 947.1
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.70032,
+                35.70175
+              ],
+              [
+                139.70019,
+                35.70011
+              ]
+            ]
+          },
+          "lengthM": 182.3
+        },
+        {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                139.70342,
+                35.71171
+              ],
+              [
+                139.70298,
+                35.71048
+              ],
+              [
+                139.7027,
+                35.70967
+              ],
+              [
+                139.70258,
+                35.70933
+              ],
+              [
+                139.70099,
+                35.70486
+              ],
+              [
+                139.70065,
+                35.70389
+              ],
+              [
+                139.70054,
+                35.70322
+              ],
+              [
+                139.70038,
+                35.70221
+              ],
+              [
+                139.70032,
+                35.70175
+              ]
+            ]
+          },
+          "lengthM": 1142.2
+        }
+      ],
+      "stations": [
+        {
+          "stationName": "池袋",
+          "stationCode": "003390",
+          "groupCode": "003390",
+          "representativePoint": {
+            "latitude": 35.730275,
+            "longitude": 139.711085,
+            "method": "midpoint_along_station_linestring"
+          },
+          "totalLineLengthM": 295.8
+        },
+        {
+          "stationName": "高田馬場",
+          "stationCode": "003508",
+          "groupCode": "003508",
+          "representativePoint": {
+            "latitude": 35.712904,
+            "longitude": 139.703829,
+            "method": "midpoint_along_station_linestring"
+          },
+          "totalLineLengthM": 275.1
+        },
+        {
+          "stationName": "目白",
+          "stationCode": "003470",
+          "groupCode": "003470",
+          "representativePoint": {
+            "latitude": 35.72039,
+            "longitude": 139.70628,
+            "method": "midpoint_along_station_linestring"
+          },
+          "totalLineLengthM": 242.2
+        },
+        {
+          "stationName": "新大久保",
+          "stationCode": "003601",
+          "groupCode": "003601",
+          "representativePoint": {
+            "latitude": 35.70093,
+            "longitude": 139.700255,
+            "method": "midpoint_along_station_linestring"
+          },
+          "totalLineLengthM": 182.3
+        },
+        {
+          "stationName": "大塚",
+          "stationCode": "003375",
+          "groupCode": "003375",
+          "representativePoint": {
+            "latitude": 35.731785,
+            "longitude": 139.72794,
+            "method": "midpoint_along_station_linestring"
+          },
+          "totalLineLengthM": 187.2
+        }
+      ]
+    }
+  ]
+}
