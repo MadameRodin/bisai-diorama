@@ -10,6 +10,19 @@
   color: var(--muted);
 }
 
+/* 【2026-08-22追記（36回目改修）】地図の丸印の説明。emptyMapNoticeと似た体裁だが、
+   通常時（地図に丸印がある状態）に出す軽い注記のため、警告色（--warn-bg）ではなく地の色にしている。 */
+.mapLegendNote {
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  background: #f7f5ee;
+  border: 1px solid var(--card-border);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
 .emptyMapNotice {
   padding: 0.85rem 0.95rem;
   border-radius: 12px;
@@ -50,6 +63,13 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
+}
+
+/* 【2026-08-22追記（37回目改修）】区フィルターの下に添える短い補足文 */
+.filterHintNote {
+  margin: 0.4rem 0 0;
+  font-size: 0.72rem;
+  color: var(--muted);
 }
 
 .filterPillLabel {
@@ -103,6 +123,13 @@
   border-radius: 12px;
   border: 1px solid var(--card-border);
   background: white;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* 【2026-08-22追記（36回目改修）】地図の丸印から選ばれた項目を一時的に強調する */
+.listItem[data-focused="true"] {
+  border-color: #a6440c;
+  box-shadow: 0 0 0 2px rgba(166, 68, 12, 0.25);
 }
 
 .listItemHeader {

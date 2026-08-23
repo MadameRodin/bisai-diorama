@@ -5,13 +5,12 @@ import type { LngLatBoundsLike } from "maplibre-gl";
 import RouteMap from "@/components/RouteMap";
 import { NEUTRAL_MAP_LAYER_STATE, type MapLayerState, type HazardLayerState } from "@/components/MapLayerToggle";
 import HazardMapToggle from "@/components/HazardMapToggle";
-import WaterLearningPanel from "@/components/WaterLearningPanel";
+import RiverInfoPanel from "@/components/RiverInfoPanel";
 import UndergroundDiversionPanel from "@/components/UndergroundDiversionPanel";
 import { MoshiCardShell, MoshiCardBody, MoshiCardCheckList, MoshiCardDisclaimer } from "@/components/MoshiCard";
 import moshiStyles from "@/components/MoshiCard.module.css";
-import StatusBadge from "@/components/StatusBadge";
 import SiteFooter from "@/components/SiteFooter";
-import { floodControlFacilities } from "@/data";
+import { floodControlFacilities, hiddenWaterways, tokyoRiversMvp, waterFacilitiesMvp } from "@/data";
 import styles from "./page.module.css";
 
 /**
@@ -84,19 +83,157 @@ import styles from "./page.module.css";
  * 分水路の線を描かず、`UndergroundDiversionPanel`内の詳細パネル（東京都建設局の公式資料で確認できた
  * 事実のみ）として実装した。経路データまたは新堀橋・高戸橋の座標をいただければ、地図上の概略線表示を
  * 追加する。神田川本川側の地図表現（既存のピン・強調表示）は変更していない。
+ *
+ * 【2026-08-22追記（35回目改修：全ページ文章の利用者向け書き直し）】
+ * `claudecode_user_facing_copy_and_development_story.md`9章の指示に沿い、次を変更した。
+ * - 導入文（pageLead）を指示書9.1の文面に差し替えた。
+ * - 川選択前の見出し・案内文を、指示書9.2が指定する「気になる川を選ぶ」「地図上の青い川を
+ *   押してください。」に統一した。
+ * - 地上/地下の切替ボタンの表記を、指示書9.2が明示した「地上の川を見る」「地下の水の道を見る」に
+ *   変更した（従来は「地上の水の道」「地下の水の道も覗く」だった）。
+ * - 地図直下の技術的な注記（旧`StatusBadge status="conceptual"`＋長い模式表現の説明）を、
+ *   指示書9.4が指定する短い注記「川の位置は公開された地図データを使用しています。地下施設は、
+ *   正確な位置を確認できたものと、仕組みを伝える概念表示を分けて示します。」に置き換えた。
+ *   地下モード時の追加説明も「正確な経路データを今回確認できなかったため」という開発者向けの
+ *   言い回しから、利用者向けの言い方に差し替えた。
+ *
+ * 【2026-08-23追記（39回目改修）】すみれさんご提供のローカル実データ3ファイル
+ * （`tokyo_rivers_mvp.geojson`／`water_facilities_mvp.geojson`／`river_information.json`）に
+ * 差し替えた。外部API（OpenStreetMap Overpass等）から実行時に取得する仕組みはこれまでも今回も持たない。
+ * - 旧`riverEntry`（神田川のピン1つが入口、押すとhydrologyWards側のOSM線を強調表示）を廃止し、
+ *   `RouteMap.tsx`の新しい`riverLines`／`selectedRiverId`／`onRiverLineSelect`に置き換えた。
+ *   神田川（kanda）・妙正寺川（myoshoji）を`river_id`で区別し、地図上の青い線・河川名ピンの
+ *   どちらを押しても、その川だけを選べる。
+ * - `mapLayers.hydrology`は`false`に戻した（旧OSM由来の河川・池レイヤーは、この3ファイルに
+ *   置き換えるため、水を学ぶページではもう表示しない）。
+ * - `WaterLearningPanel`（3モード×9トピックの手組みコンテンツ）はこのページでは使わなくなり、
+ *   `RiverInfoPanel`（新規、`river_information.json`＋`water_facilities_mvp.json`を表示）に
+ *   差し替えた。`WaterLearningPanel.tsx`自体は削除していない。
+ * - `water_facilities_mvp.geojson`の4施設のうち、`geometry`がnullの3施設（高田馬場分水路・
+ *   江戸川橋分水路・神田川環状七号線地下調節池）は地図上に一切表示せず、`RiverInfoPanel`の
+ *   「守る」セクションの説明カードとしてのみ表示する。`geometry`がある施設（飯田橋水位観測所）
+ *   だけを`pointFeatures`で地図点として表示し、押すと東京都建設局河川部の公式ページを開く。
+ * - `UndergroundDiversionPanel`（地下モード、高田馬場分水路の既存の手作りFACTS）は今回の指示
+ *   （河川表示について）の対象外のため変更していない。内容は`water_facilities_mvp.json`の
+ *   `takadanobaba_diversion`（延長1460m・昭和57年度完成・豊島区高田三丁目～新宿区下落合一丁目）と
+ *   矛盾なく一致することを確認済み。
  */
 
-/** 神田川ピンの座標。hydrologyWards.rivers（way/98854969、実測データ）上の1点で、面影橋に最も近い頂点 */
-const KANDAGAWA_ENTRY_POINT = { longitude: 139.7146481, latitude: 35.7131077 };
+/**
+ * tokyo_rivers_mvp.jsonのFeature群を、river_idごとにまとめて地図表示用の形にする
+ * （2026-08-23、39回目改修で新規追加）。ラベルピンの位置（labelAnchor）は新たな座標を作らず、
+ * その川の実データ（セグメントの頂点）の中から、面影橋周辺（FOCUS_REFERENCE_POINT）に
+ * もっとも近い頂点をそのまま選んで使う。
+ */
+const FOCUS_REFERENCE_POINT: [number, number] = [139.7146481, 35.7131077];
+
+function buildRiverLineGroups() {
+  const byRiver = new Map<string, { name: string; segments: [number, number][][] }>();
+  for (const feature of tokyoRiversMvp.features) {
+    const { river_id, name } = feature.properties;
+    const entry = byRiver.get(river_id) ?? { name, segments: [] };
+    entry.segments.push(feature.geometry.coordinates);
+    byRiver.set(river_id, entry);
+  }
+  return Array.from(byRiver.entries()).map(([riverId, { name, segments }]) => {
+    let labelAnchor: [number, number] = segments[0][0];
+    let bestDistSq = Infinity;
+    for (const seg of segments) {
+      for (const c of seg) {
+        const dLng = c[0] - FOCUS_REFERENCE_POINT[0];
+        const dLat = c[1] - FOCUS_REFERENCE_POINT[1];
+        const distSq = dLng * dLng + dLat * dLat;
+        if (distSq < bestDistSq) {
+          bestDistSq = distSq;
+          labelAnchor = c;
+        }
+      }
+    }
+    return { riverId, name, segments, labelAnchor };
+  });
+}
+
+const RIVER_LINE_GROUPS = buildRiverLineGroups();
+
+/**
+ * hidden_waterways_3wards_mvp.jsonの各Featureを、RouteMap.tsxの`hiddenWaterways`プロップの形に
+ * 変換する（2026-08-23、42回目改修で新規追加）。すみれさんのご指示どおり、高田馬場分水路は
+ * このデータセット自体に含まれていないため（metadata.separate_facilities参照）、除外の作業は不要。
+ * すみれさんの回答（2026-08-23）により、既存の河川線（tokyo_rivers_mvp。国土数値情報W05由来）と
+ * 経路が近い「妙正寺川」区間（osm_way_193336473）も、除外せずそのまま表示する。
+ */
+const HIDDEN_WATERWAY_FEATURES = hiddenWaterways.features.map((f) => ({
+  id: f.properties.hidden_waterway_id,
+  name: f.properties.name,
+  waterwayType: f.properties.waterway,
+  hiddenReasons: f.properties.hidden_reasons,
+  confidence: f.properties.confidence,
+  source: f.properties.source,
+  sourceUrl: f.properties.source_feature,
+  warning: f.properties.warning,
+  coords: f.geometry.coordinates,
+}));
+
+/** waterwayタグ値の日本語表示名（OSMのwaterway値。データにない値は素直にそのまま表示する）。 */
+const WATERWAY_TYPE_LABEL: Record<string, string> = {
+  river: "河川",
+  stream: "小川",
+  ditch: "水路",
+  drain: "排水路",
+  canal: "運河",
+};
+
+/** hidden_reasons（隠れている根拠）の日本語表示名。 */
+const HIDDEN_REASON_LABEL: Record<string, string> = {
+  culvert: "暗渠（地下に通した水路）",
+  tunnel: "トンネル区間",
+  covered: "蓋をされた区間",
+};
+
+/**
+ * 地図の表示範囲（focusBounds、現状維持ですみれさんが確認済み）に、hidden_waterways全27区間の
+ * うち何区間が（少なくとも一部）入っているかを数える。「本当にこの体験版でどれだけ見えるか」を
+ * チェックボックスの近くで正直に開示するために使う（でっち上げの範囲表示や自動ズームはしない、
+ * というすみれさんのご判断に対応）。
+ */
+function countHiddenWaterwaysInBounds(
+  bounds: LngLatBoundsLike,
+  features: { coords: [number, number][] }[]
+): number {
+  const [[minLng, minLat], [maxLng, maxLat]] = bounds as [[number, number], [number, number]];
+  return features.filter((f) =>
+    f.coords.some((c) => c[0] >= minLng && c[0] <= maxLng && c[1] >= minLat && c[1] <= maxLat)
+  ).length;
+}
+
+/**
+ * 飯田橋水位観測所（water_facilities_mvp.jsonの中で唯一geometryを持つ施設）の地図点
+ * （2026-08-23、39回目改修で新規追加）。押すと東京都建設局河川部の公式ページを直接開く。
+ */
+const WATER_LEVEL_STATION_FEATURE = waterFacilitiesMvp.features.find(
+  (f) => f.id === "iidabashi_water_level_station"
+);
+const FACILITY_POINT_FEATURES =
+  WATER_LEVEL_STATION_FEATURE && WATER_LEVEL_STATION_FEATURE.geometry
+    ? [
+        {
+          id: WATER_LEVEL_STATION_FEATURE.id,
+          longitude: WATER_LEVEL_STATION_FEATURE.geometry.coordinates[0],
+          latitude: WATER_LEVEL_STATION_FEATURE.geometry.coordinates[1],
+          label: WATER_LEVEL_STATION_FEATURE.properties.name,
+          variant: "confirmed" as const,
+        },
+      ]
+    : [];
 
 /**
  * 画面A・画面B共通の地図レイヤー設定のうち、ハザードマップ以外の固定部分。
- * 河川・池だけを常時表示し、参考等高線・標高の色分けは非表示にする（33回目改修まではこの内容が
- * そのまま`mapLayers`だったが、ハザード部分だけページ内の状態〔`hazard`〕に差し替え可能にした）。
+ * 【2026-08-23追記（39回目改修）】旧OSM由来の河川・池レイヤー（hydrology）は、
+ * この3ファイル（riverLines等）に置き換えるためfalseに戻した。
  */
 const WATER_MAP_LAYERS_BASE = {
   ...NEUTRAL_MAP_LAYER_STATE,
-  hydrology: true,
+  hydrology: false,
 };
 
 const CONFIDENCE_LABEL: Record<string, string> = {
@@ -112,9 +249,6 @@ const PREVIEW_TILES = [
   { key: "change", icon: "⌁", title: "変化", body: "水位・雨量・過去の水害" },
 ] as const;
 
-/** 面影橋周辺の呼び名（「選んだ川：〇〇」の一行、地図直下の注記に使用。31回目改修で新規追加） */
-const KANDAGAWA_AREA_LABEL = "神田川・面影橋周辺";
-
 /**
  * 「もし、この川の水が増えたら」カードの外部リンク（34回目改修で追加、指示書§7）。
  * いずれも各運営元の公式サイトで実在を確認したURL。
@@ -129,24 +263,55 @@ const MOSHI_LINKS = [
 type WaterMode = "surface" | "underground";
 
 export default function WaterPage() {
-  const [riverSelected, setRiverSelected] = useState(false);
+  const [selectedRiverId, setSelectedRiverId] = useState<string | null>(null);
   const [waterMode, setWaterMode] = useState<WaterMode>("surface");
   const [moshiExpanded, setMoshiExpanded] = useState(false);
+  // 隠れている水の道（hiddenWaterways）レイヤーの表示状態（2026-08-23、42回目改修で新規追加）。
+  // すみれさんのご指示「□ 隠れている水の道を重ねる」チェックボックスそのものの状態。
+  const [showHiddenWaterways, setShowHiddenWaterways] = useState(false);
+  const [selectedHiddenWaterwayId, setSelectedHiddenWaterwayId] = useState<string | null>(null);
   // ハザードマップの表示状態（33回目改修で追加）。地形・河川は引き続き固定値のまま、
   // ハザードだけをこのページ内の状態として持ち、HazardMapToggleで切り替える。
   const [hazard, setHazard] = useState<HazardLayerState>(NEUTRAL_MAP_LAYER_STATE.hazard);
   const mapLayers: MapLayerState = { ...WATER_MAP_LAYERS_BASE, hazard };
 
-  // 神田川ピン周辺の初期表示範囲（route=nullのため、focusBoundsで手動指定する。14回目改修の
-  // construction/page.tsxと同じ考え方）。ピンを中心に、面影橋付近の神田川の流れが十分見える範囲を確保する。
+  const selectedRiverName = RIVER_LINE_GROUPS.find((r) => r.riverId === selectedRiverId)?.name ?? null;
+
+  // 河川周辺の初期表示範囲（route=nullのため、focusBoundsで手動指定する。14回目改修の
+  // construction/page.tsxと同じ考え方）。神田川のラベル位置（面影橋周辺）を中心に、
+  // 神田川・妙正寺川双方の流れが十分見える範囲を確保する（39回目改修で座標そのものは変更なし）。
   const focusBounds: LngLatBoundsLike = useMemo(() => {
+    const center = RIVER_LINE_GROUPS.find((r) => r.riverId === "kanda")?.labelAnchor ?? FOCUS_REFERENCE_POINT;
     const padLat = 0.012;
     const padLng = 0.014;
     return [
-      [KANDAGAWA_ENTRY_POINT.longitude - padLng, KANDAGAWA_ENTRY_POINT.latitude - padLat],
-      [KANDAGAWA_ENTRY_POINT.longitude + padLng, KANDAGAWA_ENTRY_POINT.latitude + padLat],
+      [center[0] - padLng, center[1] - padLat],
+      [center[0] + padLng, center[1] + padLat],
     ];
   }, []);
+
+  const handleFacilityPointSelect = (id: string) => {
+    const facility = waterFacilitiesMvp.features.find((f) => f.id === id);
+    if (facility?.properties.source_url && typeof window !== "undefined") {
+      window.open(facility.properties.source_url, "_blank", "noopener,noreferrer");
+    }
+  };
+
+  // チェックを外したときは選択中の詳細カードも閉じる（表示されていないはずの区間の詳細が
+  // カードに残り続けるのを防ぐ）。
+  const handleHiddenWaterwaysToggle = (checked: boolean) => {
+    setShowHiddenWaterways(checked);
+    if (!checked) setSelectedHiddenWaterwayId(null);
+  };
+
+  const hiddenWaterwaysVisibleCount = useMemo(
+    () => countHiddenWaterwaysInBounds(focusBounds, HIDDEN_WATERWAY_FEATURES),
+    [focusBounds]
+  );
+
+  const selectedHiddenWaterway = selectedHiddenWaterwayId
+    ? HIDDEN_WATERWAY_FEATURES.find((f) => f.id === selectedHiddenWaterwayId)
+    : null;
 
   return (
     <div className={styles.page}>
@@ -154,8 +319,9 @@ export default function WaterPage() {
         <header className={styles.intro}>
           <h1 className={styles.pageTitle}>水を学ぶ</h1>
           <p className={styles.pageLead}>
-            川がどこから来て、どこへ流れ、街が水とどう付き合ってきたのかを覗きます。
-            守るしくみと水の変化を学びます。
+            川の水は、どこから来て、どこへ流れる？
+            <br />
+            大雨で増えた水を、ためる、分ける、測る。街を水から守る仕組みを地図から覗きます。
           </p>
         </header>
 
@@ -163,46 +329,37 @@ export default function WaterPage() {
           <div className={styles.sampleHeading}>
             {waterMode === "underground" ? (
               <h2 className={styles.sampleTitle}>地下の水の道を覗く</h2>
-            ) : riverSelected ? (
-              <h2 className={styles.sampleTitle}>神田川を覗く</h2>
+            ) : selectedRiverName ? (
+              <h2 className={styles.sampleTitle}>{selectedRiverName}を覗く</h2>
             ) : (
-              <h2 className={styles.sampleTitle}>気になる水の道を選ぶ</h2>
+              <h2 className={styles.sampleTitle}>気になる川を選ぶ</h2>
             )}
           </div>
 
           {/*
-            【2026-08-22追記（34回目改修）】地上/地下の切替（すみれさんのご依頼書§3.1）。
-            初期選択は「地上の水の道」。選択中＝濃い緑背景＋白文字、未選択＝白背景＋薄い枠という、
-            サイト共通の選択UIグラマー（LineModeToggle等と同じ）を踏襲した。
+            【2026-08-23追記（42回目改修・追加対応）】すみれさんのご指示「画面上部の『地上の川を見る』
+            『地下の水の道を見る』のボタンは不要にします　削除してください」に対応し、地図直上にあった
+            この切替ボタン列自体は削除した。ただし`waterMode`の状態・`UndergroundDiversionPanel`
+            （地下モード）は今回のご指示に含まれていないため残しており、神田川選択時に表示される
+            「地下の水の道も覗く↓」ボタン（下記）からは引き続き地下モードへ入れる。そのままだと
+            地下モードに入ったあと画面上部の切替ボタンなしでは地上に戻る手段が無くなってしまうため、
+            地下モードの内容の直後に「地上の川に戻る」ボタンを新設した（すみれさんからの明示的な
+            ご依頼ではなく、ボタン削除に伴う導線切れを防ぐためのこちらの判断）。
           */}
-          <div className={styles.modeToggle} role="group" aria-label="地上/地下を切り替える">
-            <button
-              type="button"
-              className={styles.modeButton}
-              aria-pressed={waterMode === "surface"}
-              onClick={() => setWaterMode("surface")}
-            >
-              地上の水の道
-            </button>
-            <button
-              type="button"
-              className={styles.modeButton}
-              aria-pressed={waterMode === "underground"}
-              onClick={() => setWaterMode("underground")}
-            >
-              地下の水の道も覗く
-            </button>
-          </div>
 
           {waterMode === "surface" &&
-            (riverSelected ? (
+            (selectedRiverId ? (
               <div className={styles.selectionControls}>
-                <button type="button" className={`${styles.resetButton} tap-target`} onClick={() => setRiverSelected(false)}>
+                <button
+                  type="button"
+                  className={`${styles.resetButton} tap-target`}
+                  onClick={() => setSelectedRiverId(null)}
+                >
                   <span aria-hidden="true">⇄</span> 川を選び直す
                 </button>
               </div>
             ) : (
-              <p className={styles.pageLead}>地図上の青い神田川を押してください。</p>
+              <p className={styles.pageLead}>地図上の青い川を押してください。</p>
             ))}
 
           <section className={styles.mapSection} aria-label="平面図">
@@ -211,22 +368,84 @@ export default function WaterPage() {
               currentPosition={null}
               bearingDeg={0}
               focusBounds={focusBounds}
-              mapTitle="神田川周辺の地図。青い線が神田川"
+              mapTitle="神田川・妙正寺川周辺の地図。青い線が河川"
               highlightLine="all"
               mapLayers={mapLayers}
               showRailLines={false}
               stationBadgeFilter="none"
-              riverEntry={{
-                id: "kandagawa",
-                matchNames: ["神田川"],
-                longitude: KANDAGAWA_ENTRY_POINT.longitude,
-                latitude: KANDAGAWA_ENTRY_POINT.latitude,
-                label: "神田川",
-              }}
-              riverEntrySelected={riverSelected}
-              onRiverEntrySelect={() => setRiverSelected(true)}
+              riverLines={RIVER_LINE_GROUPS}
+              selectedRiverId={selectedRiverId}
+              onRiverLineSelect={setSelectedRiverId}
+              pointFeatures={FACILITY_POINT_FEATURES}
+              onPointFeatureSelect={handleFacilityPointSelect}
+              hiddenWaterways={HIDDEN_WATERWAY_FEATURES}
+              showHiddenWaterways={showHiddenWaterways}
+              selectedHiddenWaterwayId={selectedHiddenWaterwayId}
+              onHiddenWaterwaySelect={setSelectedHiddenWaterwayId}
             />
           </section>
+
+          {/*
+            【2026-08-23追記（42回目改修）】すみれさんのご指示「地図の近くに『□ 隠れている水の道を
+            重ねる』を配置」に対応。河川全体（青い線）は常時表示のまま変更せず、このチェックボックスは
+            OpenStreetMap由来の暗渠・覆蓋・トンネル区間（confidence: estimated）だけを重ねる/外す
+            スイッチにした。地図の表示範囲（focusBounds）はすみれさんのご指示で変更していないため、
+            27区間のうち地図に入りきらない区間があることを、チェックボックスのすぐ下で開示している。
+          */}
+          <div className={styles.hiddenWaterwayToggle}>
+            <div>
+              <label className={styles.hiddenWaterwayCheckboxRow}>
+                <input
+                  type="checkbox"
+                  checked={showHiddenWaterways}
+                  onChange={(e) => handleHiddenWaterwaysToggle(e.target.checked)}
+                />
+                隠れている水の道を重ねる
+              </label>
+              <p className={styles.hiddenWaterwayCoverageNote}>
+                地図データ上で確認できる暗渠・覆われた水路など全{HIDDEN_WATERWAY_FEATURES.length}
+                区間のうち、今の地図の表示範囲に入っているのは{hiddenWaterwaysVisibleCount}区間です
+                （地図を動かしても範囲は変わりません）。名称のある区間の多くは範囲外にあります。
+                出典：OpenStreetMap contributors（confidence: estimated。実地調査ではなく地図データに
+                基づく推定表示）。
+              </p>
+            </div>
+          </div>
+
+          {showHiddenWaterways && selectedHiddenWaterway && (
+            <div className={styles.hiddenWaterwayCard} role="region" aria-label="隠れている水の道の詳細">
+              <p className={styles.hiddenWaterwayCardKind}>隠れている水の道</p>
+              <h3 className={styles.hiddenWaterwayCardTitle}>
+                {selectedHiddenWaterway.name ?? "名称未登録の暗渠・覆われた水路"}
+              </h3>
+              <p className={styles.hiddenWaterwayCardMeta}>
+                種類：{WATERWAY_TYPE_LABEL[selectedHiddenWaterway.waterwayType] ?? selectedHiddenWaterway.waterwayType}
+                　/　隠れている根拠：
+                {selectedHiddenWaterway.hiddenReasons
+                  .map((r) => HIDDEN_REASON_LABEL[r] ?? r)
+                  .join("・")}
+              </p>
+              <p className={styles.hiddenWaterwayCardWarning}>
+                confidence: {selectedHiddenWaterway.confidence}（公開資料の確認済みデータではなく推定）。
+                出典：{selectedHiddenWaterway.source}。{selectedHiddenWaterway.warning}
+              </p>
+              <a
+                className={styles.hiddenWaterwayCardSource}
+                href={selectedHiddenWaterway.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                OpenStreetMapで確認する ↗
+              </a>
+              <button
+                type="button"
+                className={`${styles.resetButton} ${styles.hiddenWaterwayCardClose} tap-target`}
+                onClick={() => setSelectedHiddenWaterwayId(null)}
+              >
+                閉じる
+              </button>
+            </div>
+          )}
 
           {/*
             【2026-08-22追記（33回目改修）】すみれさんのご依頼「ハザードマップを追加で表示できるように
@@ -243,24 +462,35 @@ export default function WaterPage() {
             （WaterLearningPanel内の概念図）を指すことを明記した。
           */}
           <div className={styles.mapAnnotation}>
-            <StatusBadge status="conceptual" />
             <p className={styles.mapAnnotationText}>
-              地図の川の位置は実測データ（OpenStreetMap由来）ですが、選んだあとに表示する仕組みの
-              図解は、理解のための体験用の模式表現です。実際の設備位置・管路を示す測量図ではありません。
+              地図の青い線は神田川と妙正寺川で、川ごとに分けて表示しています（合流地点を1本の川の
+              分岐と見間違えないための工夫です）。地下施設は、正確な位置を確認できたものと、
+              確認できていないものを分けて示します。
               {waterMode === "underground" &&
-                "「地下の水の道」（高田馬場分水路）は、正確な経路データを今回確認できなかったため、地図には表示していません（下の詳細参照）。"}
+                "「地下の水の道」（高田馬場分水路）は、確認できた施設から少しずつ紹介しています。地図にはまだ経路を表示していません（下の詳細を参照）。"}
             </p>
           </div>
 
-          {waterMode === "surface" && riverSelected && (
-            <p className={styles.selectedRiverLine}>選んだ川：{KANDAGAWA_AREA_LABEL}</p>
+          {waterMode === "surface" && selectedRiverName && (
+            <p className={styles.selectedRiverLine}>選んだ川：{selectedRiverName}</p>
           )}
 
           {waterMode === "underground" ? (
-            <UndergroundDiversionPanel />
-          ) : riverSelected ? (
             <>
-              <WaterLearningPanel />
+              <UndergroundDiversionPanel />
+              <div className={styles.selectionControls}>
+                <button
+                  type="button"
+                  className={`${styles.resetButton} tap-target`}
+                  onClick={() => setWaterMode("surface")}
+                >
+                  <span aria-hidden="true">⇄</span> 地上の川に戻る
+                </button>
+              </div>
+            </>
+          ) : selectedRiverId ? (
+            <>
+              <RiverInfoPanel riverId={selectedRiverId} />
               {/*
                 【2026-08-22追記（34回目改修）】指示書§3.2「地下の水の道も覗く」ボタン
                 （神田川選択時、地下モードへの導線）。

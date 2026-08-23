@@ -39,6 +39,10 @@ import styles from "./HeightCompareCard.module.css";
  *
  * カードの開閉ラベルは、すみれさんの指定フォーマット「高低差◯◯mって、どのくらい？」に統一し、
  * 初期状態は折りたたみ（すみれさんの了承：「最初は折りたたみでも構いません」）にした。
+ *
+ * 【2026-08-22追記（35回目改修：全ページ文章の利用者向け書き直し）】
+ * `claudecode_user_facing_copy_and_development_story.md`6.5の指示どおり、開いたときの本文冒頭に
+ * 「数字だけでは分かりにくい高さを、東京で見かけるものと比べました。」の一文を追加した。
  */
 export default function HeightCompareCard({ compareMeters }: { compareMeters: number }) {
   const matchesIllustration = Math.abs(compareMeters - 21) < 0.5;
@@ -50,6 +54,7 @@ export default function HeightCompareCard({ compareMeters }: { compareMeters: nu
         高低差{compareMeters.toFixed(1)}mって、どのくらい？
       </summary>
       <div className={styles.body}>
+        <p className={styles.bodyLead}>数字だけでは分かりにくい高さを、東京で見かけるものと比べました。</p>
         {matchesIllustration ? (
           <img
             src="/illustrations/height_comparison_21m.svg"

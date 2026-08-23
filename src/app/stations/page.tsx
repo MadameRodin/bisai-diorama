@@ -44,6 +44,15 @@ import styles from "./page.module.css";
  * セクション自体の見た目（StationOperatorExplorer.module.cssの`.ifHereSection`）は、共通の
  * 「もし、ここで」カード（MoshiCard）と同じオレンジ系の枠・背景・タイトル書体に変更した
  * （中のシナリオ選択ボタン自体はこのページ固有の操作のため、そのまま残している）。
+ *
+ * 【2026-08-22追記（35回目改修：全ページ文章の利用者向け書き直し）】
+ * `claudecode_user_facing_copy_and_development_story.md`7章の指示に沿い、次を変更した。
+ * - 導入文（pageLead）を指示書7.1の文面に差し替えた。
+ * - 地図前の案内文（sectionLead）を指示書7.2の短い一文「オレンジの駅マークを押してください。」に
+ *   変更した（従来ここにあった「駅を選ぶと、その駅をつくり、守っている事業者への入口が開きます。」
+ *   は、指示書7.2の指示どおり、下の「未選択時のプレースホルダー文」側へ移した）。
+ * - 未選択時のプレースホルダー文（detailEmpty）を、指示書7.2が明示した置き換え文
+ *   「駅を選ぶと、その駅をつくり、守る事業者と、公式情報への入口が開きます。」に差し替えた。
  */
 
 export default function StationsPage() {
@@ -94,15 +103,15 @@ export default function StationsPage() {
         <header className={styles.intro}>
           <h1 className={styles.pageTitle}>駅を観る</h1>
           <p className={styles.pageLead}>
-            駅をつくり、守っている人や事業者を覗きます。構内図や安全への取り組みを、公式情報で確認します。
+            一つの駅を、複数の鉄道会社がつくり、守っていることがあります。
+            <br />
+            駅を選び、各社の構内図や安全への取り組みを覗いてみます。
           </p>
         </header>
 
         <section className={styles.mapSection} aria-label="対象10駅の地図">
           <h2 className={styles.blockHeading}>地図から駅を選ぶ</h2>
-          <p className={styles.sectionLead}>
-            駅を選ぶと、その駅をつくり、守っている事業者への入口が開きます。橙色のバッジが駅です。
-          </p>
+          <p className={styles.sectionLead}>オレンジの駅マークを押してください。</p>
           <RouteMap
             route={null}
             currentPosition={null}
@@ -126,7 +135,7 @@ export default function StationsPage() {
         */}
         <section className={styles.detailSection} aria-label="選んだ駅の詳細">
           {!selectedStation ? (
-            <p className={styles.detailEmpty}>駅を選ぶと、ここに駅の詳細（事業者・もし、この駅で）が開きます。</p>
+            <p className={styles.detailEmpty}>駅を選ぶと、その駅をつくり、守る事業者と、公式情報への入口が開きます。</p>
           ) : (
             <StationLayerPopoverContent station={selectedStation} />
           )}

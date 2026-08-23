@@ -22,6 +22,12 @@ import styles from "./RoutePlayerControls.module.css";
  *   ときは「終点に到着しました」を追加表示するようにした（player.progressが1に達したかで判定）。
  *   あわせて、断面図の下に別枠であった現在地表示（旧.selectedLine、地点名＋標高のみで距離の表示が
  *   なかった）はこの操作部直下の表示に一本化し、重複表示をやめた（呼び出し側参照）。
+ *
+ * 【2026-08-22追記（35回目改修：全ページ文章の利用者向け書き直し）】
+ * `claudecode_user_facing_copy_and_development_story.md`6.3が「連続音 オンは使わない。
+ * 音を流すの方が結果を想像しやすい。」と明示していたため、音量トグルの表記を
+ * 「連続音 オン／オフ」から「音を流す／音を止める」に変更した（挙動・aria-pressedの扱いは
+ * 変更していない）。
  */
 export default function RoutePlayerControls({
   player,
@@ -70,7 +76,7 @@ export default function RoutePlayerControls({
             aria-pressed={soundEnabled}
           >
             <span aria-hidden="true">{soundEnabled ? "🔊" : "🔇"}</span>
-            <span>連続音 {soundEnabled ? "オン" : "オフ"}</span>
+            <span>{soundEnabled ? "音を止める" : "音を流す"}</span>
           </button>
         )}
 

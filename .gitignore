@@ -22,3 +22,9 @@ npm-debug.log*
 
 # misc build caches used by data-generation scripts
 .dem_tile_cache/
+
+# Local build and development logs
+logbuild_out/
+
+# Temporary Claude verification scripts
+scripts/check_round*.mjs

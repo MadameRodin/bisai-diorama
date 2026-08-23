@@ -58,25 +58,40 @@ interface Props {
     longitude: number;
     latitude: number;
     label: string;
-    /** confirmed=実測・公式に近い座標／estimated=概算地点（見た目を点線境界にして区別する） */
-    variant: "confirmed" | "estimated";
+    /**
+     * confirmed=実測・公式に近い座標／estimated=概算地点（見た目を点線境界にして区別する）／
+     * 【2026-08-22追記（36回目改修）】area=町丁目代表点など、工事そのものの位置ではなく
+     * 住所が含まれる地域の目安点（小さく・半透明の丸で表示し、確定/概算のピンと明確に区別する）
+     */
+    variant: "confirmed" | "estimated" | "area";
+    /** variant="area"のときの塗り色（種類ごとの色分け用）。省略時は既定の琥珀色 */
+    color?: string;
   }[];
   onPointFeatureSelect?: (id: string) => void;
   /**
-   * 河川エントリー（水を学ぶページの「神田川」等）。線そのものを直接クリック対象にする代わりに、
-   * 線に沿った1つのピンを入口にし、選択中は該当する川（`matchNames`と名前が一致するhydrologyWards.rivers）
-   * のSVG線を強調表示する（すみれさんのQ2回答：「神田川の線を入口にする」を、実データの範囲で実現する）。
+   * 【2026-08-22追記（37回目改修）】一覧側（呼び出し側）で選んだ地点のid。変わるたびに、
+   * 地図をその地点へ寄せ（flyTo）、対応するマーカーを一時的に強調表示する。「地図の丸印を押して
+   * 一覧を探す」だけでなく「一覧で選んで地図で確認する」という逆方向の操作にも対応するために追加した
+   * （すみれさんのご要望：文京区の工事が多く、小さな丸印が近接して分かりにくいというフィードバック）。
    */
-  riverEntry?: {
-    id: string;
-    matchNames: string[];
-    longitude: number;
-    latitude: number;
-    label: string;
-  };
-  onRiverEntrySelect?: (id: string) => void;
-  /** riverEntryが選択中かどうか（呼び出し側で管理） */
-  riverEntrySelected?: boolean;
+  focusPointId?: string | null;
+  /**
+   * 河川ごとの線データ（2026-08-23、39回目改修で新規追加。「水を学ぶ」ページ用）。
+   * すみれさんご提供の`tokyo_rivers_mvp.geojson`（`@/data`の`tokyoRiversMvp`）から、
+   * 呼び出し側が`river_id`ごとにセグメントをまとめて渡す。旧`riverEntry`（線を直接クリックできず
+   * ピン1つが入口だった仕組み）を置き換え、線そのものを河川ごとに直接クリックできるようにする。
+   * `labelAnchor`は、その河川の実座標（segmentsに含まれるいずれかの頂点）の中から選んだ点
+   * （地図に常時出すラベルピンの位置。新たな座標を作らず、実データ上の点をそのまま使う）。
+   */
+  riverLines?: {
+    riverId: string;
+    name: string;
+    segments: [number, number][][];
+    labelAnchor: [number, number];
+  }[];
+  onRiverLineSelect?: (riverId: string) => void;
+  /** 選択中の河川id（呼び出し側で管理）。nullなら未選択 */
+  selectedRiverId?: string | null;
   /**
    * 工事中概略範囲のポリゴン（2026-08-21、27回目改修で追加。「工事を覗く」ページの
    * 環状第5の1号線・雑司が谷用）。すみれさんが手動確認した代表点を囲んだ概略表示であり、
@@ -94,6 +109,71 @@ interface Props {
     lineColor: string;
   }[];
   onConstructionAreaSelect?: (id: string) => void;
+  /**
+   * 町丁目選択レイヤー（choPolygons。2026-08-23、40回目改修で新規追加。「工事を覗く」文京区モード用）。
+   * すみれさんご提供の`tokyo_3wards_chome_polygons.geojson`（`@/data`の`chomePolygons`）から、
+   * 呼び出し側が1町丁目＝1エントリの形に変換して渡す（Polygon/MultiPolygonいずれも、内包する
+   * すべてのリングを`rings`にまとめてある）。クリック（またはキー操作）でその町丁目のarea_codeを
+   * `onChoPolygonSelect`へ通知する。ポリゴンは「公開住所に含まれる町丁目」であり工事の施工範囲では
+   * ないため、constructionAreas（実際の工事概略範囲）とは見た目・意味の両方を明確に区別する
+   * （constructionAreasのオレンジ破線・塗りとは別スタイル）。
+   * `city`は41回目改修で追加（区の外枠線データとの対応付け・`wardFilter`による表示/非表示の判定に使う）。
+   * `hasConstruction`も41回目改修で追加：この町丁目を住所に含む工事が1件以上あるかどうかを呼び出し側
+   * があらかじめ計算して渡す（すみれさんのご依頼「工事が含まれる丁目ポリゴンはあらかじめ色をつけて
+   * ほしい」に対応。ここでは架空の位置づけを作らず、実際に`roadworkConstructions`の`relatedAreaCodes`に
+   * 含まれているかどうかだけを見て決める）。
+   */
+  choPolygons?: {
+    areaCode: string;
+    name: string;
+    city: string;
+    hasConstruction: boolean;
+    rings: [number, number][][];
+  }[];
+  onChoPolygonSelect?: (areaCode: string) => void;
+  /**
+   * 強調表示する町丁目のarea_code一覧（40回目改修で新規追加）。地図で町丁目を選んだとき（1件）、
+   * または一覧側で複数町丁目にまたがる工事を選んだとき（複数件）にオレンジ色で強調する。
+   * 空配列・未指定のときはどの町丁目も強調しない（通常表示のまま）。
+   */
+  highlightedAreaCodes?: string[];
+  /**
+   * 区（新宿区・豊島区・文京区）の外枠線（41回目改修で新規追加）。`choPolygons`と違いクリック対象
+   * ではなく、町丁目どうしの細い境界線より太い線で区の外枠だけを目立たせる参考表示。
+   * `@/data`の`wardBoundaries`（`chomePolygons`を区単位で結合したもの）から組み立てて渡す。
+   */
+  wardOutlines?: { city: string; rings: [number, number][][] }[];
+  /**
+   * `choPolygons`のうち表示する区（41回目改修で新規追加）。"all"のときは全町丁目を表示し、
+   * 区名（例："文京区"）が指定されたときはその区の町丁目だけを表示し、他の区の町丁目ポリゴンは
+   * 非表示にする（DOM自体は保持したまま`display: none`を切り替えるだけで、作り直しはしない）。
+   * すみれさんのご依頼「すべて／新宿区／豊島区／文京区で絞り込み」に対応。
+   */
+  wardFilter?: string;
+  /**
+   * 隠れている水の道（暗渠・covered・トンネル区間）のレイヤー（2026-08-23、42回目改修で新規追加。
+   * 「水を学ぶ」ページ用）。すみれさんご提供の`hidden_waterways_3wards_mvp.geojson`
+   * （`@/data`の`hiddenWaterways`、OpenStreetMap由来、confidence: estimated）から、呼び出し側が
+   * 1区間＝1エントリの形に変換して渡す。`riverLines`と違い常時表示ではなく、`showHiddenWaterways`
+   * （地図近くのチェックボックス）がtrueのときだけ表示する。既存の河川線（tokyo_rivers_mvp）とは
+   * 別のデータ源・別の見た目（濃いグレーの太めの点線）にして混同を避ける。
+   */
+  hiddenWaterways?: {
+    id: string;
+    name: string | null;
+    waterwayType: string;
+    hiddenReasons: string[];
+    confidence: string;
+    source: string;
+    sourceUrl: string;
+    warning: string;
+    coords: [number, number][];
+  }[];
+  /** `hiddenWaterways`レイヤーの表示・非表示（42回目改修で新規追加）。地図近くのチェックボックスの状態そのもの。 */
+  showHiddenWaterways?: boolean;
+  onHiddenWaterwaySelect?: (id: string | null) => void;
+  /** 選択中の隠れた水の道のid（呼び出し側で管理）。nullなら未選択（42回目改修で新規追加） */
+  selectedHiddenWaterwayId?: string | null;
   /**
    * 「駅の階層図」バッジの選択状態が変わるたびに呼び出し側へ通知する（2026-08-22、31回目改修で追加）。
    * すみれさんの4ページ比較フィードバック「駅を観るページには、地図直後の選択対象の概要領域を追加し、
@@ -183,6 +263,41 @@ const RIVER_COLOR = "#2f6f95";
 const WATER_BODY_FILL = "#6fb0d4";
 const WATER_BODY_STROKE = "#2f6f95";
 
+/**
+ * 町丁目選択レイヤー（choPolygons）の配色（41回目改修で新規追加）。
+ * すみれさんのご依頼「工事が含まれる丁目ポリゴンはあらかじめ色をつけてほしい」「選択したら
+ * 外枠が強調され」に対応するため、3段階に分けている。
+ * - 工事なし（デフォルト）：ほぼ見えないごく薄いグレー（境界線だけがうっすら分かる程度）
+ * - 工事あり（デフォルト）：淡い琥珀色の塗り。「この町丁目には関連工事がある」がひと目で分かる
+ * - 選択中：淡い琥珀色の塗りは維持しつつ、外枠（stroke）をオレンジ・太めにして強調する
+ *   （塗りを大きく変えるのではなく、外枠の強調を主にする、というすみれさんのご指定に沿った配色）
+ */
+const CHO_NO_DATA_FILL = "#8a8a8a";
+const CHO_NO_DATA_FILL_OPACITY = "0.06";
+const CHO_NO_DATA_STROKE = "#8a8a8a";
+const CHO_NO_DATA_STROKE_OPACITY = "0.35";
+const CHO_HAS_DATA_FILL = "#e0a458";
+const CHO_HAS_DATA_FILL_OPACITY = "0.22";
+const CHO_HAS_DATA_STROKE = "#b5793a";
+const CHO_HAS_DATA_STROKE_OPACITY = "0.55";
+const CHO_SELECTED_STROKE = "#c9600a";
+const CHO_SELECTED_STROKE_WIDTH = "3.2";
+
+/** 区（新宿区・豊島区・文京区）の外枠線の色（41回目改修で新規追加）。町丁目の細い境界線より
+ * はっきり太く、はっきり濃くして「区の外枠」だと分かるようにする。塗りはしない（線のみ）。 */
+const WARD_OUTLINE_COLOR = "#4a4a4a";
+
+/**
+ * 隠れている水の道（hiddenWaterways。暗渠・covered・トンネル区間）レイヤーの色
+ * （2026-08-23、42回目改修で新規追加）。すみれさんのご指示「濃いグレーの太めの点線」に対応。
+ * 常時表示の河川線（RIVER_COLOR、青系）とは全く異なる色にして、実際の水面（河川・池沼）と
+ * 「地図データ上は推定でしかない、隠れた水路」を混同しないようにしている。
+ */
+const HIDDEN_WATERWAY_COLOR = "#454545";
+/** 選択中の隠れている水の道の強調色。既存の選択強調色（河川：#1f6fa8、町丁目：CHO_SELECTED_STROKE）と
+ * 重複しない、はっきり分かる色にした。 */
+const HIDDEN_WATERWAY_SELECTED_COLOR = "#b5793a";
+
 /** 標高を3段階に分け、淡い色を割り当てる（低地・中間・高台）。等高線の代わりの簡易な目安表示。 */
 function elevationBandColor(elevationM: number): string {
   if (elevationM < 16) return "#cfe3ee"; // 低地：淡い水色
@@ -245,16 +360,28 @@ export default function RouteMap({
   stationBadgeFilter,
   pointFeatures,
   onPointFeatureSelect,
-  riverEntry,
-  onRiverEntrySelect,
-  riverEntrySelected,
+  riverLines,
+  onRiverLineSelect,
+  selectedRiverId,
   constructionAreas,
   onConstructionAreaSelect,
+  choPolygons,
+  onChoPolygonSelect,
+  highlightedAreaCodes,
+  wardOutlines,
+  wardFilter = "all",
+  hiddenWaterways,
+  showHiddenWaterways = false,
+  onHiddenWaterwaySelect,
+  selectedHiddenWaterwayId,
   onStationSelect,
   stationOverlayDisplay = "modal",
+  focusPointId,
 }: Props) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MaplibreMap | null>(null);
+  /** pointFeatures（汎用の地点マーカー）のDOM要素。id→要素。37回目改修：focusPointIdによる強調表示用 */
+  const pointFeatureElsRef = useRef<Record<string, HTMLDivElement>>({});
   const currentMarkerRef = useRef<Marker | null>(null);
   const boundsRef = useRef<LngLatBoundsLike | null>(null);
   const overviewBoundsRef = useRef<LngLatBoundsLike | null>(null);
@@ -281,6 +408,30 @@ export default function RouteMap({
   const waterBodyPathRefs = useRef<Record<string, SVGPathElement>>({});
   /** 工事中概略範囲のポリゴン（2026-08-21、27回目改修で追加） */
   const constructionAreaPathRefs = useRef<Record<string, SVGPathElement>>({});
+  /** 町丁目選択レイヤー（choPolygons。2026-08-23、40回目改修で新規追加）。area_codeをキーに保持 */
+  const choPolygonPathRefs = useRef<Record<string, SVGPathElement>>({});
+  /** 各町丁目パスのcity（区名）。41回目改修：wardFilterによる表示/非表示の切替に使う */
+  const choPolygonCityRef = useRef<Record<string, string>>({});
+  /** 区（新宿区・豊島区・文京区）の外枠線（41回目改修で新規追加）。cityをキーに保持 */
+  const wardOutlinePathRefs = useRef<Record<string, SVGPathElement>>({});
+  /**
+   * riverLines（河川ごとの選択可能な線。2026-08-23、39回目改修で追加）のSVG要素。
+   * 1河川が複数セグメントを持つため配列で保持し、それぞれ「見える青線」と「当たり判定用の
+   * 太い透明線」のペアを持つ。旧riverEntry用のriverPathRefs（hydrologyWards由来）とは別管理。
+   */
+  const riverLineSegmentRefs = useRef<
+    { riverId: string; line: SVGPathElement; hitArea: SVGPathElement; coords: [number, number][] }[]
+  >([]);
+  /** riverLinesの常時表示ラベルピン（河川名）。riverIdをキーに、ピル本体と丸ドットを保持する */
+  const riverLineLabelElsRef = useRef<Record<string, { pill: HTMLDivElement; dot: HTMLSpanElement }>>({});
+  /**
+   * hiddenWaterways（隠れている水の道。42回目改修で新規追加）のSVG要素。idをキーに、見える
+   * 濃いグレーの点線（line）と、当たり判定用の太い透明線（hitArea）のペアを保持する。riverLineSegmentRefs
+   * と同じ考え方だが、1区間＝1エントリ（riverLinesのような複数セグメントのグルーピングはしない）。
+   */
+  const hiddenWaterwayRefs = useRef<
+    Record<string, { line: SVGPathElement; hitArea: SVGPathElement; coords: [number, number][] }>
+  >({});
   /**
    * 「駅の階層図」吹き出し（StationLayerPopover）で選択中の駅ID。
    * 12回目改修：当初はMapLibreのPopupとして地図の内部に表示していたが、地図に重ねた
@@ -343,7 +494,14 @@ export default function RouteMap({
     riverHaloPathRefs.current = {};
     waterBodyPathRefs.current = {};
     constructionAreaPathRefs.current = {};
+    choPolygonPathRefs.current = {};
+    choPolygonCityRef.current = {};
+    wardOutlinePathRefs.current = {};
+    riverLineSegmentRefs.current = [];
+    riverLineLabelElsRef.current = {};
+    hiddenWaterwayRefs.current = {};
     stationBadgeElsRef.current = {};
+    pointFeatureElsRef.current = {};
     // コース（route）が切り替わる際、前のコースで開いていた駅の階層図オーバーレイが
     // 残らないよう閉じておく
     setSelectedStationId(null);
@@ -678,6 +836,92 @@ export default function RouteMap({
         }
       });
 
+      // ---- 町丁目選択レイヤー（choPolygons。2026-08-23、40回目改修で新規追加） ----
+      // 「工事を覗く」文京区モード用。すみれさんご指示の【重要】を踏まえ、このポリゴンは
+      // 「公開住所に含まれる町丁目」であり、工事の正確な施工場所・施工範囲を示すものではない
+      // （見た目もconstructionAreasのオレンジ破線・塗りとは明確に区別する）。
+      // 塗りつぶし面自体にクリック・キー操作のリスナーを直接付け、川と違い別途の太い当たり判定線は
+      // 用意しない（面としてすでに当たり判定として十分な大きさがあるため）。
+      // 【41回目改修・重要な修正】このSVGコンテナ（.lineOverlay）はCSSでpointer-events:noneが
+      // 指定されており、子要素にそのまま継承される。40回目改修ではここにpointer-events:autoの
+      // 明示的な上書きを入れ忘れており、そのためすみれさんの実機では「ポリゴンをクリックしても
+      // 選ばれない」不具合が発生していた（自動テストはdispatchEventで合成クリックを発行していた
+      // ため、このCSS上の当たり判定の問題を検知できていなかった）。ここで明示的に auto を指定する。
+      // 41回目改修ではあわせて、cho.hasConstruction（関連する工事が実際にあるかどうか、既存データ
+      // から導出した値）に応じて初期の塗り・線色を変える（工事が含まれる町丁目はあらかじめ色をつける、
+      // というすみれさんのご依頼）。どの区（city）に属すかも choPolygonCityRef に控えておき、
+      // 区フィルター（wardFilter）用のuseEffectで表示・非表示を切り替えられるようにする。
+      (choPolygons ?? []).forEach((cho) => {
+        try {
+          if (svg) {
+            const path = document.createElementNS(NS, "path");
+            path.setAttribute("fill-rule", "evenodd");
+            if (cho.hasConstruction) {
+              path.setAttribute("fill", CHO_HAS_DATA_FILL);
+              path.setAttribute("fill-opacity", CHO_HAS_DATA_FILL_OPACITY);
+              path.setAttribute("stroke", CHO_HAS_DATA_STROKE);
+              path.setAttribute("stroke-opacity", CHO_HAS_DATA_STROKE_OPACITY);
+            } else {
+              path.setAttribute("fill", CHO_NO_DATA_FILL);
+              path.setAttribute("fill-opacity", CHO_NO_DATA_FILL_OPACITY);
+              path.setAttribute("stroke", CHO_NO_DATA_STROKE);
+              path.setAttribute("stroke-opacity", CHO_NO_DATA_STROKE_OPACITY);
+            }
+            path.setAttribute("stroke-width", "1");
+            path.setAttribute("stroke-linejoin", "round");
+            path.setAttribute("role", "button");
+            path.setAttribute("tabindex", "0");
+            path.setAttribute(
+              "aria-label",
+              cho.hasConstruction ? `${cho.name}を選ぶ（関連工事あり）` : `${cho.name}を選ぶ`
+            );
+            path.style.cursor = onChoPolygonSelect ? "pointer" : "default";
+            path.style.pointerEvents = "auto";
+            const activate = () => onChoPolygonSelect?.(cho.areaCode);
+            path.addEventListener("click", (ev) => {
+              ev.stopPropagation();
+              activate();
+            });
+            path.addEventListener("keydown", (ev) => {
+              if (ev.key === "Enter" || ev.key === " ") {
+                ev.preventDefault();
+                activate();
+              }
+            });
+            svg.appendChild(path);
+            choPolygonPathRefs.current[cho.areaCode] = path;
+            choPolygonCityRef.current[cho.areaCode] = cho.city;
+          }
+        } catch (err) {
+          console.error(`[RouteMap] 町丁目${cho.areaCode}の描画に失敗:`, err);
+        }
+      });
+
+      // ---- 区の外枠レイヤー（wardOutlines。41回目改修で新規追加） ----
+      // すみれさんのご依頼「新宿区・豊島区・文京区の外枠を太くしてほしい」に対応。304の町丁目
+      // ポリゴンをturf.dissolve()で区単位に結合した外周線（scripts/generate_ward_boundaries.mjs
+      // で生成、src/data/ward_boundaries.json）を、塗りなし・太い線のみで描画する。
+      // 個々の町丁目ポリゴンより明らかに太く・濃くし、「区の外枠」だと分かるようにする。
+      // クリック等の対話は行わないレイヤーのため、pointer-eventsの上書きは不要（デフォルトのnoneの
+      // ままでよく、下の町丁目ポリゴンや地図本体のクリックを妨げない）。
+      (wardOutlines ?? []).forEach((ward) => {
+        try {
+          if (svg) {
+            const path = document.createElementNS(NS, "path");
+            path.setAttribute("fill", "none");
+            path.setAttribute("fill-rule", "evenodd");
+            path.setAttribute("stroke", WARD_OUTLINE_COLOR);
+            path.setAttribute("stroke-opacity", "0.85");
+            path.setAttribute("stroke-width", "3.5");
+            path.setAttribute("stroke-linejoin", "round");
+            svg.appendChild(path);
+            wardOutlinePathRefs.current[ward.city] = path;
+          }
+        } catch (err) {
+          console.error(`[RouteMap] 区の外枠${ward.city}の描画に失敗:`, err);
+        }
+      });
+
       // 川は、OSM側に水域幅ポリゴンがある区間だけ太く見える急な変化を和らげるため、まず全区間に
       // 共通のうっすらした「ハロー」（幅広・低不透明度の線）を敷き、その上に本来の線を重ねて描く
       // （すみれさんの指摘：区間によって太さの見え方が急に変わる違和感への対策）。
@@ -905,19 +1149,32 @@ export default function RouteMap({
       (pointFeatures ?? []).forEach((feature) => {
         try {
           const isEstimated = feature.variant === "estimated";
+          const isArea = feature.variant === "area";
           const pin = document.createElement("div");
           pin.setAttribute("role", "button");
           pin.setAttribute(
             "aria-label",
-            `${feature.label}を覗く${isEstimated ? "（概算地点）" : ""}`
+            `${feature.label}を覗く${isEstimated ? "（概算地点）" : ""}${isArea ? "（町丁目の目安地点）" : ""}`
           );
           pin.tabIndex = 0;
-          pin.style.width = "20px";
-          pin.style.height = "20px";
-          pin.style.borderRadius = "50%";
-          pin.style.background = isEstimated ? "#ffffff" : "#a6440c";
-          pin.style.border = isEstimated ? "2.5px dashed #a6440c" : "2.5px solid #ffffff";
-          pin.style.boxShadow = "0 1px 3px rgba(0,0,0,0.35)";
+          if (isArea) {
+            // 【2026-08-22追記（36回目改修）】町丁目代表点：確定/概算ピンより小さく・半透明にし、
+            // 「工事そのものの位置」ではなく「関係する地域の目安」であることを見た目でも区別する。
+            pin.style.width = "15px";
+            pin.style.height = "15px";
+            pin.style.borderRadius = "50%";
+            pin.style.background = feature.color ?? "#c97b16";
+            pin.style.opacity = "0.55";
+            pin.style.border = "1.5px solid #ffffff";
+            pin.style.boxShadow = "0 1px 2px rgba(0,0,0,0.3)";
+          } else {
+            pin.style.width = "20px";
+            pin.style.height = "20px";
+            pin.style.borderRadius = "50%";
+            pin.style.background = isEstimated ? "#ffffff" : "#a6440c";
+            pin.style.border = isEstimated ? "2.5px dashed #a6440c" : "2.5px solid #ffffff";
+            pin.style.boxShadow = "0 1px 3px rgba(0,0,0,0.35)";
+          }
           pin.style.cursor = "pointer";
           const activate = () => onPointFeatureSelect?.(feature.id);
           pin.addEventListener("click", (ev) => {
@@ -931,6 +1188,7 @@ export default function RouteMap({
             }
           });
           new Marker({ element: pin }).setLngLat([feature.longitude, feature.latitude]).addTo(map);
+          pointFeatureElsRef.current[feature.id] = pin;
         } catch (err) {
           console.error(`[RouteMap] 地点マーカー${feature.id}の描画に失敗:`, err);
         }
@@ -998,15 +1256,45 @@ export default function RouteMap({
         }
       });
 
-      // ---- 河川エントリー（riverEntry。2026-08-21追加。水を学ぶページの「神田川」等） ----
-      // 川の線そのものを直接クリックさせる代わりに、線に沿った1つのピンを入口にする
-      // （キーボード操作・十分なタップ領域を確保しやすいため）。選択中は下のuseEffectで
-      // matchNamesと一致する川のSVG線を強調表示する。
-      if (riverEntry) {
+      // ---- 河川ごとの選択可能な線（riverLines。2026-08-23、39回目改修で新規追加） ----
+      // 「水を学ぶ」ページ用。旧riverEntry（線に沿ったピン1つが入口）と異なり、線そのものを
+      // river_idごとに直接クリックできるようにする。見える細い青線（line）とは別に、太く
+      // 透明な当たり判定線（hitArea）を重ねてタップ・クリックしやすくする。
+      // 常時表示のラベルピン（河川名。実データの頂点から選んだlabelAnchorに配置）も、線と同じく
+      // river_idごとにクリックできる。神田川と妙正寺川はriver_idで別々に扱うため、
+      // 合流地点があっても「1本の川の分岐」には見えない（実装条件・すみれさんのご指示）。
+      (riverLines ?? []).forEach((river) => {
+        river.segments.forEach((coords, segIndex) => {
+          try {
+            if (svg) {
+              const hitArea = makeLinePath(RIVER_COLOR, 16, 0, false);
+              hitArea.style.cursor = onRiverLineSelect ? "pointer" : "default";
+              // 【42回目改修で追記】.lineOverlay（このSVGの親コンテナ）はCSSでpointer-events: noneが
+              // 指定されており、子要素は明示的にautoへ上書きしない限りクリックを受け取れない
+              // （41回目改修で町丁目ポリゴンにて発覚した不具合と同じ原因）。この河川線のhitAreaは
+              // これまでこの上書きが漏れていたため、ラベルピン（DOM Marker。SVGの外にあるため無関係）
+              // 経由の選択は機能していたが、線そのものへの直接クリックは効いていなかった可能性がある。
+              // 42回目改修で新設するhiddenWaterwaysレイヤーと同じ原因の不具合なので、ここで併せて修正する。
+              hitArea.style.pointerEvents = "auto";
+              hitArea.setAttribute("aria-hidden", "true");
+              hitArea.addEventListener("click", (ev) => {
+                ev.stopPropagation();
+                onRiverLineSelect?.(river.riverId);
+              });
+              const line = makeLinePath(RIVER_COLOR, 3.4, 0.85, false);
+              svg.appendChild(hitArea);
+              svg.appendChild(line);
+              riverLineSegmentRefs.current.push({ riverId: river.riverId, line, hitArea, coords });
+            }
+          } catch (err) {
+            console.error(`[RouteMap] 河川線${river.riverId}（セグメント${segIndex}）の描画に失敗:`, err);
+          }
+        });
+
         try {
           const pill = document.createElement("div");
           pill.setAttribute("role", "button");
-          pill.setAttribute("aria-label", `${riverEntry.label}を覗く`);
+          pill.setAttribute("aria-label", `${river.name}を選ぶ`);
           pill.tabIndex = 0;
           pill.style.display = "flex";
           pill.style.alignItems = "center";
@@ -1028,10 +1316,10 @@ export default function RouteMap({
           dot.style.borderRadius = "50%";
           dot.style.background = RIVER_COLOR;
           const text = document.createElement("span");
-          text.textContent = riverEntry.label;
+          text.textContent = river.name;
           pill.appendChild(dot);
           pill.appendChild(text);
-          const activate = () => onRiverEntrySelect?.(riverEntry.id);
+          const activate = () => onRiverLineSelect?.(river.riverId);
           pill.addEventListener("click", (ev) => {
             ev.stopPropagation();
             activate();
@@ -1042,13 +1330,68 @@ export default function RouteMap({
               activate();
             }
           });
-          new Marker({ element: pill })
-            .setLngLat([riverEntry.longitude, riverEntry.latitude])
-            .addTo(map);
+          new Marker({ element: pill }).setLngLat(river.labelAnchor).addTo(map);
+          riverLineLabelElsRef.current[river.riverId] = { pill, dot };
         } catch (err) {
-          console.error("[RouteMap] 河川エントリーの描画に失敗:", err);
+          console.error(`[RouteMap] 河川${river.riverId}のラベルピン描画に失敗:`, err);
         }
-      }
+      });
+
+      // ---- 隠れている水の道（hiddenWaterways。2026-08-23、42回目改修で新規追加） ----
+      // 「水を学ぶ」ページ用。すみれさんご提供の`hidden_waterways_3wards_mvp.geojson`
+      // （OpenStreetMap由来、confidence: estimated）を元に、呼び出し側が1区間＝1エントリの形に
+      // 変換して渡す。riverLinesと違い常時表示ではなく、`showHiddenWaterways`
+      // （地図近くのチェックボックス）がtrueのときだけ見える（初期表示状態もここで反映する。
+      // 32回目改修の教訓：DOM生成時点で正しい初期状態を設定し、あとから効くuseEffectだけに
+      // 頼らない）。見た目は「濃いグレーの太めの点線」というご指示に対応し、常時表示の河川線
+      // （細い青実線）とはっきり区別できる色・線種にしている。点線に見えるよう、線幅に対して
+      // 短いdasharrayとstroke-linecap: round（makeLinePathで共通設定済み）を組み合わせている。
+      (hiddenWaterways ?? []).forEach((waterway) => {
+        try {
+          if (!svg) return;
+          const hitArea = makeLinePath(HIDDEN_WATERWAY_COLOR, 16, 0, false);
+          hitArea.style.cursor = onHiddenWaterwaySelect ? "pointer" : "default";
+          // 【重要】41回目改修で発覚した「.lineOverlayのpointer-events: noneが子要素に継承され、
+          // 明示的にautoへ上書きしないとクリックを受け取れない」不具合を、この新規レイヤーでは
+          // 最初から踏まないようにする。
+          hitArea.style.pointerEvents = "auto";
+          // riverLines（線とは別に常時表示のDOM Markerピルがあり、キーボード操作・スクリーン
+          // リーダーはそちらから選べる）と異なり、hiddenWaterwaysには線そのもの以外に選ぶ手段が
+          // ないため、hitAreaをaria-hiddenにせず、choPolygonと同じくrole="button"・tabindex・
+          // aria-label・キーボード操作（Enter/Space）を直接持たせる。
+          hitArea.setAttribute("role", "button");
+          hitArea.setAttribute("tabindex", "0");
+          hitArea.setAttribute(
+            "aria-label",
+            `${waterway.name ?? "名称未登録の暗渠・覆われた水路"}の詳細を見る`
+          );
+          hitArea.setAttribute("data-hidden-waterway-id", waterway.id);
+          const activateHiddenWaterway = () => onHiddenWaterwaySelect?.(waterway.id);
+          hitArea.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            activateHiddenWaterway();
+          });
+          hitArea.addEventListener("keydown", (ev) => {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              activateHiddenWaterway();
+            }
+          });
+          const line = makeLinePath(HIDDEN_WATERWAY_COLOR, 4.6, 0.9, false);
+          // makeLinePathのdashed引数は既存の河川線・道路線で使う"9,7"（破線）固定のため、
+          // 「点線」の見た目にするにはここで別のdasharrayに上書きする。線幅(4.6)とほぼ同じ短い
+          // ダッシュ長＋round linecapにすることで、破線ではなく点が並んだように見える。
+          line.setAttribute("stroke-dasharray", "1,9");
+          const initiallyVisible = !!showHiddenWaterways;
+          line.style.display = initiallyVisible ? "" : "none";
+          hitArea.style.display = initiallyVisible ? "" : "none";
+          svg.appendChild(hitArea);
+          svg.appendChild(line);
+          hiddenWaterwayRefs.current[waterway.id] = { line, hitArea, coords: waterway.coords };
+        } catch (err) {
+          console.error(`[RouteMap] 隠れている水の道${waterway.id}の描画に失敗:`, err);
+        }
+      });
 
       // ---- 現在地マーカー：白い円の縁取り＋進行方向を示す橙色の矢印 ----
       // route（およびcurrentPosition）がnullのとき（14回目改修：都電コース等）は、
@@ -1151,12 +1494,34 @@ export default function RouteMap({
           if (!path) return;
           path.setAttribute("d", `${pointsToPathD(area.ring)} Z`);
         });
+        (choPolygons ?? []).forEach((cho) => {
+          const path = choPolygonPathRefs.current[cho.areaCode];
+          if (!path) return;
+          const d = cho.rings.map((ring) => `${pointsToPathD(ring)} Z`).join(" ");
+          path.setAttribute("d", d);
+        });
+        (wardOutlines ?? []).forEach((ward) => {
+          const path = wardOutlinePathRefs.current[ward.city];
+          if (!path) return;
+          const d = ward.rings.map((ring) => `${pointsToPathD(ring)} Z`).join(" ");
+          path.setAttribute("d", d);
+        });
         (hydrologyWards.rivers ?? []).forEach((river) => {
           const d = pointsToPathD(river.geometry.coordinates);
           const path = riverPathRefs.current[river.id];
           if (path) path.setAttribute("d", d);
           const halo = riverHaloPathRefs.current[river.id];
           if (halo) halo.setAttribute("d", d);
+        });
+        riverLineSegmentRefs.current.forEach(({ line, hitArea, coords }) => {
+          const d = pointsToPathD(coords);
+          line.setAttribute("d", d);
+          hitArea.setAttribute("d", d);
+        });
+        Object.values(hiddenWaterwayRefs.current).forEach(({ line, hitArea, coords }) => {
+          const d = pointsToPathD(coords);
+          line.setAttribute("d", d);
+          hitArea.setAttribute("d", d);
         });
         railNetwork.lines.forEach((line) => {
           const refs = railPathRefs.current[line.lineKey];
@@ -1301,57 +1666,144 @@ export default function RouteMap({
     });
   }, [mapLayers]);
 
-  // 河川エントリー（riverEntry）が選択されているとき、対象の川（matchNamesと名前が一致する
-  // hydrologyWards.rivers）のSVG線を強調表示する（2026-08-21追加）。マーカー自体は作り直さず、
-  // 既存のriverPathRefs/riverHaloPathRefsのstroke属性だけを切り替える。
-  //
-  // 【2026-08-21さらに追記】「水を学ぶ」ページ画面Bの要件「ほかの河川は薄く退かせる」に対応し、
-  // matchNamesと一致しない川・池沼（hydrologyWards.rivers／waterBodies、どちらもname属性を持つ）は
-  // riverEntrySelected中だけ不透明度を下げる。選択解除時は元の不透明度（初期描画時と同じ値）に戻す。
-  // 名前のないOSM線分（用水路の断片など）は「選んだ川と確認できない」扱いとして、こちらも退かせる側に含める。
+  // riverLinesのうち選択中の河川（selectedRiverId）を強調し、それ以外は薄く退かせる
+  // （2026-08-23、39回目改修で新規追加。旧riverEntryの強調表示ロジックを、river_idベースの
+  // 複数河川選択に置き換えたもの）。マーカー自体は作り直さず、既存のline/hitArea・
+  // ラベルピンのstyle/属性だけを切り替える。
   useEffect(() => {
-    if (!riverEntry) return;
-    const isTarget = (name: string | null | undefined) => !!name && riverEntry.matchNames.includes(name);
-
-    (hydrologyWards.rivers ?? []).forEach((river) => {
-      const isMainRiver = river.waterway === "river";
-      const line = riverPathRefs.current[river.id];
-      const halo = riverHaloPathRefs.current[river.id];
-      const baseLineWidth = isMainRiver ? 3.2 : 1.6;
-      const baseHaloWidth = isMainRiver ? 9 : 5;
-      const baseLineOpacity = isMainRiver ? 0.75 : 0.55;
-      const baseHaloOpacity = 0.16;
-      const target = isTarget(river.name);
-      if (line) {
-        line.setAttribute("stroke-width", target && riverEntrySelected ? String(baseLineWidth + 3) : String(baseLineWidth));
-        line.setAttribute("stroke", target && riverEntrySelected ? "#1f6fa8" : RIVER_COLOR);
-        line.setAttribute("stroke-opacity", !target && riverEntrySelected ? "0.12" : String(baseLineOpacity));
-      }
-      if (halo) {
-        halo.setAttribute("stroke-width", target && riverEntrySelected ? String(baseHaloWidth + 4) : String(baseHaloWidth));
-        halo.setAttribute("stroke-opacity", !target && riverEntrySelected ? "0.05" : String(baseHaloOpacity));
-      }
+    riverLineSegmentRefs.current.forEach(({ riverId, line }) => {
+      const isSelected = riverId === selectedRiverId;
+      const dimmed = !!selectedRiverId && !isSelected;
+      line.setAttribute("stroke-width", isSelected ? "5.5" : "3.4");
+      line.setAttribute("stroke", isSelected ? "#1f6fa8" : RIVER_COLOR);
+      line.setAttribute("stroke-opacity", dimmed ? "0.18" : "0.85");
     });
+    Object.entries(riverLineLabelElsRef.current).forEach(([riverId, { pill, dot }]) => {
+      const isSelected = riverId === selectedRiverId;
+      pill.style.background = isSelected ? RIVER_COLOR : "#ffffff";
+      pill.style.color = isSelected ? "#ffffff" : RIVER_COLOR;
+      dot.style.background = isSelected ? "#ffffff" : RIVER_COLOR;
+    });
+  }, [riverLines, selectedRiverId]);
 
-    (hydrologyWards.waterBodies ?? []).forEach((wb) => {
-      const path = waterBodyPathRefs.current[wb.id];
-      if (!path) return;
-      const isRiverChannel = wb.kind === "riverChannel";
-      const baseFillOpacity = isRiverChannel ? 0.28 : 0.55;
-      const baseStrokeOpacity = 0.6;
-      const target = isTarget(wb.name);
-      path.setAttribute(
-        "fill-opacity",
-        !target && riverEntrySelected ? String(baseFillOpacity * 0.3) : String(baseFillOpacity)
-      );
-      if (!isRiverChannel) {
+  /**
+   * 隠れている水の道（hiddenWaterways）レイヤーの表示・非表示を、`showHiddenWaterways`
+   * （地図近くのチェックボックス）に応じて切り替える（2026-08-23、42回目改修で新規追加）。
+   * DOM要素自体は最初のマウント時に一度だけ作られ、propsの変化では作り直されないため
+   * （RouteMapのDOM生成用useEffectは[route]のみに依存。wardFilterの切り替えと同じ制約）、
+   * ここでは既存要素のdisplayスタイルだけを切り替える。
+   */
+  useEffect(() => {
+    Object.values(hiddenWaterwayRefs.current).forEach(({ line, hitArea }) => {
+      line.style.display = showHiddenWaterways ? "" : "none";
+      hitArea.style.display = showHiddenWaterways ? "" : "none";
+    });
+  }, [hiddenWaterways, showHiddenWaterways]);
+
+  /**
+   * 選択中の隠れている水の道（selectedHiddenWaterwayId）を強調表示する
+   * （2026-08-23、42回目改修で新規追加）。選択中の区間は色を変えて太くし、それ以外は既定の
+   * 見た目（HIDDEN_WATERWAY_COLOR）に戻す。選択解除時（null）は全区間を既定の見た目に戻す。
+   */
+  useEffect(() => {
+    Object.entries(hiddenWaterwayRefs.current).forEach(([id, { line }]) => {
+      const isSelected = id === selectedHiddenWaterwayId;
+      line.setAttribute("stroke", isSelected ? HIDDEN_WATERWAY_SELECTED_COLOR : HIDDEN_WATERWAY_COLOR);
+      line.setAttribute("stroke-width", isSelected ? "6.4" : "4.6");
+      line.setAttribute("stroke-opacity", isSelected ? "1" : "0.9");
+    });
+  }, [hiddenWaterways, selectedHiddenWaterwayId]);
+
+  /**
+   * 町丁目選択レイヤー（choPolygons）のうち、`highlightedAreaCodes`に含まれる町丁目を強調し、
+   * それ以外は既定表示に戻す（2026-08-23、40回目改修で新規追加。41回目改修で調整）。
+   * 【操作】2「町丁目を押したらオレンジ色で強調する」・6「複数町丁目にまたがる工事は、
+   * 関係するすべての面を強調する」に対応（呼び出し側が`highlightedAreaCodes`に複数件渡せば、
+   * ここでは件数に関わらず同じロジックで全て強調する）。マーカー自体は作り直さず、
+   * 既存のpath要素のstyle/属性だけを切り替える。
+   * 【41回目改修】すみれさんのご指示「選択したらその丁目のポリゴンの外枠が強調され」に対応し、
+   * 強調時は塗りだけでなく外枠（stroke）を太く・濃くすることを主にする。また、強調を解除した
+   * ときに戻す既定色は、単一の固定グレーではなく、その町丁目に実際に関連工事があるかどうか
+   * （cho.hasConstruction）に応じた色（CHO_HAS_DATA_*／CHO_NO_DATA_*）に戻すようにした
+   * （でないと「あらかじめ色をつける」表示が、一度選択して解除すると消えてしまうため）。
+   */
+  useEffect(() => {
+    const highlighted = new Set(highlightedAreaCodes ?? []);
+    const hasConstructionByAreaCode = new Map(
+      (choPolygons ?? []).map((cho) => [cho.areaCode, cho.hasConstruction])
+    );
+    Object.entries(choPolygonPathRefs.current).forEach(([areaCode, path]) => {
+      const isHighlighted = highlighted.has(areaCode);
+      if (isHighlighted) {
+        const hasConstruction = hasConstructionByAreaCode.get(areaCode) ?? false;
+        path.setAttribute("fill", hasConstruction ? CHO_HAS_DATA_FILL : CHO_NO_DATA_FILL);
         path.setAttribute(
-          "stroke-opacity",
-          !target && riverEntrySelected ? String(baseStrokeOpacity * 0.3) : String(baseStrokeOpacity)
+          "fill-opacity",
+          hasConstruction ? CHO_HAS_DATA_FILL_OPACITY : "0.14"
         );
+        path.setAttribute("stroke", CHO_SELECTED_STROKE);
+        path.setAttribute("stroke-opacity", "0.95");
+        path.setAttribute("stroke-width", CHO_SELECTED_STROKE_WIDTH);
+      } else {
+        const hasConstruction = hasConstructionByAreaCode.get(areaCode) ?? false;
+        if (hasConstruction) {
+          path.setAttribute("fill", CHO_HAS_DATA_FILL);
+          path.setAttribute("fill-opacity", CHO_HAS_DATA_FILL_OPACITY);
+          path.setAttribute("stroke", CHO_HAS_DATA_STROKE);
+          path.setAttribute("stroke-opacity", CHO_HAS_DATA_STROKE_OPACITY);
+        } else {
+          path.setAttribute("fill", CHO_NO_DATA_FILL);
+          path.setAttribute("fill-opacity", CHO_NO_DATA_FILL_OPACITY);
+          path.setAttribute("stroke", CHO_NO_DATA_STROKE);
+          path.setAttribute("stroke-opacity", CHO_NO_DATA_STROKE_OPACITY);
+        }
+        path.setAttribute("stroke-width", "1");
       }
     });
-  }, [riverEntry, riverEntrySelected]);
+  }, [choPolygons, highlightedAreaCodes]);
+
+  /**
+   * 区フィルター（wardFilter）に応じて、町丁目ポリゴンの表示・非表示を切り替える
+   * （41回目改修で新規追加）。すみれさんのご依頼「すべて／新宿区／豊島区／文京区」の絞り込みに
+   * 対応。ポリゴンのDOM要素自体は最初のマウント時に一度だけ作られ、propsの変化では作り直されない
+   * ため（RouteMapのDOM生成用useEffectは[route]のみに依存）、ここでは既存要素のdisplayスタイルだけを
+   * 切り替える。choPolygonCityRefに、マウント時に控えておいた「どの区に属すか」を使って判定する。
+   */
+  useEffect(() => {
+    Object.entries(choPolygonPathRefs.current).forEach(([areaCode, path]) => {
+      const city = choPolygonCityRef.current[areaCode];
+      const visible = !wardFilter || wardFilter === "all" || city === wardFilter;
+      path.style.display = visible ? "" : "none";
+    });
+  }, [choPolygons, wardFilter]);
+
+  /**
+   * 【2026-08-22追記（37回目改修）】focusPointIdが変わるたびに、地図をその地点へ寄せ（flyTo）、
+   * 対応するpointFeatureマーカーを一時的に大きく・枠つきにして強調表示する（他のマーカーは既定の
+   * 見た目に戻す）。「一覧で選んで地図で確認する」導線のために追加した。
+   */
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    // 強調表示のリセット・付与は、DOM要素に直接styleを当てるだけにとどめる（Reactの再レンダーを
+    // 経由しない。pointFeatureは素のDOM要素として作られているため、他のマーカー同様この方式で統一）。
+    Object.entries(pointFeatureElsRef.current).forEach(([id, el]) => {
+      const isFocused = id === focusPointId;
+      el.style.outline = isFocused ? "3px solid #1f6fa8" : "none";
+      el.style.outlineOffset = isFocused ? "2px" : "0";
+      el.style.transform = isFocused ? "scale(1.5)" : "scale(1)";
+      el.style.zIndex = isFocused ? "5" : "1";
+    });
+    if (!focusPointId) return;
+    const feature = (pointFeatures ?? []).find((f) => f.id === focusPointId);
+    if (!feature) return;
+    map.flyTo({
+      center: [feature.longitude, feature.latitude],
+      zoom: Math.max(map.getZoom(), 15.5),
+      essential: true,
+      duration: 700,
+    });
+  }, [focusPointId, pointFeatures]);
 
   // 「駅の階層図」オーバーレイをEscapeキーで閉じられるようにする（12回目改修）
   useEffect(() => {
@@ -1396,14 +1848,42 @@ export default function RouteMap({
     if (mapLayers.contourLines) parts.push("参考等高線を表示。");
     if (mapLayers.hydrology) parts.push("河川・池を表示。");
     if (pointFeatures && pointFeatures.length > 0) {
-      parts.push(`丸いピンは${pointFeatures.map((f) => f.label).join("・")}を開ける（点線の縁取りは概算地点）。`);
+      const areaFeatures = pointFeatures.filter((f) => f.variant === "area");
+      const otherFeatures = pointFeatures.filter((f) => f.variant !== "area");
+      if (otherFeatures.length > 0) {
+        parts.push(`丸いピンは${otherFeatures.map((f) => f.label).join("・")}を開ける（点線の縁取りは概算地点）。`);
+      }
+      if (areaFeatures.length > 0) {
+        // 【2026-08-22追記（36回目改修）】町丁目代表点は件数が多くなりうるため、個別列挙せず
+        // 「◯件」とまとめて説明する（listItem側の一覧・展開UIで個別の詳細は確認できる）。
+        parts.push(
+          `半透明の小さな丸は、工事の住所に含まれる町丁目の代表点（${areaFeatures.length}件）。工事そのものの位置ではなく目安。`
+        );
+      }
     }
-    if (riverEntry) {
-      parts.push(`「${riverEntry.label}」のピンで、川の情報を開ける。`);
+    if (riverLines && riverLines.length > 0) {
+      parts.push(
+        `地図上の青い線は${riverLines.map((r) => r.name).join("・")}。線か、川名のピンを押すと、その川だけを選べる。`
+      );
+    }
+    if (hiddenWaterways && hiddenWaterways.length > 0 && showHiddenWaterways) {
+      parts.push(
+        `濃いグレーの太い点線は、地図データ上で確認できる隠れている水の道（暗渠・覆われた水路など、${hiddenWaterways.length}区間）。実地調査ではなく地図データに基づく推定表示。線を押すと詳細を確認できる。`
+      );
     }
     if (constructionAreas && constructionAreas.length > 0) {
       parts.push(
         `オレンジの破線で囲んだ範囲は${constructionAreas.map((a) => a.displayLabel).join("・")}（手動確認した代表点を囲んだ概略表示。正確な施工境界を示すものではない）。`
+      );
+    }
+    if (choPolygons && choPolygons.length > 0) {
+      parts.push(
+        `区画線は町丁目（${choPolygons.length}件）。関連する工事がある町丁目はあらかじめ淡い色がついている。押すと外枠が強調され、関連する工事に絞り込める。町丁目は公開住所に含まれる区画であり、工事の正確な施工場所・施工範囲を示すものではない。`
+      );
+    }
+    if (wardOutlines && wardOutlines.length > 0) {
+      parts.push(
+        `太い線で${wardOutlines.map((w) => w.city).join("・")}の区の外枠を示している。`
       );
     }
     return parts.join("");

@@ -1,0 +1,1947 @@
+{
+  "type": "FeatureCollection",
+  "name": "隠れている水の道（新宿区・豊島区・文京区周辺MVP）",
+  "metadata": {
+    "purpose": "河川全体表示の上に、OSMで暗渠・覆蓋・地下が明示された区間だけを重ねる。",
+    "coverage": "新宿区・豊島区・文京区に少なくとも一頂点が入るOSM水路区間。区境で線を切断していない。",
+    "created": "2026-08-23",
+    "crs": "EPSG:4326",
+    "included_rules": [
+      "waterway=* and tunnel=culvert",
+      "waterway=* and tunnel=yes/other non-no value",
+      "waterway=* and covered=yes",
+      "waterway=* and location=underground"
+    ],
+    "excluded_rule": "layer=-1だけの区間は地下と断定せず除外",
+    "separate_facilities": [
+      "高田馬場分水路は街を守るしくみレイヤーで扱うため除外"
+    ],
+    "attribution_required": "© OpenStreetMap contributors",
+    "license": "ODbL 1.0",
+    "confidence": "estimated"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_189879075",
+        "name": null,
+        "waterway": "stream",
+        "hidden_reasons": [
+          "culvert"
+        ],
+        "tunnel": "culvert",
+        "covered": null,
+        "location": null,
+        "layer": "-1",
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/189879075",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.679134,
+            35.7355816
+          ],
+          [
+            139.6791097,
+            35.7355593
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_189879076",
+        "name": null,
+        "waterway": "stream",
+        "hidden_reasons": [
+          "culvert"
+        ],
+        "tunnel": "culvert",
+        "covered": null,
+        "location": null,
+        "layer": "-1",
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/189879076",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.6795131,
+            35.7359346
+          ],
+          [
+            139.6795378,
+            35.7358606
+          ],
+          [
+            139.6794388,
+            35.7357595
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_193336473",
+        "name": "妙正寺川",
+        "waterway": "river",
+        "hidden_reasons": [
+          "culvert"
+        ],
+        "tunnel": "culvert",
+        "covered": null,
+        "location": null,
+        "layer": "-1",
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/193336473",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.6978395,
+            35.7163944
+          ],
+          [
+            139.6983607,
+            35.7164005
+          ],
+          [
+            139.698745,
+            35.7164167
+          ],
+          [
+            139.6991339,
+            35.7164042
+          ],
+          [
+            139.7000838,
+            35.7163434
+          ],
+          [
+            139.701,
+            35.7162807
+          ],
+          [
+            139.7029317,
+            35.7161809
+          ],
+          [
+            139.7036198,
+            35.7162598
+          ],
+          [
+            139.7057876,
+            35.7157689
+          ],
+          [
+            139.7077275,
+            35.7153295
+          ],
+          [
+            139.7104628,
+            35.7147099
+          ],
+          [
+            139.7108038,
+            35.7147793
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_196482936",
+        "name": null,
+        "waterway": "stream",
+        "hidden_reasons": [
+          "tunnel"
+        ],
+        "tunnel": "yes",
+        "covered": null,
+        "location": null,
+        "layer": "-1",
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/196482936",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7482418,
+            35.704912
+          ],
+          [
+            139.7481508,
+            35.7050178
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_196482937",
+        "name": null,
+        "waterway": "stream",
+        "hidden_reasons": [
+          "tunnel"
+        ],
+        "tunnel": "yes",
+        "covered": null,
+        "location": null,
+        "layer": "-1",
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/196482937",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7497219,
+            35.7044118
+          ],
+          [
+            139.7498524,
+            35.7044314
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_230068543",
+        "name": "渋谷川暗渠（千駄ヶ谷幹線）",
+        "waterway": "stream",
+        "hidden_reasons": [
+          "culvert"
+        ],
+        "tunnel": "culvert",
+        "covered": null,
+        "location": null,
+        "layer": "-4",
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/230068543",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7143199,
+            35.6806512
+          ],
+          [
+            139.7142373,
+            35.6801685
+          ],
+          [
+            139.7142171,
+            35.679907
+          ],
+          [
+            139.713979,
+            35.6795466
+          ],
+          [
+            139.7137272,
+            35.679345
+          ],
+          [
+            139.7130024,
+            35.677814
+          ],
+          [
+            139.7129327,
+            35.6776201
+          ],
+          [
+            139.7128425,
+            35.6772573
+          ],
+          [
+            139.7128279,
+            35.6767389
+          ],
+          [
+            139.7128844,
+            35.675992
+          ],
+          [
+            139.7128594,
+            35.6751931
+          ],
+          [
+            139.7128087,
+            35.674708
+          ],
+          [
+            139.7128435,
+            35.6745872
+          ],
+          [
+            139.7128947,
+            35.6744096
+          ],
+          [
+            139.712952,
+            35.6742435
+          ],
+          [
+            139.7129538,
+            35.6738292
+          ],
+          [
+            139.7128858,
+            35.6738261
+          ],
+          [
+            139.7128206,
+            35.6737948
+          ],
+          [
+            139.7127555,
+            35.6736295
+          ],
+          [
+            139.7126963,
+            35.6736041
+          ],
+          [
+            139.7124563,
+            35.6736034
+          ],
+          [
+            139.7123501,
+            35.6735961
+          ],
+          [
+            139.7122451,
+            35.6735442
+          ],
+          [
+            139.7121755,
+            35.6734946
+          ],
+          [
+            139.7121236,
+            35.6734552
+          ],
+          [
+            139.7120492,
+            35.6734029
+          ],
+          [
+            139.7119832,
+            35.6733625
+          ],
+          [
+            139.7118873,
+            35.6733167
+          ],
+          [
+            139.7118458,
+            35.6733001
+          ],
+          [
+            139.7118169,
+            35.6732885
+          ],
+          [
+            139.711679,
+            35.6732045
+          ],
+          [
+            139.71159,
+            35.6731662
+          ],
+          [
+            139.7114722,
+            35.6731726
+          ],
+          [
+            139.7114386,
+            35.6731767
+          ],
+          [
+            139.7112539,
+            35.6731725
+          ],
+          [
+            139.7110777,
+            35.6731542
+          ],
+          [
+            139.7110257,
+            35.6731354
+          ],
+          [
+            139.7109112,
+            35.673063
+          ],
+          [
+            139.7108505,
+            35.6730261
+          ],
+          [
+            139.710762,
+            35.6729899
+          ],
+          [
+            139.7106778,
+            35.6729289
+          ],
+          [
+            139.7105779,
+            35.6728918
+          ],
+          [
+            139.710431,
+            35.6728384
+          ],
+          [
+            139.7102565,
+            35.6727238
+          ],
+          [
+            139.7101772,
+            35.672659
+          ],
+          [
+            139.7101227,
+            35.6725974
+          ],
+          [
+            139.7099903,
+            35.6724676
+          ],
+          [
+            139.7099492,
+            35.6724186
+          ],
+          [
+            139.7098681,
+            35.6723534
+          ],
+          [
+            139.7098079,
+            35.6722207
+          ],
+          [
+            139.7097379,
+            35.6720817
+          ],
+          [
+            139.7096913,
+            35.6720159
+          ],
+          [
+            139.709669,
+            35.671942
+          ],
+          [
+            139.709647,
+            35.6718987
+          ],
+          [
+            139.7096242,
+            35.6718712
+          ],
+          [
+            139.7096092,
+            35.6718316
+          ],
+          [
+            139.7095708,
+            35.6717605
+          ],
+          [
+            139.7094883,
+            35.6716908
+          ],
+          [
+            139.7094494,
+            35.6716603
+          ],
+          [
+            139.7093817,
+            35.6716189
+          ],
+          [
+            139.70932,
+            35.6715847
+          ],
+          [
+            139.7092661,
+            35.6715409
+          ],
+          [
+            139.7092503,
+            35.6715147
+          ],
+          [
+            139.7092195,
+            35.6714465
+          ],
+          [
+            139.7091985,
+            35.6713786
+          ],
+          [
+            139.7091712,
+            35.6713099
+          ],
+          [
+            139.7091473,
+            35.6712361
+          ],
+          [
+            139.7091036,
+            35.671133
+          ],
+          [
+            139.7090458,
+            35.6710681
+          ],
+          [
+            139.7089783,
+            35.6709561
+          ],
+          [
+            139.7089743,
+            35.6709595
+          ],
+          [
+            139.708962,
+            35.6708578
+          ],
+          [
+            139.7089268,
+            35.6707604
+          ],
+          [
+            139.7089173,
+            35.6706961
+          ],
+          [
+            139.7089121,
+            35.6706347
+          ],
+          [
+            139.7088697,
+            35.6705386
+          ],
+          [
+            139.7088568,
+            35.6704869
+          ],
+          [
+            139.7088151,
+            35.6704162
+          ],
+          [
+            139.7087465,
+            35.6703383
+          ],
+          [
+            139.708696,
+            35.6702986
+          ],
+          [
+            139.7086944,
+            35.6703001
+          ],
+          [
+            139.7086578,
+            35.6702764
+          ],
+          [
+            139.7085932,
+            35.6702518
+          ],
+          [
+            139.7085111,
+            35.6702159
+          ],
+          [
+            139.7084033,
+            35.6701605
+          ],
+          [
+            139.7083249,
+            35.6700048
+          ],
+          [
+            139.7083019,
+            35.6699267
+          ],
+          [
+            139.7083038,
+            35.6698541
+          ],
+          [
+            139.708304,
+            35.6698064
+          ],
+          [
+            139.7083003,
+            35.6697596
+          ],
+          [
+            139.7082968,
+            35.6697125
+          ],
+          [
+            139.7083115,
+            35.669628
+          ],
+          [
+            139.7083123,
+            35.669613
+          ],
+          [
+            139.7083062,
+            35.6695103
+          ],
+          [
+            139.7082984,
+            35.6694563
+          ],
+          [
+            139.7083003,
+            35.669387
+          ],
+          [
+            139.7082839,
+            35.6693138
+          ],
+          [
+            139.7082509,
+            35.6692516
+          ],
+          [
+            139.7081946,
+            35.6691978
+          ],
+          [
+            139.7081622,
+            35.6691655
+          ],
+          [
+            139.7080959,
+            35.6691194
+          ],
+          [
+            139.7080434,
+            35.6690968
+          ],
+          [
+            139.7079816,
+            35.6690646
+          ],
+          [
+            139.7079333,
+            35.6690325
+          ],
+          [
+            139.7078548,
+            35.6689889
+          ],
+          [
+            139.7077958,
+            35.6689627
+          ],
+          [
+            139.7077395,
+            35.6689241
+          ],
+          [
+            139.7077019,
+            35.6688931
+          ],
+          [
+            139.7076528,
+            35.6688487
+          ],
+          [
+            139.7075938,
+            35.6687807
+          ],
+          [
+            139.7075549,
+            35.668743
+          ],
+          [
+            139.7074977,
+            35.6686907
+          ],
+          [
+            139.707452,
+            35.6686475
+          ],
+          [
+            139.7074147,
+            35.6686096
+          ],
+          [
+            139.7073797,
+            35.6685638
+          ],
+          [
+            139.7073467,
+            35.6685245
+          ],
+          [
+            139.7073003,
+            35.6684612
+          ],
+          [
+            139.7072716,
+            35.6683946
+          ],
+          [
+            139.7072083,
+            35.6683358
+          ],
+          [
+            139.7071644,
+            35.6682781
+          ],
+          [
+            139.7071306,
+            35.668243
+          ],
+          [
+            139.707078,
+            35.6681634
+          ],
+          [
+            139.7070506,
+            35.6681257
+          ],
+          [
+            139.7070015,
+            35.6680582
+          ],
+          [
+            139.7069246,
+            35.667973
+          ],
+          [
+            139.7069025,
+            35.6679245
+          ],
+          [
+            139.7068181,
+            35.6677448
+          ],
+          [
+            139.7068002,
+            35.6677072
+          ],
+          [
+            139.7067811,
+            35.6676577
+          ],
+          [
+            139.7067347,
+            35.6675889
+          ],
+          [
+            139.7066604,
+            35.6674822
+          ],
+          [
+            139.7064846,
+            35.6672312
+          ],
+          [
+            139.7059609,
+            35.6664968
+          ],
+          [
+            139.7057999,
+            35.6663045
+          ],
+          [
+            139.7057451,
+            35.6662516
+          ],
+          [
+            139.705509,
+            35.666023
+          ],
+          [
+            139.7053696,
+            35.6659605
+          ],
+          [
+            139.7046142,
+            35.6656245
+          ],
+          [
+            139.7042235,
+            35.6654415
+          ],
+          [
+            139.7039896,
+            35.6653293
+          ],
+          [
+            139.7038613,
+            35.6652675
+          ],
+          [
+            139.7037819,
+            35.6652192
+          ],
+          [
+            139.7036849,
+            35.6651343
+          ],
+          [
+            139.7036058,
+            35.6650469
+          ],
+          [
+            139.7034189,
+            35.664844
+          ],
+          [
+            139.7033149,
+            35.6647324
+          ],
+          [
+            139.7031034,
+            35.6644954
+          ],
+          [
+            139.7030559,
+            35.6644289
+          ],
+          [
+            139.7029284,
+            35.6641987
+          ],
+          [
+            139.7028822,
+            35.6640762
+          ],
+          [
+            139.7027558,
+            35.663728
+          ],
+          [
+            139.7027028,
+            35.6635768
+          ],
+          [
+            139.7025376,
+            35.66312
+          ],
+          [
+            139.7024812,
+            35.6629682
+          ],
+          [
+            139.7024306,
+            35.6628316
+          ],
+          [
+            139.7023887,
+            35.6627188
+          ],
+          [
+            139.7023816,
+            35.6626979
+          ],
+          [
+            139.7022875,
+            35.6624167
+          ],
+          [
+            139.7020396,
+            35.6616148
+          ],
+          [
+            139.7019867,
+            35.6613225
+          ],
+          [
+            139.701966,
+            35.6612191
+          ],
+          [
+            139.701809,
+            35.6605852
+          ],
+          [
+            139.7017317,
+            35.6602217
+          ],
+          [
+            139.7017149,
+            35.6601748
+          ],
+          [
+            139.701702,
+            35.6601218
+          ],
+          [
+            139.7016912,
+            35.6600833
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_230068544",
+        "name": "渋谷川暗渠",
+        "waterway": "stream",
+        "hidden_reasons": [
+          "culvert"
+        ],
+        "tunnel": "culvert",
+        "covered": null,
+        "location": null,
+        "layer": "-1",
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/230068544",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7148242,
+            35.6871482
+          ],
+          [
+            139.7147987,
+            35.6869983
+          ],
+          [
+            139.7147383,
+            35.686715
+          ],
+          [
+            139.7146927,
+            35.6866005
+          ],
+          [
+            139.71468,
+            35.6865204
+          ],
+          [
+            139.714681,
+            35.686386
+          ],
+          [
+            139.7146768,
+            35.6863059
+          ],
+          [
+            139.714663,
+            35.686157
+          ],
+          [
+            139.7146439,
+            35.6860467
+          ],
+          [
+            139.7146397,
+            35.6859003
+          ],
+          [
+            139.7146206,
+            35.6857444
+          ],
+          [
+            139.7146079,
+            35.685536
+          ],
+          [
+            139.7145983,
+            35.6853414
+          ],
+          [
+            139.7145877,
+            35.68517
+          ],
+          [
+            139.7145962,
+            35.6849435
+          ],
+          [
+            139.7146121,
+            35.684829
+          ],
+          [
+            139.7146036,
+            35.6847282
+          ],
+          [
+            139.7145782,
+            35.6846051
+          ],
+          [
+            139.7145273,
+            35.6844526
+          ],
+          [
+            139.7144902,
+            35.6843553
+          ],
+          [
+            139.7144902,
+            35.6842614
+          ],
+          [
+            139.7145517,
+            35.6841788
+          ],
+          [
+            139.7146641,
+            35.6841581
+          ],
+          [
+            139.7147563,
+            35.6840806
+          ],
+          [
+            139.7148549,
+            35.6840005
+          ],
+          [
+            139.7149641,
+            35.6837903
+          ],
+          [
+            139.715085,
+            35.6836353
+          ],
+          [
+            139.7152716,
+            35.6835104
+          ],
+          [
+            139.7153745,
+            35.6834011
+          ],
+          [
+            139.7155314,
+            35.6833813
+          ],
+          [
+            139.7156395,
+            35.6833933
+          ],
+          [
+            139.7157445,
+            35.6834071
+          ],
+          [
+            139.7157742,
+            35.6832891
+          ],
+          [
+            139.7157742,
+            35.6832254
+          ],
+          [
+            139.7157604,
+            35.6830798
+          ],
+          [
+            139.7157498,
+            35.6829825
+          ],
+          [
+            139.7157392,
+            35.6829007
+          ],
+          [
+            139.715903,
+            35.6825986
+          ],
+          [
+            139.7159418,
+            35.6823681
+          ],
+          [
+            139.7158202,
+            35.6821303
+          ],
+          [
+            139.7156324,
+            35.6820193
+          ],
+          [
+            139.7154158,
+            35.6819223
+          ],
+          [
+            139.7152727,
+            35.6817397
+          ],
+          [
+            139.7151972,
+            35.6815675
+          ],
+          [
+            139.7151156,
+            35.6813794
+          ],
+          [
+            139.7151001,
+            35.6812125
+          ],
+          [
+            139.7149356,
+            35.6811059
+          ],
+          [
+            139.7147744,
+            35.6810406
+          ],
+          [
+            139.714741,
+            35.6810189
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_464639070",
+        "name": null,
+        "waterway": "ditch",
+        "hidden_reasons": [
+          "covered"
+        ],
+        "tunnel": null,
+        "covered": "yes",
+        "location": null,
+        "layer": null,
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/464639070",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7262823,
+            35.7208696
+          ],
+          [
+            139.7263318,
+            35.7208184
+          ],
+          [
+            139.7263406,
+            35.7208092
+          ],
+          [
+            139.7263812,
+            35.7207968
+          ],
+          [
+            139.7266598,
+            35.7204537
+          ],
+          [
+            139.7266834,
+            35.7204247
+          ],
+          [
+            139.7267567,
+            35.7203276
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_464639075",
+        "name": null,
+        "waterway": "ditch",
+        "hidden_reasons": [
+          "covered"
+        ],
+        "tunnel": null,
+        "covered": "yes",
+        "location": null,
+        "layer": null,
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/464639075",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7269103,
+            35.7204016
+          ],
+          [
+            139.7268496,
+            35.7203695
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_464639077",
+        "name": null,
+        "waterway": "ditch",
+        "hidden_reasons": [
+          "covered"
+        ],
+        "tunnel": null,
+        "covered": "yes",
+        "location": null,
+        "layer": null,
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/464639077",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7268164,
+            35.7203534
+          ],
+          [
+            139.7267624,
+            35.7203259
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_464676736",
+        "name": null,
+        "waterway": "ditch",
+        "hidden_reasons": [
+          "covered"
+        ],
+        "tunnel": null,
+        "covered": "yes",
+        "location": null,
+        "layer": null,
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/464676736",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7267368,
+            35.7204517
+          ],
+          [
+            139.7266834,
+            35.7204247
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_464676737",
+        "name": null,
+        "waterway": "ditch",
+        "hidden_reasons": [
+          "covered"
+        ],
+        "tunnel": null,
+        "covered": "yes",
+        "location": null,
+        "layer": null,
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/464676737",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7268313,
+            35.7205004
+          ],
+          [
+            139.7267773,
+            35.7204737
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_472181649",
+        "name": null,
+        "waterway": "ditch",
+        "hidden_reasons": [
+          "covered"
+        ],
+        "tunnel": null,
+        "covered": "yes",
+        "location": null,
+        "layer": null,
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/472181649",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7266422,
+            35.7211185
+          ],
+          [
+            139.7265961,
+            35.7209645
+          ],
+          [
+            139.7265879,
+            35.7209359
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_472181651",
+        "name": null,
+        "waterway": "ditch",
+        "hidden_reasons": [
+          "covered"
+        ],
+        "tunnel": null,
+        "covered": "yes",
+        "location": null,
+        "layer": null,
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/472181651",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7266021,
+            35.7211246
+          ],
+          [
+            139.7265636,
+            35.7209763
+          ],
+          [
+            139.7265522,
+            35.7209424
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_472181653",
+        "name": null,
+        "waterway": "ditch",
+        "hidden_reasons": [
+          "covered"
+        ],
+        "tunnel": null,
+        "covered": "yes",
+        "location": null,
+        "layer": null,
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/472181653",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7265522,
+            35.7209424
+          ],
+          [
+            139.7265879,
+            35.7209359
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_558465844",
+        "name": "神田上水石樋",
+        "waterway": "drain",
+        "hidden_reasons": [
+          "tunnel"
+        ],
+        "tunnel": "yes",
+        "covered": null,
+        "location": null,
+        "layer": "-1",
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/558465844",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7602287,
+            35.7030591
+          ],
+          [
+            139.7601842,
+            35.7033277
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_570436779",
+        "name": null,
+        "waterway": "stream",
+        "hidden_reasons": [
+          "tunnel"
+        ],
+        "tunnel": "yes",
+        "covered": null,
+        "location": null,
+        "layer": null,
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/570436779",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7438184,
+            35.7192867
+          ],
+          [
+            139.7438116,
+            35.7192423
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_570436786",
+        "name": null,
+        "waterway": "stream",
+        "hidden_reasons": [
+          "tunnel"
+        ],
+        "tunnel": "yes",
+        "covered": null,
+        "location": null,
+        "layer": null,
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/570436786",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7437835,
+            35.7191517
+          ],
+          [
+            139.743751,
+            35.7191203
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_650062720",
+        "name": null,
+        "waterway": "stream",
+        "hidden_reasons": [
+          "culvert"
+        ],
+        "tunnel": "culvert",
+        "covered": null,
+        "location": null,
+        "layer": "-1",
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/650062720",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7028758,
+            35.735449
+          ],
+          [
+            139.7020681,
+            35.7352004
+          ],
+          [
+            139.7010867,
+            35.7348971
+          ],
+          [
+            139.7011088,
+            35.7349036
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_680734185",
+        "name": null,
+        "waterway": "river",
+        "hidden_reasons": [
+          "culvert"
+        ],
+        "tunnel": "culvert",
+        "covered": null,
+        "location": null,
+        "layer": "-1",
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/680734185",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.679116,
+            35.7148715
+          ],
+          [
+            139.6793174,
+            35.7149286
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_1061944596",
+        "name": "渋谷川（隠田川）暗渠",
+        "waterway": "stream",
+        "hidden_reasons": [
+          "culvert"
+        ],
+        "tunnel": "culvert",
+        "covered": null,
+        "location": null,
+        "layer": "-1",
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/1061944596",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7131578,
+            35.6819537
+          ],
+          [
+            139.7132172,
+            35.6819172
+          ],
+          [
+            139.7135323,
+            35.6817465
+          ],
+          [
+            139.7137063,
+            35.6816839
+          ],
+          [
+            139.7136614,
+            35.6816113
+          ],
+          [
+            139.7137887,
+            35.6815426
+          ],
+          [
+            139.713753,
+            35.6814831
+          ],
+          [
+            139.7141194,
+            35.6811222
+          ],
+          [
+            139.7144281,
+            35.6810599
+          ],
+          [
+            139.7146577,
+            35.6810669
+          ],
+          [
+            139.714741,
+            35.6810189
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_1210935985",
+        "name": null,
+        "waterway": "stream",
+        "hidden_reasons": [
+          "culvert"
+        ],
+        "tunnel": "culvert",
+        "covered": null,
+        "location": null,
+        "layer": "-1",
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/1210935985",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7228099,
+            35.7122765
+          ],
+          [
+            139.7227694,
+            35.712179
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_1328113510",
+        "name": null,
+        "waterway": "stream",
+        "hidden_reasons": [
+          "culvert"
+        ],
+        "tunnel": "culvert",
+        "covered": null,
+        "location": null,
+        "layer": "-1",
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/1328113510",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7096378,
+            35.6880281
+          ],
+          [
+            139.7097995,
+            35.6880246
+          ],
+          [
+            139.7098456,
+            35.6880224
+          ],
+          [
+            139.7099605,
+            35.6879963
+          ],
+          [
+            139.7100587,
+            35.6879693
+          ],
+          [
+            139.7102517,
+            35.6879156
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_1328113512",
+        "name": null,
+        "waterway": "stream",
+        "hidden_reasons": [
+          "culvert"
+        ],
+        "tunnel": "culvert",
+        "covered": null,
+        "location": null,
+        "layer": "-1",
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/1328113512",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7085745,
+            35.6883652
+          ],
+          [
+            139.7086356,
+            35.688335
+          ],
+          [
+            139.7087474,
+            35.6882989
+          ],
+          [
+            139.708817,
+            35.6882857
+          ],
+          [
+            139.7089176,
+            35.6882973
+          ],
+          [
+            139.7089965,
+            35.6882744
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_1386108471",
+        "name": null,
+        "waterway": "stream",
+        "hidden_reasons": [
+          "culvert"
+        ],
+        "tunnel": "culvert",
+        "covered": null,
+        "location": null,
+        "layer": "-1",
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/1386108471",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.724745,
+            35.7114895
+          ],
+          [
+            139.7246783,
+            35.7114452
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_1386129504",
+        "name": null,
+        "waterway": "stream",
+        "hidden_reasons": [
+          "culvert"
+        ],
+        "tunnel": "culvert",
+        "covered": null,
+        "location": null,
+        "layer": "-1",
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/1386129504",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7247983,
+            35.7115258
+          ],
+          [
+            139.724745,
+            35.7114895
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hidden_waterway_id": "osm_way_1526019722",
+        "name": "渋谷川暗渠",
+        "waterway": "stream",
+        "hidden_reasons": [
+          "culvert"
+        ],
+        "tunnel": "culvert",
+        "covered": null,
+        "location": null,
+        "layer": "-1",
+        "display_role": "hidden_waterway_overlay",
+        "confidence": "estimated",
+        "source": "OpenStreetMap contributors via BBBike Tokyo extract",
+        "source_feature": "https://www.openstreetmap.org/way/1526019722",
+        "license": "ODbL 1.0",
+        "warning": "有志編集データ。現地状況や管理台帳との一致を保証しない。地下治水施設の線形ではない。"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.714741,
+            35.6810189
+          ],
+          [
+            139.7146489,
+            35.6809593
+          ],
+          [
+            139.7145186,
+            35.6808841
+          ],
+          [
+            139.7143937,
+            35.6807863
+          ],
+          [
+            139.7143199,
+            35.6806512
+          ]
+        ]
+      }
+    }
+  ]
+}

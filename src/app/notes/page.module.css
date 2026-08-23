@@ -87,3 +87,108 @@
   color: var(--accent);
   word-break: break-word;
 }
+
+/* ---- 「この地図ができるまで」物語構成（2026-08-22、35回目改修で追加） ---- */
+
+.storySection {
+  margin-top: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.storyParagraph {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.insightGrid {
+  margin-top: 0.7rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.insightCard {
+  padding: 0.75rem 0.85rem;
+  border-radius: 10px;
+  background: #f7f5ee;
+}
+
+.insightTitle {
+  margin: 0 0 0.3rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.insightBody {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.struggleTableWrap {
+  margin-top: 0.7rem;
+  overflow-x: auto;
+}
+
+.struggleTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.struggleTable th,
+.struggleTable td {
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid #f0ece0;
+  vertical-align: top;
+}
+
+.struggleTable th {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* ---- 技術資料への導線（12.7、開閉式） ---- */
+
+.techDetails {
+  margin-top: 1.6rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: #f7f5ee;
+}
+
+.techSummary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--muted);
+  padding: 0.2rem 0;
+}
+
+.techBody {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.techSection {
+  padding-top: 0.9rem;
+  border-top: 1px solid #eae6d8;
+}
+
+.techSection:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.techHeading {
+  font-size: 0.88rem;
+  font-weight: 700;
+}

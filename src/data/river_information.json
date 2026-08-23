@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "created_at": "2026-08-23",
+  "ui_sections": [
+    "流れ",
+    "守る",
+    "変化"
+  ],
+  "rivers": [
+    {
+      "river_id": "kanda",
+      "name": "神田川",
+      "flow": {
+        "summary": "三鷹市の井の頭池を水源とし、善福寺川・妙正寺川を合流しながら東京都心部を流れ、下流で日本橋川を分派した後、隅田川に合流します。",
+        "upstream": "井の頭池",
+        "joins": [
+          "善福寺川",
+          "妙正寺川"
+        ],
+        "branches": [
+          "日本橋川"
+        ],
+        "downstream": "隅田川",
+        "source_url": "https://www.kensetsu.metro.tokyo.lg.jp/river/seibi/kanda"
+      },
+      "protect": {
+        "summary": "河道整備に加え、分水路や地下調節池などで洪水を一時的に受け止めたり迂回させたりする対策があります。",
+        "related_facility_ids": [
+          "takadanobaba_diversion",
+          "edogawabashi_diversion",
+          "kanda_route7_regulating_reservoir"
+        ],
+        "source_url": "https://www.kensetsu.metro.tokyo.lg.jp/river/chusho_seibi/ike"
+      },
+      "change": {
+        "prompt": "過去の水害を受け、川沿いや地下にどのような仕組みが加わったのでしょう？",
+        "note": "MVPでは年表を断定表示せず、確認済みの施設完成年度と公式資料への入口を示します。"
+      }
+    },
+    {
+      "river_id": "myoshoji",
+      "name": "妙正寺川",
+      "flow": {
+        "summary": "杉並区の妙正寺池を源に中野区を流れ、江古田川を合わせ、新宿区下落合で神田川に合流する全長約9.7kmの河川です。",
+        "upstream": "妙正寺池",
+        "joins": [
+          "江古田川"
+        ],
+        "downstream": "神田川",
+        "source_url": "https://www.kensetsu.metro.tokyo.lg.jp/river/kankyo/ikimono/river/river_suikei_arakawa/river_myoushoujigawa"
+      },
+      "protect": {
+        "summary": "高田馬場分水路は、妙正寺川の高水と神田川からの高水の一部を受け、高戸橋上流で神田川本川に戻す施設です。",
+        "related_facility_ids": [
+          "takadanobaba_diversion"
+        ],
+        "source_url": "https://www.kensetsu.metro.tokyo.lg.jp/documents/d/kensetsu/takadanobaba"
+      },
+      "change": {
+        "prompt": "地図で二本に見える水の道は、神田川の分岐でしょうか、それとも別の川の合流でしょうか？",
+        "answer": "この周辺では妙正寺川が神田川へ合流します。河川名を別々に表示し、一本の川の分岐と誤認させない設計にします。"
+      }
+    }
+  ],
+  "global_notes": [
+    "安全を保証する地図ではない",
+    "リアルタイム水位は東京都水防災総合情報システムへ誘導する",
+    "観測所間の水位を補間しない",
+    "地下施設の位置・線形を地上の河川線から推測しない"
+  ]
+}

@@ -57,35 +57,12 @@
 }
 
 /*
- * 【2026-08-22追記（34回目改修）】地上/地下の水の道 切替（すみれさんのご依頼「水を学ぶに新たな
- * 視点と体験を追加したい」に対応）。ページ全体で使われている「選択中＝濃い緑背景＋白文字、
- * 未選択＝白背景＋薄い枠」の選択UIグラマー（LineModeToggle.module.cssと同じ配色）をそのまま踏襲。
+ * 【2026-08-22追記（34回目改修）】地上/地下の水の道 切替ボタン（.modeToggle/.modeButton）は、
+ * 【2026-08-23追記（42回目改修・追加対応）】すみれさんのご指示「画面上部の『地上の川を見る』
+ * 『地下の水の道を見る』のボタンは不要にします　削除してください」への対応でJSX側から削除した
+ * ため、対応するこのCSSも削除した（`waterMode`状態・地下モードの内容自体は残っているため、
+ * 状態を切り替える他のロジックには影響しない）。
  */
-.modeToggle {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.modeButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.6rem 1rem;
-  min-height: 44px;
-  border-radius: 999px;
-  border: 1px solid var(--card-border);
-  background: white;
-  cursor: pointer;
-  font-size: 0.88rem;
-  font-weight: 700;
-}
-
-.modeButton[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--accent-contrast);
-  border-color: var(--accent);
-}
 
 /*
  * 【2026-08-22追記（31回目改修）】地図直下の注記（「概念表現」ラベル＋説明）。
@@ -282,4 +259,86 @@
   color: var(--muted);
   font-style: italic;
   margin: 0.2rem 0 0;
+}
+
+/*
+ * 【2026-08-23追記（42回目改修）】隠れている水の道（hiddenWaterways）レイヤーのチェックボックス。
+ * すみれさんのご指示「□ 隠れている水の道を重ねる」に対応し、スタイル済みトグルスイッチ
+ * （HazardMapToggle等）ではなく、素直な<input type="checkbox">をそのまま使う。
+ */
+.hiddenWaterwayToggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.hiddenWaterwayCheckboxRow {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.hiddenWaterwayCheckboxRow input[type="checkbox"] {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+/*
+ * 地図の表示範囲（focusBounds）はすみれさんのご指示で変更していないため、27区間のうち
+ * 地図に入りきらない区間があることを、チェックボックスのすぐ下で正直に開示する。
+ */
+.hiddenWaterwayCoverageNote {
+  margin: 0.15rem 0 0;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+/* 隠れている水の道を選択したときの詳細カード（地図の下）。すみれさんのご指示
+ * 「地図の下にカードで表示」に対応。UndergroundDiversionPanelの.panelと同じ見た目にした。 */
+.hiddenWaterwayCard {
+  margin-top: 0.2rem;
+  padding: 0.9rem 1rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: white;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.hiddenWaterwayCardKind {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+.hiddenWaterwayCardTitle {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.hiddenWaterwayCardMeta {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.hiddenWaterwayCardWarning {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.hiddenWaterwayCardSource {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.hiddenWaterwayCardClose {
+  justify-self: start;
 }

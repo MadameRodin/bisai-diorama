@@ -101,13 +101,20 @@
   }
 }
 
-.noticeBox {
+/* サービス説明（2026-08-22、35回目改修：旧noticeBoxを「サービス説明」＋「小さな注意」の
+   2段に分割。前者は通常の説明文として、後者は控えめな小さな注記として見せる）。 */
+.introLead {
   margin-top: 1.5rem;
-  padding: 1rem;
-  background: var(--warn-bg);
-  border: 1px solid var(--warn-border);
-  border-radius: 8px;
-  font-size: 0.95rem;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--foreground);
+}
+
+.noticeSmall {
+  margin-top: 0.7rem;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--muted);
 }
 
 /* ---- 4つののぞき窓 ---- */

@@ -4,6 +4,13 @@
  * 「4ページの最後に、共通デザインの『もし、ここで』カードを配置してください。内容はページごとに
  * 変えます。」に沿ってこのコンポーネントへ切り出した。見た目（オレンジ系の枠・背景、☑つき
  * チェックリスト）はSlopeQuestionCardのものと完全に同一で、坂・駅・工事・水の4ページ共通で使う。
+ *
+ * 【2026-08-22追記（35回目改修：全ページ文章の利用者向け書き直し）】
+ * `claudecode_user_facing_copy_and_development_story.md`10章の見た目統一指示（見出し20px相当・
+ * 本文16px以上・行間1.7）に合わせ、見出し（.title）を1rem→1.25rem、本文（.body）を0.85rem→1rem・
+ * line-height 1.7に変更した。背景色（淡い琥珀＝var(--warn-bg)）・枠線（オレンジ1px＝
+ * var(--warn-border)）・角丸12px・リンク色（濃緑＝var(--accent)、下線つき）は指示書の基準を
+ * 元々満たしていたため変更していない。
  */
 
 .card {
@@ -16,12 +23,14 @@
 }
 
 .title {
-  font-size: 1rem;
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
 .body {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 1rem;
+  line-height: 1.7;
   color: var(--muted);
 }
 

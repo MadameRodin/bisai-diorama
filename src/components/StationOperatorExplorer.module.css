@@ -190,6 +190,11 @@
  * 書体）だけをここに複製している（他ページのページ固有CSSと同じ方針。31回目改修時点の
  * 「共通ユーティリティ化はせず、各ページ・コンポーネントのCSSモジュールで見た目のパターンを
  * 踏襲する」という判断を踏襲）。
+ *
+ * 【2026-08-22追記（35回目改修：全ページ文章の利用者向け書き直し）】
+ * `claudecode_user_facing_copy_and_development_story.md`10章の見た目統一指示（見出し20px相当・
+ * 本文16px以上・行間1.7）に合わせ、.ifHereTitleを1rem→1.25rem、.ifHereIntroを0.85rem→1rem・
+ * line-height 1.5→1.7に変更した（MoshiCard.module.cssへ加えた同様の変更と揃えた）。
  */
 
 .ifHereSection {
@@ -204,15 +209,15 @@
 
 .ifHereTitle {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.25rem;
   font-weight: 700;
 }
 
 .ifHereIntro {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 1rem;
   color: var(--muted);
-  line-height: 1.5;
+  line-height: 1.7;
 }
 
 .scenarioControls {

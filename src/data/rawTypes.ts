@@ -554,7 +554,14 @@ export interface RawConstructionAreaDataset {
 
 /**
  * 文京区（および文京区にまたがる）道路・下水道工事の1件分。
- * 位置を確認できる公式GISソースを取得できなかったため、`mappable`（Geometry付き）は現時点で0件。
+ * 工事そのものの正確な施工位置（Geometry）は公式GISソースからは取得できていない。
+ * 【2026-08-22追記（36回目改修）】`claudecode_construction_page_open_data_v2.md`の位置精度taxonomy
+ * （§5.1 `LocationConfidence`：verified／inferred_segment／area_only）に沿い、`areaPoint`
+ * （デジタル庁アドレス・ベース・レジストリ由来の町丁目代表点。`geolonia/japanese-addresses`経由で取得。
+ * 施工位置そのものではなく、住所に含まれる町丁目の代表点であることを常に明記して表示する）を追加した。
+ * `geometryAccuracy: "representative"`は、この町丁目代表点のみが分かっている状態を表す
+ * （MD taxonomyの`area_only`に相当）。道路・区間そのものの推定線（`inferred_segment`）や
+ * 確定座標（`verified`）は今回未実装。
  * `status`/`startDate`/`endDate`は、取得元ページの期間表記が明確に読み取れたものだけ設定し、
  * 不明な場合はnullのままにする（架空の状態を割り当てないため）。
  */
@@ -571,6 +578,26 @@ export interface RawBunkyoConstructionRecord {
   locationText: string;
   geometryAccuracy: "exact" | "approximate" | "representative" | "unverified";
   geometryNote: string;
+  /**
+   * 【2026-08-22追記（36回目改修）】この工事の住所に含まれる町丁目の代表点（1件のみ、複数丁目に
+   * またがる場合は住所の最初に出てくる文京区内の町丁目を採用）。地図上には翻訳した丸印として表示するが、
+   * 「この場所で工事している」という意味ではなく「この町丁目に関係する工事」という意味であることを
+   * UI側で常に注記する。geometryAccuracy: "representative"の記録のみ持つ（unverifiedの記録はnull）。
+   */
+  areaPoint: {
+    areaName: string;
+    latitude: number;
+    longitude: number;
+    /** 代表点の出典（住所→代表点の変換方法） */
+    source: string;
+  } | null;
+  /**
+   * 【2026-08-22追記（37回目改修）】この工事の住所（locationText）に登場する区名の一覧
+   * （`東京都文京区`のような接頭は正規化して`文京区`のみを入れる）。すみれさんのご要望により、
+   * 元指示書§6.3が定める「区で絞り込む」（文京区／新宿区／豊島区）フィルターに使う。
+   * 台東区など、フィルターの対象外の区も参考情報としてそのまま含めている。
+   */
+  relatedWards: string[];
   purpose: string | null;
   startDate: string | null;
   endDate: string | null;
@@ -583,8 +610,350 @@ export interface RawBunkyoConstructionDataset {
   datasetId: string;
   description: string;
   retrievedAt: string;
-  /** 位置（Geometry）を確認できた工事。現時点では常に空配列 */
+  /** 町丁目代表点（area_only）以上の位置情報がある工事。地図に丸印として表示する */
   mappable: RawBunkyoConstructionRecord[];
-  /** 位置を確認できなかった工事。一覧にのみ表示する */
+  /** 住所すら町丁目単位で特定できなかった工事。一覧にのみ表示する（現時点では常に空配列） */
   unmappable: RawBunkyoConstructionRecord[];
+}
+
+// ---- road_construction_2026_06_07.json（東京都建設局「23区内 都道の路上工事情報」CSVの取り込み） ----
+
+/**
+ * すみれさんご提供のローカルCSV（`tokyo_road_construction_2026_06_07_official.csv`。
+ * 東京都建設局「23区内 都道の路上工事情報」の公式データ、区部2026年6月～2026年7月公開分）を
+ * `scripts/transform_roadwork_csv.py`で変換した1件分（2026-08-23、38回目改修で新規追加）。
+ *
+ * 【重要】このCSVには緯度経度・線形（Geometry）が一切含まれない。工事名・住所からAIが座標を
+ * 推測することは指示（実装条件7「架空の地図マーカーを作らない」）で明確に禁じられているため、
+ * この型には座標フィールドを持たせていない。地図には表示せず、一覧（町丁目・道路名からの検索）
+ * のみで提供する（実装条件8・9）。地図に丸印を出す工事は、別データセット
+ * （`bunkyo_constructions.json`の`areaPoint`）側に限定する。
+ */
+export interface RawRoadworkRecord {
+  /** CSVには一意なIDがないため、主要項目のハッシュから機械的に生成した安定ID */
+  id: string;
+  roadName: string;
+  operator: string;
+  direction: string | null;
+  startAddress: string;
+  endAddress: string | null;
+  /** 「１車線／４車線」のようなCSV原文（制限車線数／現車線数） */
+  laneRestriction: string | null;
+  /** CSVの「工事内容」列の原文（下水道工事／電気工事／道路工事…）。実装条件5の絞り込みに使う */
+  workContent: string;
+  purpose: string | null;
+  period: {
+    startYear: number | null;
+    startMonth: number | null;
+    endYear: number | null;
+    endMonth: number | null;
+  };
+  /** 作業時間帯（CSVの「予定時間1」「予定時間2」。空欄の組は含まない） */
+  workTimes: { start: string; end: string }[];
+  /** workContentの文言から機械的に対応付けた種別（地図の丸印データと表示色を揃えるために使う） */
+  category: "road" | "sewer" | "water" | "electric" | "telecom" | "gas" | "rail" | "expressway" | "other";
+  /** この工事の起点・終点住所に含まれる対象区（文京区／新宿区／豊島区）。複数またがる場合は複数入る */
+  relatedWards: string[];
+  /**
+   * 【2026-08-23追記（40回目改修）】起点・終点住所を`tokyo_3wards_chome_polygons.json`の町丁目名と
+   * 機械的に照合できた場合のarea_code一覧（0〜2件。`scripts/transform_roadwork_csv.py`のNFKC正規化＋
+   * 丁目の漢数字/全角/半角統一で突合。一致しなかった住所は含めない＝架空の対応付けをしない）。
+   * 「工事を覗く」の町丁目選択レイヤーで、選んだ町丁目に関連する工事を絞り込むために使う。
+   */
+  relatedAreaCodes: string[];
+}
+
+export interface RawRoadworkDataset {
+  datasetId: string;
+  description: string;
+  sourceDataset: string;
+  sourceEdition: string;
+  sourceProvider: string;
+  sourceUrl: string;
+  sourceDatasetPageUrl: string;
+  license: string;
+  localFileName: string;
+  retrievedAt: string;
+  /** 取り込んだCSV全体の行数（文京区・新宿区・豊島区以外の行も含む） */
+  totalRowsInSource: number;
+  /** 3区のいずれかにまたがる、重複を除いた工事件数（= records.length） */
+  matchedRowCount: number;
+  /** 区ごとの件数（1件の工事が複数区にまたがる場合、それぞれの区でカウントする） */
+  wardCounts: Record<string, number>;
+  records: RawRoadworkRecord[];
+}
+
+// ---- tokyo_rivers_mvp.json / water_facilities_mvp.json / river_information.json ----
+// 「水を学ぶ」ページの河川表示に使うローカル実データ（2026-08-23、39回目改修で新規追加）。
+// すみれさんご提供の3ファイルをそのままの構造で保持する（拡張子のみ.geojson→.jsonへ変更。
+// kanjo5_1_approx_construction_area.jsonと同じ理由＝Next.jsのJSONインポートに合わせるため）。
+// 実行時に外部API（OpenStreetMap Overpass等）から取得する仕組みは一切持たない。
+
+/**
+ * tokyo_rivers_mvp.json（国土数値情報 河川データW05由来、2008年時点）の1セグメント分のproperties。
+ * 神田川（kanda）・妙正寺川（myoshoji）を`river_id`で区別する。1つの河川は複数セグメント
+ * （LineString）に分かれていることがあり、地図には同じriver_idのセグメントをまとめて
+ * 1本の河川として表示・選択できるようにする。
+ */
+export interface RiverLineFeatureProperties {
+  river_id: string;
+  name: string;
+  river_system_code: string;
+  river_code: string;
+  section_type_code: string;
+  source_material_type_code: string;
+  /** trueでも、このデータの座標順だけから流向矢印を描画してはいけない（実装条件5） */
+  flow_direction_verified: boolean;
+  stream_start_node: string;
+  stream_end_node: string;
+  data_vintage: string;
+  source_title: string;
+  source_file: string;
+  source_url: string;
+  geometry_accuracy: string;
+  display_role: string;
+  warning: string;
+}
+
+export interface RiverLineFeature {
+  type: "Feature";
+  id: string;
+  properties: RiverLineFeatureProperties;
+  geometry: { type: "LineString"; coordinates: [number, number][] };
+}
+
+export interface RawRiverLinesDataset {
+  type: "FeatureCollection";
+  name: string;
+  crs: unknown;
+  metadata: {
+    purpose: string;
+    created_at: string;
+    source_vintage: string;
+    source_url: string;
+    /** 国土数値情報の利用条件（非商用等）の注記。画面上にも表示すること */
+    usage_note: string;
+    coverage_note: string;
+    do_not_infer: string[];
+  };
+  features: RiverLineFeature[];
+}
+
+/**
+ * water_facilities_mvp.jsonの1施設分。`geometry`がnullの施設（高田馬場分水路・江戸川橋分水路・
+ * 神田川環状七号線地下調節池）は、地図上に位置を推測して描いてはならない（実装条件6・9）。
+ * 「守る」セクションの説明カードとしてのみ表示する。
+ */
+export interface WaterFacilityVerifiedFacts {
+  location_text?: string;
+  section_text?: string;
+  length_m?: number;
+  completed_fiscal_year?: string;
+  function?: string;
+  storage_capacity_m3?: number;
+}
+
+export interface WaterFacilityProperties {
+  facility_id: string;
+  name: string;
+  facility_type: string;
+  related_river_ids: string[];
+  display_mode: "information_card_only" | "map_point_and_official_link";
+  map_geometry_status: string;
+  verified_facts?: WaterFacilityVerifiedFacts;
+  source_url: string;
+  source_authority: string;
+  verified_at: string;
+  warning: string;
+}
+
+export interface WaterFacilityFeature {
+  type: "Feature";
+  id: string;
+  properties: WaterFacilityProperties;
+  geometry: { type: "Point"; coordinates: [number, number] } | null;
+}
+
+export interface RawWaterFacilitiesDataset {
+  type: "FeatureCollection";
+  name: string;
+  crs: unknown;
+  metadata: {
+    purpose: string;
+    created_at: string;
+    rule: string;
+  };
+  features: WaterFacilityFeature[];
+}
+
+/** river_information.jsonの「流れ」セクション（1河川分） */
+export interface RawRiverFlowSection {
+  summary: string;
+  upstream?: string;
+  joins?: string[];
+  branches?: string[];
+  downstream?: string;
+  source_url?: string;
+}
+
+/** river_information.jsonの「守る」セクション（1河川分） */
+export interface RawRiverProtectSection {
+  summary: string;
+  /** water_facilities_mvp.jsonのfeature.idと対応する施設ID一覧 */
+  related_facility_ids?: string[];
+  source_url?: string;
+}
+
+/** river_information.jsonの「変化」セクション（1河川分） */
+export interface RawRiverChangeSection {
+  prompt?: string;
+  note?: string;
+  answer?: string;
+}
+
+export interface RawRiverInfo {
+  river_id: string;
+  name: string;
+  flow: RawRiverFlowSection;
+  protect: RawRiverProtectSection;
+  change: RawRiverChangeSection;
+}
+
+export interface RawRiverInformationDataset {
+  schema_version: string;
+  created_at: string;
+  ui_sections: string[];
+  rivers: RawRiverInfo[];
+  global_notes: string[];
+}
+
+// ---- tokyo_3wards_chome_polygons.json（工事を覗く・町丁目選択レイヤー） ----
+
+/**
+ * すみれさんご提供の町丁目ポリゴン（2026-08-23、40回目改修で新規追加）。出典は『国勢調査町丁・字等別
+ * 境界データセット』（CODH作成）「令和2年国勢調査町丁・字等別境界データ」（e-Stat）を加工したもの
+ * （CC BY 4.0）。新宿区・豊島区・文京区の304町丁目。ポリゴンは工事の施工範囲ではなく、公開住所に
+ * 含まれる町丁目の範囲であることを常に明記して使う（`display_purpose`／`not_exact_construction_site`
+ * が同じ趣旨をデータ自身にも持たせている）。
+ */
+export interface ChomePolygonProperties {
+  area_code: string;
+  prefecture_code: string;
+  city_code: string;
+  town_code: string;
+  prefecture: string;
+  city: string;
+  town: string;
+  display_name: string;
+  /** ラベル配置用の代表点。工事地点としてマーカー表示しない */
+  representative_lng: number;
+  representative_lat: number;
+  area_square_meters: number;
+  perimeter_meters: number;
+  boundary_year: number;
+  location_accuracy: string;
+  display_purpose: string;
+  not_exact_construction_site: boolean;
+  source_title: string;
+  source_credit: string;
+  source_url: string;
+  license: string;
+}
+
+export interface ChomePolygonFeature {
+  type: "Feature";
+  properties: ChomePolygonProperties;
+  geometry:
+    | { type: "Polygon"; coordinates: [number, number][][] }
+    | { type: "MultiPolygon"; coordinates: [number, number][][][] };
+}
+
+export interface RawChomePolygonsDataset {
+  type: "FeatureCollection";
+  name: string;
+  crs: unknown;
+  metadata: {
+    purpose: string;
+    wards: string[];
+    boundary_year: number;
+    created_at: string;
+    source_credit: string;
+    license: string;
+    warning: string;
+  };
+  features: ChomePolygonFeature[];
+}
+
+// ---- ward_boundaries.json（工事を覗く・区の外枠。41回目改修で新規追加） ----
+
+/**
+ * `tokyo_3wards_chome_polygons.json`（304町丁目）を区（city）単位でturf.dissolveし、
+ * 区の外周線だけを残したもの（`scripts/generate_ward_boundaries.mjs`で生成）。
+ * すみれさんのご依頼「新宿区・豊島区・文京区の外枠を太くしてほしい」に対応するための、
+ * 町丁目の内部境界を含まない区の輪郭専用データ。
+ */
+export interface RawWardBoundary {
+  city: string;
+  ringCount: number;
+  rings: [number, number][][];
+}
+
+export interface RawWardBoundariesDataset {
+  datasetId: string;
+  description: string;
+  generatedFrom: string;
+  method: string;
+  wards: RawWardBoundary[];
+}
+
+// ---- hidden_waterways_3wards_mvp.json（水を学ぶ・隠れている水の道。42回目改修で新規追加） ----
+
+/**
+ * すみれさんご提供の`hidden_waterways_3wards_mvp.geojson`（27区間、OpenStreetMap由来・
+ * BBBike Tokyo extract経由、confidence: estimated）の各区間（LineString）のプロパティ。
+ * `waterway`はOSMのwaterwayタグ値（例："stream"/"river"/"ditch"/"drain"）、`hidden_reasons`は
+ * "culvert"（暗渠）／"tunnel"（トンネル区間）／"covered"（蓋をされた区間）のいずれか1件の配列
+ * （元データでは常に単一要素だが、将来複数件になる可能性を考え配列のままにしている）。
+ * `name`はnullの場合があり（27区間中21区間が該当）、呼び出し側で「名称未登録の暗渠・覆われた水路」
+ * という表示名にフォールバックする（すみれさんのご指示）。
+ */
+export interface HiddenWaterwayProperties {
+  hidden_waterway_id: string;
+  name: string | null;
+  waterway: string;
+  hidden_reasons: string[];
+  tunnel: string | null;
+  covered: string | null;
+  location: string | null;
+  layer: string | null;
+  display_role: string;
+  confidence: string;
+  source: string;
+  source_feature: string;
+  license: string;
+  warning: string;
+}
+
+export interface HiddenWaterwayFeature {
+  type: "Feature";
+  properties: HiddenWaterwayProperties;
+  geometry: { type: "LineString"; coordinates: [number, number][] };
+}
+
+export interface RawHiddenWaterwaysDataset {
+  type: "FeatureCollection";
+  name: string;
+  metadata: {
+    purpose: string;
+    coverage: string;
+    created: string;
+    crs: string;
+    included_rules: string[];
+    excluded_rule: string;
+    separate_facilities: string[];
+    attribution_required: string;
+    license: string;
+    confidence: string;
+  };
+  features: HiddenWaterwayFeature[];
 }

@@ -1,0 +1,3788 @@
+{
+  "datasetId": "tokyo-road-construction-2026-06-07",
+  "description": "東京都建設局「23区内 都道の路上工事情報」（区部2026年6月～2026年7月公開分）のうち、起点・終点住所に文京区・新宿区・豊島区のいずれかが含まれる工事。すみれさんご提供のローカルCSV（tokyo_road_construction_2026_06_07_official.csv）をそのまま使用しており、ネットワークからの再取得は行っていない。CSVに緯度経度・施工線・施工ポリゴンは含まれないため、この工事データからは地図マーカーを作らない（一覧のみで提供する）。各レコードのrelatedAreaCodesは、起点・終点住所をtokyo_3wards_chome_polygons.geojsonの町丁目名と機械的に照合できた場合のみ設定しており（40回目改修）、町丁目そのものを工事地点として地図に描画するものではない。",
+  "sourceDataset": "23区内 都道の路上工事情報",
+  "sourceEdition": "区部2026年6月～2026年7月",
+  "sourceProvider": "東京都建設局",
+  "sourceUrl": "https://www.opendata.metro.tokyo.lg.jp/kensetsu/202606_todo_roadconstructioninformation.csv",
+  "sourceDatasetPageUrl": "https://catalog.data.metro.tokyo.lg.jp/dataset/t000014d2000000028",
+  "license": "CC BY 4.0",
+  "localFileName": "tokyo_road_construction_2026_06_07_official.csv",
+  "retrievedAt": "2026-08-23",
+  "totalRowsInSource": 753,
+  "matchedRowCount": 120,
+  "wardCounts": {
+    "文京区": 19,
+    "新宿区": 86,
+    "豊島区": 16
+  },
+  "records": [
+    {
+      "id": "rw-488fee1fb4d7",
+      "roadName": "不忍通り・昌平橋通り",
+      "operator": "東京ガス",
+      "direction": "上",
+      "startAddress": "文京区大塚３丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "ガス工事",
+      "purpose": "経年管対策",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 4,
+        "endYear": 2026,
+        "endMonth": 8
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        },
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "gas",
+      "relatedWards": [
+        "文京区"
+      ],
+      "relatedAreaCodes": [
+        "13105017003"
+      ]
+    },
+    {
+      "id": "rw-9995ba308a78",
+      "roadName": "不忍通り・昌平橋通り",
+      "operator": "東京ガス",
+      "direction": "下",
+      "startAddress": "文京区本駒込６丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "ガス工事",
+      "purpose": "支障移設工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 2,
+        "endYear": 2026,
+        "endMonth": 8
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "gas",
+      "relatedWards": [
+        "文京区"
+      ],
+      "relatedAreaCodes": [
+        "13105028006"
+      ]
+    },
+    {
+      "id": "rw-9fae8c1e7f03",
+      "roadName": "不忍通り・昌平橋通り",
+      "operator": "東京ガス",
+      "direction": "下",
+      "startAddress": "文京区根津２丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "ガス工事",
+      "purpose": "ガス管原型復旧",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 4,
+        "endYear": 2026,
+        "endMonth": 6
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "gas",
+      "relatedWards": [
+        "文京区"
+      ],
+      "relatedAreaCodes": [
+        "13105026002"
+      ]
+    },
+    {
+      "id": "rw-f9931e5f3897",
+      "roadName": "不忍通り・昌平橋通り",
+      "operator": "東京ガス",
+      "direction": "上中下",
+      "startAddress": "文京区本駒込６丁目",
+      "endAddress": "文京区本駒込２丁目",
+      "laneRestriction": "２車線／６車線",
+      "workContent": "ガス工事",
+      "purpose": "経年管対策",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 7,
+        "endYear": 2027,
+        "endMonth": 2
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        },
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "gas",
+      "relatedWards": [
+        "文京区"
+      ],
+      "relatedAreaCodes": [
+        "13105028006",
+        "13105028002"
+      ]
+    },
+    {
+      "id": "rw-076830f84e15",
+      "roadName": "不忍通り・昌平橋通り",
+      "operator": "東京都下水道局",
+      "direction": "上下",
+      "startAddress": "文京区目白台二丁目",
+      "endAddress": "文京区大塚五丁目",
+      "laneRestriction": "１車線／２車線",
+      "workContent": "下水道工事",
+      "purpose": "耐震化工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 10,
+        "endYear": 2026,
+        "endMonth": 6
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "文京区"
+      ],
+      "relatedAreaCodes": [
+        "13105019002",
+        "13105017005"
+      ]
+    },
+    {
+      "id": "rw-268c594aa8c0",
+      "roadName": "不忍通り・昌平橋通り",
+      "operator": "東京都下水道局",
+      "direction": "下",
+      "startAddress": "文京区湯島三丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／２車線",
+      "workContent": "下水道工事",
+      "purpose": "再構築工事",
+      "period": {
+        "startYear": 2023,
+        "startMonth": 11,
+        "endYear": 2027,
+        "endMonth": 5
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "文京区"
+      ],
+      "relatedAreaCodes": [
+        "13105022003"
+      ]
+    },
+    {
+      "id": "rw-bc31c6d7253f",
+      "roadName": "不忍通り・昌平橋通り",
+      "operator": "東京都下水道局",
+      "direction": "上中下",
+      "startAddress": "文京区千駄木二丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／２車線",
+      "workContent": "下水道工事",
+      "purpose": "再構築工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 6,
+        "endYear": 2029,
+        "endMonth": 5
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "文京区"
+      ],
+      "relatedAreaCodes": [
+        "13105027002"
+      ]
+    },
+    {
+      "id": "rw-c3e1a527b144",
+      "roadName": "不忍通り・昌平橋通り",
+      "operator": "東京都下水道局",
+      "direction": "下",
+      "startAddress": "文京区根津二丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／２車線",
+      "workContent": "下水道工事",
+      "purpose": "主要枝線工事",
+      "period": {
+        "startYear": 2022,
+        "startMonth": 2,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "17:00"
+        },
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "文京区"
+      ],
+      "relatedAreaCodes": [
+        "13105026002"
+      ]
+    },
+    {
+      "id": "rw-2a70ce3d25b5",
+      "roadName": "不忍通り・昌平橋通り",
+      "operator": "東京都水道局",
+      "direction": "上",
+      "startAddress": "文京区千石１丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／６車線",
+      "workContent": "水道工事",
+      "purpose": "取替工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 6,
+        "endYear": 2027,
+        "endMonth": 1
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "water",
+      "relatedWards": [
+        "文京区"
+      ],
+      "relatedAreaCodes": [
+        "13105014001"
+      ]
+    },
+    {
+      "id": "rw-fc7f9974d806",
+      "roadName": "不忍通り・昌平橋通り",
+      "operator": "東京電力",
+      "direction": "上",
+      "startAddress": "文京区千駄木２丁目",
+      "endAddress": "文京区根津１丁目",
+      "laneRestriction": "１車線／２車線",
+      "workContent": "電気工事",
+      "purpose": "地中化工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 10,
+        "endYear": 2027,
+        "endMonth": 3
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        },
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "文京区"
+      ],
+      "relatedAreaCodes": [
+        "13105027002",
+        "13105026001"
+      ]
+    },
+    {
+      "id": "rw-dbc2d8d835a3",
+      "roadName": "不忍通り・昌平橋通り",
+      "operator": "ＮＴＴ",
+      "direction": "上",
+      "startAddress": "文京区根津１丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "電話工事",
+      "purpose": "支障移設工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 5,
+        "endYear": 2027,
+        "endMonth": 2
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "telecom",
+      "relatedWards": [
+        "文京区"
+      ],
+      "relatedAreaCodes": [
+        "13105026001"
+      ]
+    },
+    {
+      "id": "rw-03846c5372ac",
+      "roadName": "外堀通り",
+      "operator": "東京都建設局",
+      "direction": "内外",
+      "startAddress": "文京区本郷１丁目",
+      "endAddress": "文京区湯島１丁目",
+      "laneRestriction": "１車線／４車線",
+      "workContent": "道路工事",
+      "purpose": "視覚障害者誘導用シート設置工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 12,
+        "endYear": 2026,
+        "endMonth": 10
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "17:00"
+        },
+        {
+          "start": "20:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "road",
+      "relatedWards": [
+        "文京区"
+      ],
+      "relatedAreaCodes": [
+        "13105021001",
+        "13105022001"
+      ]
+    },
+    {
+      "id": "rw-f828dc1d4025",
+      "roadName": "外堀通り",
+      "operator": "東京電力",
+      "direction": "内",
+      "startAddress": "文京区湯島１丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "電気工事",
+      "purpose": "供給工事",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 7,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        },
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "文京区"
+      ],
+      "relatedAreaCodes": [
+        "13105022001"
+      ]
+    },
+    {
+      "id": "rw-586061eeae7a",
+      "roadName": "外堀通り",
+      "operator": "ＮＴＴ",
+      "direction": "外",
+      "startAddress": "文京区本郷１丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／３車線",
+      "workContent": "電話工事",
+      "purpose": "単独工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 6,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "telecom",
+      "relatedWards": [
+        "文京区"
+      ],
+      "relatedAreaCodes": [
+        "13105021001"
+      ]
+    },
+    {
+      "id": "rw-eac5f6b2b0b1",
+      "roadName": "目白通り",
+      "operator": "東京都建設局",
+      "direction": "上",
+      "startAddress": "文京区後楽２丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "道路工事",
+      "purpose": "歩道橋補修工事",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 6,
+        "endYear": 2026,
+        "endMonth": 10
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        },
+        {
+          "start": "20:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "road",
+      "relatedWards": [
+        "文京区"
+      ],
+      "relatedAreaCodes": [
+        "13105010002"
+      ]
+    },
+    {
+      "id": "rw-2efd6ea1866c",
+      "roadName": "目白通り",
+      "operator": "東京電力",
+      "direction": "上",
+      "startAddress": "文京区音羽１丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／６車線",
+      "workContent": "電気工事",
+      "purpose": "供給工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 2,
+        "endYear": 2027,
+        "endMonth": 10
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        },
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "文京区"
+      ],
+      "relatedAreaCodes": [
+        "13105020001"
+      ]
+    },
+    {
+      "id": "rw-92d63517d707",
+      "roadName": "目白通り",
+      "operator": "ＮＴＴ",
+      "direction": "上",
+      "startAddress": "文京区目白台３丁目",
+      "endAddress": "文京区目白台２丁目",
+      "laneRestriction": "１車線／２車線",
+      "workContent": "電話工事",
+      "purpose": "単独工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 12,
+        "endYear": 2027,
+        "endMonth": 7
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "telecom",
+      "relatedWards": [
+        "文京区"
+      ],
+      "relatedAreaCodes": [
+        "13105019003",
+        "13105019002"
+      ]
+    },
+    {
+      "id": "rw-62cc51b7ad0b",
+      "roadName": "言問通り",
+      "operator": "東京都下水道局",
+      "direction": "上中下",
+      "startAddress": "文京区根津二丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／２車線",
+      "workContent": "下水道工事",
+      "purpose": "主要枝線工事",
+      "period": {
+        "startYear": 2022,
+        "startMonth": 2,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "17:00"
+        },
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "文京区"
+      ],
+      "relatedAreaCodes": [
+        "13105026002"
+      ]
+    },
+    {
+      "id": "rw-06fb175d27da",
+      "roadName": "言問通り",
+      "operator": "東京電力",
+      "direction": "上",
+      "startAddress": "文京区根津２丁目",
+      "endAddress": "台東区谷中１丁目",
+      "laneRestriction": "１車線／４車線",
+      "workContent": "電気工事",
+      "purpose": "ケーブル工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 5,
+        "endYear": 2026,
+        "endMonth": 11
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        },
+        {
+          "start": "8:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "文京区"
+      ],
+      "relatedAreaCodes": [
+        "13105026002"
+      ]
+    },
+    {
+      "id": "rw-aff167e72639",
+      "roadName": "外堀通り",
+      "operator": "東京都下水道局",
+      "direction": "内外",
+      "startAddress": "新宿区四谷１丁目",
+      "endAddress": "新宿区四谷本塩町",
+      "laneRestriction": "１車線／４車線",
+      "workContent": "下水道工事",
+      "purpose": "耐震化工事",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 10,
+        "endYear": 2026,
+        "endMonth": 7
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040020"
+      ]
+    },
+    {
+      "id": "rw-df057e33d669",
+      "roadName": "外堀通り",
+      "operator": "東京都下水道局",
+      "direction": "外",
+      "startAddress": "新宿区神楽坂２丁目",
+      "endAddress": "新宿区揚場町",
+      "laneRestriction": "１車線／４車線",
+      "workContent": "下水道工事",
+      "purpose": "耐震化工事",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 10,
+        "endYear": 2026,
+        "endMonth": 7
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104030002",
+        "131040330"
+      ]
+    },
+    {
+      "id": "rw-f01296e6d323",
+      "roadName": "外堀通り",
+      "operator": "東京都下水道局",
+      "direction": "中下",
+      "startAddress": "新宿区四谷本塩町",
+      "endAddress": null,
+      "laneRestriction": "１車線／５車線",
+      "workContent": "下水道工事",
+      "purpose": "再構築工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 8,
+        "endYear": 2027,
+        "endMonth": 7
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040020"
+      ]
+    },
+    {
+      "id": "rw-716fd09e2104",
+      "roadName": "外堀通り",
+      "operator": "東京都建設局",
+      "direction": "外",
+      "startAddress": "新宿区市谷船河原町",
+      "endAddress": "新宿区市谷田町",
+      "laneRestriction": "１車線／４車線",
+      "workContent": "道路工事",
+      "purpose": "擁壁補修工事",
+      "period": {
+        "startYear": 2023,
+        "startMonth": 10,
+        "endYear": 2031,
+        "endMonth": 3
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        },
+        {
+          "start": "20:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "road",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040250"
+      ]
+    },
+    {
+      "id": "rw-6faad391ac2c",
+      "roadName": "外堀通り",
+      "operator": "東京電力",
+      "direction": "内",
+      "startAddress": "新宿区市谷田町３丁目",
+      "endAddress": "新宿区市谷船河原町",
+      "laneRestriction": "１車線／４車線",
+      "workContent": "電気工事",
+      "purpose": "支障移設工事",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 8,
+        "endYear": 2027,
+        "endMonth": 3
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        },
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104019003",
+        "131040250"
+      ]
+    },
+    {
+      "id": "rw-9e4f9cdc3e1b",
+      "roadName": "外堀通り",
+      "operator": "ＪＲ東日本",
+      "direction": "内外",
+      "startAddress": "新宿区市谷八幡町",
+      "endAddress": "新宿区市谷本村町",
+      "laneRestriction": "１車線／４車線",
+      "workContent": "橋梁工事",
+      "purpose": "調査",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 7,
+        "endYear": 2026,
+        "endMonth": 12
+      },
+      "workTimes": [
+        {
+          "start": "22:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "road",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040290",
+        "131040200"
+      ]
+    },
+    {
+      "id": "rw-957bc97e23d8",
+      "roadName": "外苑東通り",
+      "operator": "東京ガス",
+      "direction": "上",
+      "startAddress": "新宿区弁天町",
+      "endAddress": "新宿区榎町",
+      "laneRestriction": "１車線／２車線",
+      "workContent": "ガス工事",
+      "purpose": "支障移設工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 10,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        },
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "gas",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040700",
+        "131040620"
+      ]
+    },
+    {
+      "id": "rw-3d232cc13652",
+      "roadName": "外苑東通り",
+      "operator": "東京都下水道局",
+      "direction": "上下",
+      "startAddress": "新宿区市谷薬王寺町",
+      "endAddress": "新宿区弁天町",
+      "laneRestriction": "１車線／４車線",
+      "workContent": "下水道工事",
+      "purpose": "耐震化工事",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 10,
+        "endYear": 2026,
+        "endMonth": 7
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        },
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040570",
+        "131040700"
+      ]
+    },
+    {
+      "id": "rw-4bac4c4d9086",
+      "roadName": "外苑東通り",
+      "operator": "東京都下水道局",
+      "direction": "上",
+      "startAddress": "新宿区片町",
+      "endAddress": "新宿区住吉町",
+      "laneRestriction": "１車線／４車線",
+      "workContent": "下水道工事",
+      "purpose": "再構築工事",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 12,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040160",
+        "131040760"
+      ]
+    },
+    {
+      "id": "rw-81826eb770f0",
+      "roadName": "外苑東通り",
+      "operator": "東京都下水道局",
+      "direction": "上",
+      "startAddress": "新宿区早稲田鶴巻町",
+      "endAddress": null,
+      "laneRestriction": "１車線／６車線",
+      "workContent": "下水道工事",
+      "purpose": "再構築工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 11,
+        "endYear": 2026,
+        "endMonth": 8
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040750"
+      ]
+    },
+    {
+      "id": "rw-bc1e1783c467",
+      "roadName": "外苑東通り",
+      "operator": "東京都下水道局",
+      "direction": "上",
+      "startAddress": "新宿区榎町",
+      "endAddress": null,
+      "laneRestriction": "１車線／５車線",
+      "workContent": "下水道工事",
+      "purpose": "再構築工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 8,
+        "endYear": 2028,
+        "endMonth": 1
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040620"
+      ]
+    },
+    {
+      "id": "rw-f1bb56d8137b",
+      "roadName": "外苑東通り",
+      "operator": "東京都下水道局",
+      "direction": "下",
+      "startAddress": "新宿区早稲田鶴巻町",
+      "endAddress": null,
+      "laneRestriction": "１車線／６車線",
+      "workContent": "下水道工事",
+      "purpose": "再構築工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 4,
+        "endYear": 2028,
+        "endMonth": 2
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040750"
+      ]
+    },
+    {
+      "id": "rw-4a5200613674",
+      "roadName": "外苑東通り",
+      "operator": "東京都建設局",
+      "direction": "上下",
+      "startAddress": "新宿区市谷柳町",
+      "endAddress": "新宿区弁天町",
+      "laneRestriction": "１車線／２車線",
+      "workContent": "道路工事",
+      "purpose": "街路築造工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 7,
+        "endYear": 2027,
+        "endMonth": 3
+      },
+      "workTimes": [
+        {
+          "start": "未定",
+          "end": "未定"
+        },
+        {
+          "start": "未定",
+          "end": "未定"
+        }
+      ],
+      "category": "road",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040580",
+        "131040700"
+      ]
+    },
+    {
+      "id": "rw-5bc456534ffc",
+      "roadName": "外苑東通り",
+      "operator": "東京都建設局",
+      "direction": "上下",
+      "startAddress": "新宿区原町",
+      "endAddress": "新宿区弁天町",
+      "laneRestriction": "１車線／２車線",
+      "workContent": "道路工事",
+      "purpose": "街路築造工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 6,
+        "endYear": 2027,
+        "endMonth": 4
+      },
+      "workTimes": [
+        {
+          "start": "未定",
+          "end": "未定"
+        },
+        {
+          "start": "-",
+          "end": "-"
+        }
+      ],
+      "category": "road",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040700"
+      ]
+    },
+    {
+      "id": "rw-2cbf4177e070",
+      "roadName": "外苑東通り",
+      "operator": "東京都水道局",
+      "direction": "上",
+      "startAddress": "新宿区榎町",
+      "endAddress": null,
+      "laneRestriction": "２車線／４車線",
+      "workContent": "水道工事",
+      "purpose": "撤去工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 4,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "water",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040620"
+      ]
+    },
+    {
+      "id": "rw-bfb416dfc8f5",
+      "roadName": "外苑東通り",
+      "operator": "東京都水道局",
+      "direction": "上",
+      "startAddress": "新宿区早稲田鶴巻町",
+      "endAddress": null,
+      "laneRestriction": "１車線／６車線",
+      "workContent": "水道工事",
+      "purpose": "取替工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 7,
+        "endYear": 2027,
+        "endMonth": 6
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "water",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040750"
+      ]
+    },
+    {
+      "id": "rw-fa029302ae1e",
+      "roadName": "外苑東通り",
+      "operator": "東京都水道局",
+      "direction": "上",
+      "startAddress": "新宿区弁天町",
+      "endAddress": "新宿区市谷柳町",
+      "laneRestriction": "規制なし",
+      "workContent": "水道工事",
+      "purpose": "取替工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 11,
+        "endYear": 2026,
+        "endMonth": 8
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "water",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040700",
+        "131040580"
+      ]
+    },
+    {
+      "id": "rw-46cd7bd24173",
+      "roadName": "外苑東通り",
+      "operator": "東京電力",
+      "direction": "上",
+      "startAddress": "新宿区荒木町",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "電気工事",
+      "purpose": "支障移設工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 8,
+        "endYear": 2026,
+        "endMonth": 7
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        },
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040100"
+      ]
+    },
+    {
+      "id": "rw-4ba17aefebaa",
+      "roadName": "外苑東通り",
+      "operator": "東京電力",
+      "direction": "上下",
+      "startAddress": "新宿区原町１丁目",
+      "endAddress": "新宿区弁天町",
+      "laneRestriction": "１車線／２車線",
+      "workContent": "電気工事",
+      "purpose": "支障移設工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 1,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104067001",
+        "131040700"
+      ]
+    },
+    {
+      "id": "rw-7bef42ff08d8",
+      "roadName": "外苑東通り",
+      "operator": "東京電力",
+      "direction": "上",
+      "startAddress": "新宿区弁天町",
+      "endAddress": null,
+      "laneRestriction": "１車線／２車線",
+      "workContent": "電気工事",
+      "purpose": "支障移設工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 1,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040700"
+      ]
+    },
+    {
+      "id": "rw-b8113dcb3872",
+      "roadName": "外苑東通り",
+      "operator": "東京電力",
+      "direction": "下",
+      "startAddress": "新宿区早稲田鶴巻町",
+      "endAddress": null,
+      "laneRestriction": "２車線／３車線",
+      "workContent": "電気工事",
+      "purpose": "路面復旧工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 11,
+        "endYear": 2027,
+        "endMonth": 5
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040750"
+      ]
+    },
+    {
+      "id": "rw-d4dda7b397a5",
+      "roadName": "外苑東通り",
+      "operator": "東京電力",
+      "direction": "下",
+      "startAddress": "新宿区原町１丁目",
+      "endAddress": "新宿区弁天町",
+      "laneRestriction": "１車線／２車線",
+      "workContent": "電気工事",
+      "purpose": "支障移設工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 3,
+        "endYear": 2026,
+        "endMonth": 8
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104067001",
+        "131040700"
+      ]
+    },
+    {
+      "id": "rw-de14f8841503",
+      "roadName": "外苑東通り",
+      "operator": "東京電力",
+      "direction": "下",
+      "startAddress": "新宿区原町１丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／２車線",
+      "workContent": "電気工事",
+      "purpose": "支障移設工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 11,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104067001"
+      ]
+    },
+    {
+      "id": "rw-e741c30e7cbe",
+      "roadName": "外苑東通り",
+      "operator": "東京電力",
+      "direction": "下",
+      "startAddress": "新宿区弁天町",
+      "endAddress": null,
+      "laneRestriction": "１車線／２車線",
+      "workContent": "電気工事",
+      "purpose": "支障移設工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 4,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040700"
+      ]
+    },
+    {
+      "id": "rw-edddb1bf7fe1",
+      "roadName": "外苑東通り",
+      "operator": "東京電力",
+      "direction": "上中下",
+      "startAddress": "新宿区左門町",
+      "endAddress": "新宿区信濃町",
+      "laneRestriction": "２車線／５車線",
+      "workContent": "電気工事",
+      "purpose": "ケーブル工事",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 9,
+        "endYear": 2027,
+        "endMonth": 5
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040070",
+        "131040080"
+      ]
+    },
+    {
+      "id": "rw-793a880bba6f",
+      "roadName": "外苑東通り",
+      "operator": "ＮＴＴ",
+      "direction": "上下",
+      "startAddress": "新宿区市谷柳町",
+      "endAddress": "新宿区弁天町",
+      "laneRestriction": "１車線／２車線",
+      "workContent": "電話工事",
+      "purpose": "支障移設工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 2,
+        "endYear": 2026,
+        "endMonth": 11
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "telecom",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040580",
+        "131040700"
+      ]
+    },
+    {
+      "id": "rw-b1921ecf402d",
+      "roadName": "外苑東通り",
+      "operator": "ＮＴＴ",
+      "direction": "上下",
+      "startAddress": "新宿区弁天町",
+      "endAddress": null,
+      "laneRestriction": "１車線／２車線",
+      "workContent": "電話工事",
+      "purpose": "支障移設工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 12,
+        "endYear": 2026,
+        "endMonth": 11
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "telecom",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040700"
+      ]
+    },
+    {
+      "id": "rw-48e2502a7d47",
+      "roadName": "外苑西通り",
+      "operator": "東京都下水道局",
+      "direction": "上",
+      "startAddress": "新宿区大京町",
+      "endAddress": "渋谷区千駄ケ谷１丁目",
+      "laneRestriction": "１車線／４車線",
+      "workContent": "下水道工事",
+      "purpose": "再構築工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 5,
+        "endYear": 2027,
+        "endMonth": 4
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        },
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040130"
+      ]
+    },
+    {
+      "id": "rw-f95465c6dc6e",
+      "roadName": "外苑西通り",
+      "operator": "東京都建設局",
+      "direction": "下",
+      "startAddress": "新宿区大京町",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "道路工事",
+      "purpose": null,
+      "period": {
+        "startYear": 2026,
+        "startMonth": 6,
+        "endYear": 2026,
+        "endMonth": 7
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "road",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040130"
+      ]
+    },
+    {
+      "id": "rw-7617adac9c31",
+      "roadName": "大久保通り",
+      "operator": "東京都下水道局",
+      "direction": "上下",
+      "startAddress": "新宿区岩戸町",
+      "endAddress": "新宿区箪笥町",
+      "laneRestriction": "１車線／２車線",
+      "workContent": "下水道工事",
+      "purpose": "耐震化工事",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 10,
+        "endYear": 2026,
+        "endMonth": 7
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040500",
+        "131040520"
+      ]
+    },
+    {
+      "id": "rw-a8c592ae5fb1",
+      "roadName": "大久保通り",
+      "operator": "東京都下水道局",
+      "direction": "上下",
+      "startAddress": "新宿区戸山１丁目",
+      "endAddress": "新宿区新宿７丁目",
+      "laneRestriction": "１車線／４車線",
+      "workContent": "下水道工事",
+      "purpose": "耐震化工事",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 10,
+        "endYear": 2026,
+        "endMonth": 7
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104081001",
+        "13104017007"
+      ]
+    },
+    {
+      "id": "rw-4af3788357a3",
+      "roadName": "大久保通り",
+      "operator": "東京都交通局",
+      "direction": "上",
+      "startAddress": "新宿区箪笥町",
+      "endAddress": null,
+      "laneRestriction": "１車線／２車線",
+      "workContent": "地下鉄工事",
+      "purpose": "電気設備更新工事",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 6,
+        "endYear": 2027,
+        "endMonth": 5
+      },
+      "workTimes": [
+        {
+          "start": "23:00",
+          "end": "5:00"
+        }
+      ],
+      "category": "rail",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040520"
+      ]
+    },
+    {
+      "id": "rw-ee7445f194dd",
+      "roadName": "大久保通り",
+      "operator": "東京都建設局",
+      "direction": "上中下",
+      "startAddress": "新宿区北新宿３丁目",
+      "endAddress": "中野区中中央１丁目",
+      "laneRestriction": "１車線／２車線",
+      "workContent": "道路工事",
+      "purpose": "橋梁補修工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 6,
+        "endYear": 2028,
+        "endMonth": 2
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "road",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104093003"
+      ]
+    },
+    {
+      "id": "rw-c4a642857f22",
+      "roadName": "大久保通り",
+      "operator": "東京都水道局",
+      "direction": "上中下",
+      "startAddress": "新宿区若松町",
+      "endAddress": "新宿区戸山１丁目",
+      "laneRestriction": "１車線／２車線",
+      "workContent": "水道工事",
+      "purpose": "取替工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 1,
+        "endYear": 2027,
+        "endMonth": 3
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "water",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040790",
+        "13104081001"
+      ]
+    },
+    {
+      "id": "rw-5e3a60915405",
+      "roadName": "大久保通り",
+      "operator": "東京電力",
+      "direction": "上",
+      "startAddress": "新宿区大久保２丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／２車線",
+      "workContent": "電気工事",
+      "purpose": "ケーブル工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 2,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        },
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104084002"
+      ]
+    },
+    {
+      "id": "rw-983c331872fa",
+      "roadName": "大久保通り",
+      "operator": "ＪＲ東日本",
+      "direction": "上",
+      "startAddress": "新宿区百人町２丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／２車線",
+      "workContent": "鉄道工事",
+      "purpose": "補強",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 4,
+        "endYear": 2027,
+        "endMonth": 2
+      },
+      "workTimes": [
+        {
+          "start": "22:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "rail",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104083002"
+      ]
+    },
+    {
+      "id": "rw-b4cafafc7171",
+      "roadName": "大久保通り",
+      "operator": "ＪＲ東日本",
+      "direction": "上下",
+      "startAddress": "新宿区百人町１丁目",
+      "endAddress": "新宿区百人町２丁目",
+      "laneRestriction": "１車線／２車線",
+      "workContent": "鉄道工事",
+      "purpose": "改良",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 4,
+        "endYear": 2027,
+        "endMonth": 2
+      },
+      "workTimes": [
+        {
+          "start": "22:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "rail",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104083001",
+        "13104083002"
+      ]
+    },
+    {
+      "id": "rw-5cd95f765df7",
+      "roadName": "山手通り",
+      "operator": "東京都交通局",
+      "direction": "外",
+      "startAddress": "新宿区上落合２丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "地下鉄工事",
+      "purpose": "電気設備更新工事",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 6,
+        "endYear": 2027,
+        "endMonth": 5
+      },
+      "workTimes": [
+        {
+          "start": "23:00",
+          "end": "5:00"
+        }
+      ],
+      "category": "rail",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104090002"
+      ]
+    },
+    {
+      "id": "rw-7025c8a8d8de",
+      "roadName": "方南通り・外苑線",
+      "operator": "三井不動産",
+      "direction": "上下",
+      "startAddress": "新宿区霞ヶ丘町",
+      "endAddress": null,
+      "laneRestriction": "２車線／３車線",
+      "workContent": "仮切回し下水管\n復元工事",
+      "purpose": "神宮外苑地区市街地再開発事業関連",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 6,
+        "endYear": 2026,
+        "endMonth": 7
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040140"
+      ]
+    },
+    {
+      "id": "rw-acdd9862f17e",
+      "roadName": "方南通り・外苑線",
+      "operator": "三井不動産",
+      "direction": "下",
+      "startAddress": "新宿区霞ヶ丘町",
+      "endAddress": null,
+      "laneRestriction": "２車線／３車線",
+      "workContent": "交差点・道路改良",
+      "purpose": "神宮外苑地区市街地再開発事業関連",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 2,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "road",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040140"
+      ]
+    },
+    {
+      "id": "rw-a7c35007a095",
+      "roadName": "方南通り・外苑線",
+      "operator": "東京都下水道局",
+      "direction": "上",
+      "startAddress": "新宿区霞ヶ丘町",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "下水道工事",
+      "purpose": "再構築工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 5,
+        "endYear": 2027,
+        "endMonth": 4
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040140"
+      ]
+    },
+    {
+      "id": "rw-e602c08ed1c1",
+      "roadName": "方南通り・外苑線",
+      "operator": "東京都下水道局",
+      "direction": "上",
+      "startAddress": "新宿区大京町",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "下水道工事",
+      "purpose": "再構築工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 5,
+        "endYear": 2027,
+        "endMonth": 4
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040130"
+      ]
+    },
+    {
+      "id": "rw-30d0bf7ded7d",
+      "roadName": "方南通り・外苑線",
+      "operator": "東京都交通局",
+      "direction": "上",
+      "startAddress": "新宿区西新宿５丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／２車線",
+      "workContent": "地下鉄工事",
+      "purpose": "電気設備更新工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 6,
+        "endYear": 2026,
+        "endMonth": 6
+      },
+      "workTimes": [
+        {
+          "start": "23:00",
+          "end": "5:00"
+        }
+      ],
+      "category": "rail",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104094005"
+      ]
+    },
+    {
+      "id": "rw-a2bd36325184",
+      "roadName": "方南通り・外苑線",
+      "operator": "東京電力",
+      "direction": "上中下",
+      "startAddress": "新宿区霞ヶ丘町",
+      "endAddress": null,
+      "laneRestriction": "２車線／３車線",
+      "workContent": "電気工事",
+      "purpose": "支障移設工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 5,
+        "endYear": 2026,
+        "endMonth": 11
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        },
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040140"
+      ]
+    },
+    {
+      "id": "rw-0a80c479b73e",
+      "roadName": "方南通り・外苑線",
+      "operator": "首都高管理",
+      "direction": "上",
+      "startAddress": "新宿区霞ヶ丘町丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "高速道路工事",
+      "purpose": "ETC専用化工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 5,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "expressway",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": []
+    },
+    {
+      "id": "rw-9433da6537c7",
+      "roadName": "方南通り・外苑線",
+      "operator": "ＮＴＴ",
+      "direction": "下",
+      "startAddress": "新宿区霞ヶ丘２丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／３車線",
+      "workContent": "電話工事",
+      "purpose": "単独工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 5,
+        "endYear": 2026,
+        "endMonth": 8
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "telecom",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": []
+    },
+    {
+      "id": "rw-780522f54438",
+      "roadName": "早稲田通り",
+      "operator": "東京ガス",
+      "direction": "下",
+      "startAddress": "新宿区榎町",
+      "endAddress": null,
+      "laneRestriction": "１車線／２車線",
+      "workContent": "ガス工事",
+      "purpose": "支障移設工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 10,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "gas",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040620"
+      ]
+    },
+    {
+      "id": "rw-328e22b2cfdf",
+      "roadName": "早稲田通り",
+      "operator": "東京都下水道局",
+      "direction": "上下",
+      "startAddress": "新宿区西早稲田２丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "下水道工事",
+      "purpose": "再構築工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 7,
+        "endYear": 2027,
+        "endMonth": 10
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104086002"
+      ]
+    },
+    {
+      "id": "rw-7083abc52831",
+      "roadName": "早稲田通り",
+      "operator": "東京都下水道局",
+      "direction": "上下",
+      "startAddress": "新宿区神楽坂６丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／２車線",
+      "workContent": "下水道工事",
+      "purpose": "耐震化工事",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 10,
+        "endYear": 2026,
+        "endMonth": 7
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104030006"
+      ]
+    },
+    {
+      "id": "rw-d2a877ea15e3",
+      "roadName": "早稲田通り",
+      "operator": "東京都下水道局",
+      "direction": "上下",
+      "startAddress": "新宿区西早稲田３丁目",
+      "endAddress": "新宿区西早稲田２丁目",
+      "laneRestriction": "１車線／４車線",
+      "workContent": "下水道工事",
+      "purpose": "耐震化工事",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 10,
+        "endYear": 2026,
+        "endMonth": 7
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104086003",
+        "13104086002"
+      ]
+    },
+    {
+      "id": "rw-d2ff6d7f1c0f",
+      "roadName": "早稲田通り",
+      "operator": "東京都下水道局",
+      "direction": "上下",
+      "startAddress": "新宿区東榎町",
+      "endAddress": "新宿区榎町",
+      "laneRestriction": "１車線／４車線",
+      "workContent": "下水道工事",
+      "purpose": "再構築工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 8,
+        "endYear": 2028,
+        "endMonth": 1
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040630",
+        "131040620"
+      ]
+    },
+    {
+      "id": "rw-adb63a6b4478",
+      "roadName": "早稲田通り",
+      "operator": "東京都建設局",
+      "direction": "上下",
+      "startAddress": "新宿区高田馬場１丁目",
+      "endAddress": "新宿区高田馬場３丁目",
+      "laneRestriction": "１車線／２車線",
+      "workContent": "道路工事",
+      "purpose": "路面補修工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 5,
+        "endYear": 2026,
+        "endMonth": 12
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        },
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "road",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104087001",
+        "13104087003"
+      ]
+    },
+    {
+      "id": "rw-21726b7cfb36",
+      "roadName": "早稲田通り",
+      "operator": "東京都水道局",
+      "direction": "下",
+      "startAddress": "新宿区高田馬場４丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／２車線",
+      "workContent": "水道工事",
+      "purpose": "取替工事",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 8,
+        "endYear": 2027,
+        "endMonth": 2
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "5:00"
+        }
+      ],
+      "category": "water",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104087004"
+      ]
+    },
+    {
+      "id": "rw-a2a5dc44a1b0",
+      "roadName": "早稲田通り",
+      "operator": "東京都水道局",
+      "direction": "上中下",
+      "startAddress": "新宿区榎町",
+      "endAddress": null,
+      "laneRestriction": "２車線／４車線",
+      "workContent": "水道工事",
+      "purpose": "撤去工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 4,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "water",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040620"
+      ]
+    },
+    {
+      "id": "rw-1f4bb8d2fd4e",
+      "roadName": "早稲田通り",
+      "operator": "東京電力",
+      "direction": "下",
+      "startAddress": "新宿区西早稲田２丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "電気工事",
+      "purpose": "埋設物調査工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 4,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104086002"
+      ]
+    },
+    {
+      "id": "rw-30c6822e0747",
+      "roadName": "早稲田通り",
+      "operator": "ＮＴＴ",
+      "direction": "下",
+      "startAddress": "新宿区神楽坂６丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／２車線",
+      "workContent": "電話工事",
+      "purpose": "単独工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 7,
+        "endYear": 2027,
+        "endMonth": 2
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "telecom",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104030006"
+      ]
+    },
+    {
+      "id": "rw-b66182d0af53",
+      "roadName": "明治通り",
+      "operator": "KDDI",
+      "direction": "外",
+      "startAddress": "新宿区大久保２丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "電話工事",
+      "purpose": "管路撤去",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 6,
+        "endYear": 2026,
+        "endMonth": 12
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "telecom",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104084002"
+      ]
+    },
+    {
+      "id": "rw-3a483206159b",
+      "roadName": "明治通り",
+      "operator": "東京都下水道局",
+      "direction": "内外",
+      "startAddress": "新宿区新宿５丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "下水道工事",
+      "purpose": "再構築工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 2,
+        "endYear": 2028,
+        "endMonth": 2
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104017005"
+      ]
+    },
+    {
+      "id": "rw-67d8fa184283",
+      "roadName": "明治通り",
+      "operator": "東京都下水道局",
+      "direction": "内",
+      "startAddress": "新宿区新宿５丁目",
+      "endAddress": "新宿区新宿６丁目",
+      "laneRestriction": "１車線／４車線",
+      "workContent": "下水道工事",
+      "purpose": "再構築工事",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 4,
+        "endYear": 2027,
+        "endMonth": 4
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104017005",
+        "13104017006"
+      ]
+    },
+    {
+      "id": "rw-aab79b2ac4cc",
+      "roadName": "明治通り",
+      "operator": "東京都下水道局",
+      "direction": "内外",
+      "startAddress": "新宿区西早稲田３丁目",
+      "endAddress": "新宿区高田馬場２丁目",
+      "laneRestriction": "１車線／４車線",
+      "workContent": "下水道工事",
+      "purpose": "耐震化工事",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 10,
+        "endYear": 2026,
+        "endMonth": 7
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104086003",
+        "13104087002"
+      ]
+    },
+    {
+      "id": "rw-d845ad16f63c",
+      "roadName": "明治通り",
+      "operator": "東京都下水道局",
+      "direction": "内",
+      "startAddress": "新宿区大久保３丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "下水道工事",
+      "purpose": "再構築工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 2,
+        "endYear": 2026,
+        "endMonth": 6
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        },
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104084003"
+      ]
+    },
+    {
+      "id": "rw-2778c0b0dfec",
+      "roadName": "明治通り",
+      "operator": "東京都建設局",
+      "direction": "内外",
+      "startAddress": "新宿区大久保２丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "道路工事",
+      "purpose": "街路築造工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 4,
+        "endYear": 2027,
+        "endMonth": 3
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        },
+        {
+          "start": "20:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "road",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104084002"
+      ]
+    },
+    {
+      "id": "rw-66efc18eefc6",
+      "roadName": "明治通り",
+      "operator": "東京都建設局",
+      "direction": "内中外",
+      "startAddress": "新宿区大久保３丁目",
+      "endAddress": "新宿区戸山３丁目",
+      "laneRestriction": "１車線／４車線",
+      "workContent": "道路工事",
+      "purpose": "街路築造工事",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 11,
+        "endYear": 2026,
+        "endMonth": 12
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        },
+        {
+          "start": "20:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "road",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104084003",
+        "13104081003"
+      ]
+    },
+    {
+      "id": "rw-4c6e57802cf4",
+      "roadName": "明治通り",
+      "operator": "東京電力",
+      "direction": "内外",
+      "startAddress": "新宿区大久保２丁目",
+      "endAddress": null,
+      "laneRestriction": "２車線／４車線",
+      "workContent": "電気工事",
+      "purpose": "供給工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 4,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104084002"
+      ]
+    },
+    {
+      "id": "rw-6a63c179ec12",
+      "roadName": "明治通り",
+      "operator": "東京電力",
+      "direction": "外",
+      "startAddress": "新宿区大久保２丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "電気工事",
+      "purpose": "支障移設工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 5,
+        "endYear": 2026,
+        "endMonth": 12
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        },
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104084002"
+      ]
+    },
+    {
+      "id": "rw-7e43a396c432",
+      "roadName": "明治通り",
+      "operator": "ＮＴＴ",
+      "direction": "内外",
+      "startAddress": "新宿区大久保２丁目",
+      "endAddress": "新宿区戸山３丁目",
+      "laneRestriction": "１車線／４車線",
+      "workContent": "電話工事",
+      "purpose": "支障移設工事",
+      "period": {
+        "startYear": 2021,
+        "startMonth": 2,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "telecom",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104084002",
+        "13104081003"
+      ]
+    },
+    {
+      "id": "rw-933e9e2ee531",
+      "roadName": "目白通り",
+      "operator": "東京都建設局",
+      "direction": "上",
+      "startAddress": "新宿区新小川町",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "河川工事",
+      "purpose": "河川改修工事",
+      "period": {
+        "startYear": 2023,
+        "startMonth": 1,
+        "endYear": 2028,
+        "endMonth": 3
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        },
+        {
+          "start": "9:00",
+          "end": "17:00"
+        }
+      ],
+      "category": "other",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040550"
+      ]
+    },
+    {
+      "id": "rw-df8d9a6c1c4f",
+      "roadName": "目白通り",
+      "operator": "東京都建設局",
+      "direction": "上下",
+      "startAddress": "千代田区飯田橋３丁目",
+      "endAddress": "新宿区下宮比町",
+      "laneRestriction": "１車線／２車線",
+      "workContent": "道路工事",
+      "purpose": "橋梁補修工事（塗装）",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 9,
+        "endYear": 2026,
+        "endMonth": 10
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        },
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "road",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040470"
+      ]
+    },
+    {
+      "id": "rw-4ffc694d04bf",
+      "roadName": "目白通り",
+      "operator": "東京都水道局",
+      "direction": "上",
+      "startAddress": "新宿区下落合３丁目",
+      "endAddress": "新宿区下落合４丁目",
+      "laneRestriction": "１車線／３車線",
+      "workContent": "水道工事",
+      "purpose": "取替工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 4,
+        "endYear": 2028,
+        "endMonth": 2
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "water",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104088003",
+        "13104088004"
+      ]
+    },
+    {
+      "id": "rw-8f3f88e6e468",
+      "roadName": "目白通り",
+      "operator": "ＮＴＴ",
+      "direction": "上中下",
+      "startAddress": "豊島区南長崎４丁目",
+      "endAddress": "新宿区中落合４丁目",
+      "laneRestriction": "１車線／５車線",
+      "workContent": "電話工事",
+      "purpose": "電線共同溝関連",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 6,
+        "endYear": 2026,
+        "endMonth": 12
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "telecom",
+      "relatedWards": [
+        "新宿区",
+        "豊島区"
+      ],
+      "relatedAreaCodes": [
+        "13116015004",
+        "13104089004"
+      ]
+    },
+    {
+      "id": "rw-c08b2b2ecd39",
+      "roadName": "青梅街道",
+      "operator": "東京都下水道局",
+      "direction": "上下",
+      "startAddress": "新宿区西新宿１丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／６車線",
+      "workContent": "下水道工事",
+      "purpose": "耐震化工事",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 11,
+        "endYear": 2026,
+        "endMonth": 8
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104094001"
+      ]
+    },
+    {
+      "id": "rw-a9194836e553",
+      "roadName": "青梅街道",
+      "operator": "東京都建設局",
+      "direction": "上下",
+      "startAddress": "新宿区西新宿１丁目",
+      "endAddress": "新宿区西新宿８丁目",
+      "laneRestriction": "１車線／４車線",
+      "workContent": "道路工事",
+      "purpose": "街路築造工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 5,
+        "endYear": 2027,
+        "endMonth": 2
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        },
+        {
+          "start": "20:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "road",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104094001",
+        "13104094008"
+      ]
+    },
+    {
+      "id": "rw-e69d136ed286",
+      "roadName": "青梅街道",
+      "operator": "東京都建設局",
+      "direction": "上下",
+      "startAddress": "新宿区西新宿１丁目",
+      "endAddress": "新宿区西新宿７丁目",
+      "laneRestriction": "１車線／４車線",
+      "workContent": "道路工事",
+      "purpose": "歩道橋補修工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 2,
+        "endYear": 2027,
+        "endMonth": 3
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        },
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "road",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104094001",
+        "13104094007"
+      ]
+    },
+    {
+      "id": "rw-afaf53b70d80",
+      "roadName": "青梅街道",
+      "operator": "東京電力",
+      "direction": "上下",
+      "startAddress": "新宿区西新宿７丁目",
+      "endAddress": "新宿区西新宿５丁目",
+      "laneRestriction": "２車線／６車線",
+      "workContent": "電気工事",
+      "purpose": "撤去工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 1,
+        "endYear": 2026,
+        "endMonth": 7
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        },
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104094007",
+        "13104094005"
+      ]
+    },
+    {
+      "id": "rw-f8689d24339e",
+      "roadName": "青梅街道",
+      "operator": "東京電力",
+      "direction": "上",
+      "startAddress": "新宿区西新宿７丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／６車線",
+      "workContent": "電気工事",
+      "purpose": "支障復元工事",
+      "period": {
+        "startYear": 2023,
+        "startMonth": 8,
+        "endYear": 2027,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        },
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104094007"
+      ]
+    },
+    {
+      "id": "rw-8bf0e3e7061b",
+      "roadName": "青梅街道",
+      "operator": "西武鉄道",
+      "direction": "上",
+      "startAddress": "新宿区西新宿７丁目",
+      "endAddress": "新宿区西新宿７丁目",
+      "laneRestriction": "１車線／５車線",
+      "workContent": "試掘調査",
+      "purpose": "新宿通り埋蔵文化財調査",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 5,
+        "endYear": 2027,
+        "endMonth": 2
+      },
+      "workTimes": [
+        {
+          "start": "22:00",
+          "end": "5:00"
+        }
+      ],
+      "category": "other",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104094007"
+      ]
+    },
+    {
+      "id": "rw-556bc6cbddbc",
+      "roadName": "靖国通り",
+      "operator": "東京都下水道局",
+      "direction": "上",
+      "startAddress": "新宿区市谷八幡町",
+      "endAddress": null,
+      "laneRestriction": "１車線／６車線",
+      "workContent": "下水道工事",
+      "purpose": "耐震化工事",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 10,
+        "endYear": 2026,
+        "endMonth": 7
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040290"
+      ]
+    },
+    {
+      "id": "rw-6a55f9179ada",
+      "roadName": "靖国通り",
+      "operator": "東京都下水道局",
+      "direction": "上",
+      "startAddress": "新宿区新宿５丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／６車線",
+      "workContent": "下水道工事",
+      "purpose": "再構築工事",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 4,
+        "endYear": 2027,
+        "endMonth": 4
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104017005"
+      ]
+    },
+    {
+      "id": "rw-6c84f4adbd17",
+      "roadName": "靖国通り",
+      "operator": "東京都下水道局",
+      "direction": "下",
+      "startAddress": "新宿区新宿３丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／６車線",
+      "workContent": "下水道工事",
+      "purpose": "再構築工事",
+      "period": {
+        "startYear": 2022,
+        "startMonth": 4,
+        "endYear": 2027,
+        "endMonth": 4
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104017003"
+      ]
+    },
+    {
+      "id": "rw-b59f70737116",
+      "roadName": "靖国通り",
+      "operator": "東京都下水道局",
+      "direction": "上下",
+      "startAddress": "新宿区富久町",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "下水道工事",
+      "purpose": "再構築工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 5,
+        "endYear": 2027,
+        "endMonth": 10
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040820"
+      ]
+    },
+    {
+      "id": "rw-c180f490c5b4",
+      "roadName": "靖国通り",
+      "operator": "東京都下水道局",
+      "direction": "上中",
+      "startAddress": "新宿区新宿５丁目",
+      "endAddress": "新宿区歌舞伎町１丁目",
+      "laneRestriction": "１車線／６車線",
+      "workContent": "下水道工事",
+      "purpose": "再構築工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 2,
+        "endYear": 2028,
+        "endMonth": 2
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104017005",
+        "13104018001"
+      ]
+    },
+    {
+      "id": "rw-f05ba2c43757",
+      "roadName": "靖国通り",
+      "operator": "東京都下水道局",
+      "direction": "上",
+      "startAddress": "新宿区片町",
+      "endAddress": "新宿区住吉町",
+      "laneRestriction": "１車線／６車線",
+      "workContent": "下水道工事",
+      "purpose": "再構築工事",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 12,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040160",
+        "131040760"
+      ]
+    },
+    {
+      "id": "rw-f96454b8c8f7",
+      "roadName": "靖国通り",
+      "operator": "東京都下水道局",
+      "direction": "下",
+      "startAddress": "新宿区四谷本塩町",
+      "endAddress": "新宿区四谷坂町",
+      "laneRestriction": "１車線／６車線",
+      "workContent": "下水道工事",
+      "purpose": "再構築工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 8,
+        "endYear": 2027,
+        "endMonth": 7
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "sewer",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040020",
+        "131040040"
+      ]
+    },
+    {
+      "id": "rw-4fc1da315ab2",
+      "roadName": "靖国通り",
+      "operator": "東京電力",
+      "direction": "上",
+      "startAddress": "新宿区市谷八幡町",
+      "endAddress": null,
+      "laneRestriction": "１車線／６車線",
+      "workContent": "電気工事",
+      "purpose": "供給工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 6,
+        "endYear": 2027,
+        "endMonth": 1
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040290"
+      ]
+    },
+    {
+      "id": "rw-61c19759b6a5",
+      "roadName": "靖国通り",
+      "operator": "西武鉄道",
+      "direction": "上",
+      "startAddress": "新宿区新宿３丁目",
+      "endAddress": "新宿区新宿３丁目",
+      "laneRestriction": "１車線／５車線",
+      "workContent": "試掘調査",
+      "purpose": "新宿通り埋蔵文化財調査",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 5,
+        "endYear": 2027,
+        "endMonth": 2
+      },
+      "workTimes": [
+        {
+          "start": "22:00",
+          "end": "5:00"
+        }
+      ],
+      "category": "other",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "13104017003"
+      ]
+    },
+    {
+      "id": "rw-28fdf804fd48",
+      "roadName": "靖国通り",
+      "operator": "ＪＲ東日本",
+      "direction": "上下",
+      "startAddress": "千代田区　九段南４丁目",
+      "endAddress": "新宿区市谷本村町",
+      "laneRestriction": "２車線／４車線",
+      "workContent": "橋梁工事",
+      "purpose": "調査",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 7,
+        "endYear": 2026,
+        "endMonth": 12
+      },
+      "workTimes": [
+        {
+          "start": "22:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "road",
+      "relatedWards": [
+        "新宿区"
+      ],
+      "relatedAreaCodes": [
+        "131040200"
+      ]
+    },
+    {
+      "id": "rw-080ffb7b71e8",
+      "roadName": "山手通り",
+      "operator": "東京都水道局",
+      "direction": "内",
+      "startAddress": "豊島区西池袋５丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／７車線",
+      "workContent": "水道工事",
+      "purpose": "取替工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 6,
+        "endYear": 2027,
+        "endMonth": 6
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "water",
+      "relatedWards": [
+        "豊島区"
+      ],
+      "relatedAreaCodes": [
+        "13116009005"
+      ]
+    },
+    {
+      "id": "rw-6ca2efa780a5",
+      "roadName": "山手通り",
+      "operator": "東京都水道局",
+      "direction": "外",
+      "startAddress": "豊島区高松１丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "水道工事",
+      "purpose": "取替工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 1,
+        "endYear": 2026,
+        "endMonth": 10
+      },
+      "workTimes": [
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "water",
+      "relatedWards": [
+        "豊島区"
+      ],
+      "relatedAreaCodes": [
+        "13116019001"
+      ]
+    },
+    {
+      "id": "rw-912d1176bbb3",
+      "roadName": "山手通り",
+      "operator": "東京電力",
+      "direction": "外",
+      "startAddress": "豊島区西池袋４丁目",
+      "endAddress": null,
+      "laneRestriction": "規制なし",
+      "workContent": "電気工事",
+      "purpose": "ケーブル工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 9,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "豊島区"
+      ],
+      "relatedAreaCodes": [
+        "13116009004"
+      ]
+    },
+    {
+      "id": "rw-81fb10982368",
+      "roadName": "山手通り",
+      "operator": "首都高管理",
+      "direction": "内中外",
+      "startAddress": "豊島区高松１丁目",
+      "endAddress": "板橋区板橋２丁目",
+      "laneRestriction": "２車線／６車線",
+      "workContent": "高速道路工事",
+      "purpose": "構造物改良工事",
+      "period": {
+        "startYear": 2024,
+        "startMonth": 4,
+        "endYear": 2027,
+        "endMonth": 1
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "expressway",
+      "relatedWards": [
+        "豊島区"
+      ],
+      "relatedAreaCodes": [
+        "13116019001"
+      ]
+    },
+    {
+      "id": "rw-b70ad06cdbf0",
+      "roadName": "明治通り",
+      "operator": "東京都交通局",
+      "direction": "内",
+      "startAddress": "豊島区目白１丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "路面軌道工事",
+      "purpose": "軌道防護工事",
+      "period": {
+        "startYear": 2021,
+        "startMonth": 4,
+        "endYear": 2028,
+        "endMonth": 3
+      },
+      "workTimes": [
+        {
+          "start": "23:00",
+          "end": "5:00"
+        }
+      ],
+      "category": "rail",
+      "relatedWards": [
+        "豊島区"
+      ],
+      "relatedAreaCodes": [
+        "13116014001"
+      ]
+    },
+    {
+      "id": "rw-bb2c18955f4c",
+      "roadName": "明治通り",
+      "operator": "東京都建設局",
+      "direction": "内中外",
+      "startAddress": "豊島区高田３丁目",
+      "endAddress": "豊島区雑司ヶ谷３丁目",
+      "laneRestriction": "１車線／４車線",
+      "workContent": "道路工事",
+      "purpose": "道路構造物築造",
+      "period": {
+        "startYear": 2020,
+        "startMonth": 12,
+        "endYear": 2028,
+        "endMonth": 3
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "road",
+      "relatedWards": [
+        "豊島区"
+      ],
+      "relatedAreaCodes": [
+        "13116013003",
+        "13116012003"
+      ]
+    },
+    {
+      "id": "rw-e062609da966",
+      "roadName": "明治通り",
+      "operator": "東京都建設局",
+      "direction": "内外",
+      "startAddress": "豊島区目白１丁目",
+      "endAddress": "豊島区目白２丁目",
+      "laneRestriction": "１車線／４車線",
+      "workContent": "橋梁工事",
+      "purpose": "橋梁補修工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 2,
+        "endYear": 2026,
+        "endMonth": 6
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "road",
+      "relatedWards": [
+        "豊島区"
+      ],
+      "relatedAreaCodes": [
+        "13116014001",
+        "13116014002"
+      ]
+    },
+    {
+      "id": "rw-7654ceeea9c7",
+      "roadName": "明治通り",
+      "operator": "東京都水道局",
+      "direction": "内中外",
+      "startAddress": "豊島区南池袋１丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "水道工事",
+      "purpose": "取替工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 11,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "water",
+      "relatedWards": [
+        "豊島区"
+      ],
+      "relatedAreaCodes": [
+        "13116008001"
+      ]
+    },
+    {
+      "id": "rw-26721e3b323b",
+      "roadName": "明治通り",
+      "operator": "東京電力",
+      "direction": "内外",
+      "startAddress": "豊島区南池袋１丁目",
+      "endAddress": "豊島区南池袋３丁目",
+      "laneRestriction": "１車線／４車線",
+      "workContent": "電気工事",
+      "purpose": "支障移設工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 4,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        },
+        {
+          "start": "9:00",
+          "end": "18:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "豊島区"
+      ],
+      "relatedAreaCodes": [
+        "13116008001",
+        "13116008003"
+      ]
+    },
+    {
+      "id": "rw-48620381f9b5",
+      "roadName": "明治通り",
+      "operator": "東京電力",
+      "direction": "外",
+      "startAddress": "豊島区南池袋１丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "電気工事",
+      "purpose": "点検・修理工事",
+      "period": {
+        "startYear": 2023,
+        "startMonth": 8,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "豊島区"
+      ],
+      "relatedAreaCodes": [
+        "13116008001"
+      ]
+    },
+    {
+      "id": "rw-858ab3f59cfe",
+      "roadName": "明治通り",
+      "operator": "東京電力",
+      "direction": "内外",
+      "startAddress": "豊島区南池袋１丁目",
+      "endAddress": "豊島区南池袋３丁目",
+      "laneRestriction": "２車線／４車線",
+      "workContent": "電気工事",
+      "purpose": "支障復元工事",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 7,
+        "endYear": 2026,
+        "endMonth": 9
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "豊島区"
+      ],
+      "relatedAreaCodes": [
+        "13116008001",
+        "13116008003"
+      ]
+    },
+    {
+      "id": "rw-d23b223f4de0",
+      "roadName": "目白通り",
+      "operator": "東京ガス",
+      "direction": "上",
+      "startAddress": "豊島区目白３丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／４車線",
+      "workContent": "ガス工事",
+      "purpose": "経年管対策",
+      "period": {
+        "startYear": 2025,
+        "startMonth": 10,
+        "endYear": 2026,
+        "endMonth": 6
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "gas",
+      "relatedWards": [
+        "豊島区"
+      ],
+      "relatedAreaCodes": [
+        "13116014003"
+      ]
+    },
+    {
+      "id": "rw-96866a7c3af2",
+      "roadName": "目白通り",
+      "operator": "東京都建設局",
+      "direction": "上中下",
+      "startAddress": "豊島区高田２丁目",
+      "endAddress": "豊島区目白２丁目",
+      "laneRestriction": "１車線／４車線",
+      "workContent": "道路工事",
+      "purpose": "道路構造物築造",
+      "period": {
+        "startYear": 2020,
+        "startMonth": 12,
+        "endYear": 2028,
+        "endMonth": 3
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "road",
+      "relatedWards": [
+        "豊島区"
+      ],
+      "relatedAreaCodes": [
+        "13116013002",
+        "13116014002"
+      ]
+    },
+    {
+      "id": "rw-a190d4d467a2",
+      "roadName": "目白通り",
+      "operator": "東京都水道局",
+      "direction": "上",
+      "startAddress": "豊島区目白５丁目",
+      "endAddress": null,
+      "laneRestriction": "１車線／２車線",
+      "workContent": "水道工事",
+      "purpose": "取替工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 2,
+        "endYear": 2026,
+        "endMonth": 11
+      },
+      "workTimes": [
+        {
+          "start": "21:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "water",
+      "relatedWards": [
+        "豊島区"
+      ],
+      "relatedAreaCodes": [
+        "13116014005"
+      ]
+    },
+    {
+      "id": "rw-bf78644b8f36",
+      "roadName": "目白通り",
+      "operator": "東京電力",
+      "direction": "上下",
+      "startAddress": "豊島区高田１丁目",
+      "endAddress": "豊島区雑司が谷２丁目",
+      "laneRestriction": "２車線／４車線",
+      "workContent": "電気工事",
+      "purpose": "地中化工事",
+      "period": {
+        "startYear": 2026,
+        "startMonth": 4,
+        "endYear": 2027,
+        "endMonth": 3
+      },
+      "workTimes": [
+        {
+          "start": "20:00",
+          "end": "6:00"
+        }
+      ],
+      "category": "electric",
+      "relatedWards": [
+        "豊島区"
+      ],
+      "relatedAreaCodes": [
+        "13116013001",
+        "13116012002"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+.wrapper {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.pinnedHeading {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.sourceNote {
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  background: #f7f5ee;
+  border: 1px solid var(--card-border);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.countRow {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.areaFocusNotice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  background: #fdf1e2;
+  border: 1px solid #e07b12;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #a6440c;
+}
+
+.areaFocusClearButton {
+  flex-shrink: 0;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid #e07b12;
+  background: white;
+  color: #a6440c;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filterGroup {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.filterLegend {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 0;
+  margin-bottom: 0.4rem;
+}
+
+.filterPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filterHintNote {
+  margin: 0.4rem 0 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.filterPillLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: white;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.filterPillLabel input {
+  width: 15px;
+  height: 15px;
+}
+
+.filterPillLabel[data-checked="true"] {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+.filterPillLabel[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.filterSelectRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.filterSelect {
+  padding: 0.5rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid var(--card-border);
+  background: white;
+  font-size: 0.85rem;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 640px;
+  overflow-y: auto;
+}
+
+.emptyListItem {
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: white;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.listItem {
+  padding: 0.75rem 0.85rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: white;
+}
+
+.listItemHeader {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 0.6rem;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+}
+
+.listItemTitle {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.listItemBadge {
+  flex-shrink: 0;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: #eee;
+  color: var(--muted);
+}
+
+.listItemMeta {
+  margin: 0.3rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/*
+ * 【2026-08-23追記（41回目改修）】各項目の状態バッジ（工事中／計画中／終了／不明）。listItemBadge
+ * （工事種別）とは別に、data-status属性で色を変えて一目で状態が分かるようにしている。
+ */
+.listItemStatusBadge {
+  flex-shrink: 0;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: #eee;
+  color: var(--muted);
+}
+
+.listItemStatusBadge[data-status="工事中"] {
+  background: #fdf1e2;
+  color: #a6440c;
+}
+
+.listItemStatusBadge[data-status="計画中"] {
+  background: #e4eefb;
+  color: #1f5fa8;
+}
+
+.listItemStatusBadge[data-status="終了"] {
+  background: #ececec;
+  color: #666;
+}
+
+.listItemSourceLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-top: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #1f5fa8;
+  text-decoration: underline;
+}
+
+.listHeading {
+  margin: 0.2rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+/*
+ * 【2026-08-23追記（41回目改修）】工事内容・事業者フィルターを畳み込む開閉式（すみれさんのご依頼
+ * 「工事内容でしぼりこみ　事業者で絞り込みを畳み込む（別画面）」に対応）。
+ */
+.moreFiltersDetails {
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
+  background: #fbfaf5;
+}
+
+.moreFiltersSummary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.15rem 0;
+}
+
+.moreFiltersDetails .filterGroup + .filterGroup {
+  margin-top: 0.7rem;
+}
+
+.moreFiltersDetails[open] .moreFiltersSummary {
+  margin-bottom: 0.5rem;
+}
+
+.listItemDetail {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid #f0ece0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.detailMeta {
+  margin: 0;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+}
+
+.detailMeta dt {
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.detailMeta dd {
+  margin: 0.1rem 0 0;
+}
+
+.moreNote {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--muted);
+}

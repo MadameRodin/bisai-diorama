@@ -1,9 +1,8 @@
 {
   "datasetId": "bunkyo-constructions-reference",
-  "description": "文京区（および文京区にまたがる）道路・下水道工事のうち、公式サイトから確認できたものの一覧。位置（緯度経度）を確認できる公式GISソースを今回のセッションでは取得できなかったため、すべてunmappable（地図表示なし・一覧のみ）として扱う。座標は一切推測していない。",
+  "description": "文京区（および文京区にまたがる）道路・下水道工事のうち、公式サイトから確認できたものの一覧。工事そのものの正確な施工位置（Geometry）を確認できる公式GISソースは今回のセッションでは取得できなかった。2026-08-22（36回目改修）で、住所に含まれる町丁目の代表点（デジタル庁アドレス・ベース・レジストリ由来、`geolonia/japanese-addresses`経由）を`areaPoint`として追加し、地図上には『この町丁目に関係する工事』を示す目安の丸印として表示できるようにした。工事の正確な位置座標は一切推測していない。",
   "retrievedAt": "2026-08-22",
-  "mappable": [],
-  "unmappable": [
+  "mappable": [
     {
       "id": "bunkyo-yushima1-denwa",
       "title": "東京都文京区湯島１丁目 電話工事",
@@ -15,8 +14,15 @@
       "operatorId": "other",
       "operatorLabel": "NTT",
       "locationText": "外堀通り、東京都文京区湯島一丁目",
-      "geometryAccuracy": "unverified",
-      "geometryNote": "位置を確認できる公式GISソースを今回のセッションでは取得できなかったため、地図には表示していません。",
+      "relatedWards": ["文京区"],
+      "geometryAccuracy": "representative",
+      "geometryNote": "地図の丸印は「文京区湯島一丁目」の町丁目代表点です。工事そのものの正確な位置ではありません。",
+      "areaPoint": {
+        "areaName": "文京区湯島一丁目",
+        "latitude": 35.701413,
+        "longitude": 139.764617,
+        "source": "デジタル庁アドレス・ベース・レジストリ（町字代表点）を、geolonia/japanese-addresses経由で参照"
+      },
       "purpose": "単独工事（電話工事）",
       "startDate": "2026-06",
       "endDate": "2026-09",
@@ -35,8 +41,15 @@
       "operatorId": "tokyo_construction",
       "operatorLabel": "東京都建設局",
       "locationText": "外堀通り、東京都文京区湯島一丁目",
-      "geometryAccuracy": "unverified",
-      "geometryNote": "位置を確認できる公式GISソースを今回のセッションでは取得できなかったため、地図には表示していません。",
+      "relatedWards": ["文京区"],
+      "geometryAccuracy": "representative",
+      "geometryNote": "地図の丸印は「文京区湯島一丁目」の町丁目代表点です。工事そのものの正確な位置ではありません。",
+      "areaPoint": {
+        "areaName": "文京区湯島一丁目",
+        "latitude": 35.701413,
+        "longitude": 139.764617,
+        "source": "デジタル庁アドレス・ベース・レジストリ（町字代表点）を、geolonia/japanese-addresses経由で参照"
+      },
       "purpose": "視覚障害者誘導用シート設置工事",
       "startDate": "2025-12",
       "endDate": "2026-10",
@@ -55,8 +68,15 @@
       "operatorId": "tokyo_sewer",
       "operatorLabel": "東京都下水道局（受注者：メタウォーター株式会社）",
       "locationText": "文京区後楽一丁目4番13号（後楽ポンプ所内）、台東区蔵前二丁目1番8号（蔵前水再生センター内）",
-      "geometryAccuracy": "unverified",
-      "geometryNote": "位置を確認できる公式GISソースを今回のセッションでは取得できなかったため、地図には表示していません。",
+      "relatedWards": ["文京区", "台東区"],
+      "geometryAccuracy": "representative",
+      "geometryNote": "地図の丸印は「文京区後楽一丁目」の町丁目代表点です。後楽ポンプ所そのものの正確な位置ではありません。",
+      "areaPoint": {
+        "areaName": "文京区後楽一丁目",
+        "latitude": 35.704569,
+        "longitude": 139.750556,
+        "source": "デジタル庁アドレス・ベース・レジストリ（町字代表点）を、geolonia/japanese-addresses経由で参照"
+      },
       "purpose": "受変電設備の再構築",
       "startDate": null,
       "endDate": null,
@@ -75,8 +95,15 @@
       "operatorId": "tokyo_sewer",
       "operatorLabel": "東京都下水道局（受注者：天間建設株式会社）",
       "locationText": "文京区後楽一丁目、春日一丁目、小石川一丁目、本郷一丁目",
-      "geometryAccuracy": "unverified",
-      "geometryNote": "位置を確認できる公式GISソースを今回のセッションでは取得できなかったため、地図には表示していません。",
+      "relatedWards": ["文京区"],
+      "geometryAccuracy": "representative",
+      "geometryNote": "地図の丸印は、住所の先頭にある「文京区後楽一丁目」の町丁目代表点です。工事は春日一丁目・小石川一丁目・本郷一丁目にも関係しており、この丸印はその一部にすぎません。",
+      "areaPoint": {
+        "areaName": "文京区後楽一丁目",
+        "latitude": 35.704569,
+        "longitude": 139.750556,
+        "source": "デジタル庁アドレス・ベース・レジストリ（町字代表点）を、geolonia/japanese-addresses経由で参照"
+      },
       "purpose": "下水道管の再構築",
       "startDate": null,
       "endDate": null,
@@ -95,8 +122,15 @@
       "operatorId": "tokyo_sewer",
       "operatorLabel": "東京都下水道局（受注者：株式会社茂山工務店）",
       "locationText": "湯島三丁目、四丁目、根津一丁目、池之端一丁目、二丁目",
-      "geometryAccuracy": "unverified",
-      "geometryNote": "位置を確認できる公式GISソースを今回のセッションでは取得できなかったため、地図には表示していません。",
+      "relatedWards": ["文京区", "台東区"],
+      "geometryAccuracy": "representative",
+      "geometryNote": "地図の丸印は「文京区湯島三丁目」の町丁目代表点です。工事は湯島四丁目・根津一丁目・池之端一・二丁目にも関係しており、この丸印はその一部にすぎません。",
+      "areaPoint": {
+        "areaName": "文京区湯島三丁目",
+        "latitude": 35.705786,
+        "longitude": 139.76886,
+        "source": "デジタル庁アドレス・ベース・レジストリ（町字代表点）を、geolonia/japanese-addresses経由で参照"
+      },
       "purpose": "下水道管の再構築",
       "startDate": null,
       "endDate": null,
@@ -115,8 +149,15 @@
       "operatorId": "tokyo_sewer",
       "operatorLabel": "東京都下水道局（受注者：株式会社竹内工務店）",
       "locationText": "台東区上野二丁目、四丁目、池之端一丁目、上野公園、文京区湯島三丁目",
-      "geometryAccuracy": "unverified",
-      "geometryNote": "位置を確認できる公式GISソースを今回のセッションでは取得できなかったため、地図には表示していません。",
+      "relatedWards": ["台東区", "文京区"],
+      "geometryAccuracy": "representative",
+      "geometryNote": "地図の丸印は、住所に含まれる「文京区湯島三丁目」の町丁目代表点です。工事は台東区上野二・四丁目、池之端一丁目、上野公園にも関係しており、この丸印はその一部にすぎません。",
+      "areaPoint": {
+        "areaName": "文京区湯島三丁目",
+        "latitude": 35.705786,
+        "longitude": 139.76886,
+        "source": "デジタル庁アドレス・ベース・レジストリ（町字代表点）を、geolonia/japanese-addresses経由で参照"
+      },
       "purpose": "下水道管の再構築",
       "startDate": null,
       "endDate": null,
@@ -135,8 +176,15 @@
       "operatorId": "tokyo_sewer",
       "operatorLabel": "東京都下水道局（受注者：株式会社松尾工務店東京支店）",
       "locationText": "千駄木二丁目、根津二丁目、向丘二丁目、本駒込一丁目、本郷三丁目",
-      "geometryAccuracy": "unverified",
-      "geometryNote": "位置を確認できる公式GISソースを今回のセッションでは取得できなかったため、地図には表示していません。",
+      "relatedWards": ["文京区"],
+      "geometryAccuracy": "representative",
+      "geometryNote": "地図の丸印は「文京区千駄木二丁目」の町丁目代表点です。工事は根津二丁目・向丘二丁目・本駒込一丁目・本郷三丁目にも関係しており、この丸印はその一部にすぎません。",
+      "areaPoint": {
+        "areaName": "文京区千駄木二丁目",
+        "latitude": 35.722905,
+        "longitude": 139.761869,
+        "source": "デジタル庁アドレス・ベース・レジストリ（町字代表点）を、geolonia/japanese-addresses経由で参照"
+      },
       "purpose": "下水道管の再構築",
       "startDate": null,
       "endDate": null,
@@ -155,8 +203,15 @@
       "operatorId": "tokyo_sewer",
       "operatorLabel": "東京都下水道局（受注者：スミセキ・コンテック株式会社東京支店）",
       "locationText": "豊島区巣鴨四丁目、南大塚一丁目、二丁目、西巣鴨一丁目、三丁目、北大塚三丁目、文京区大塚四丁目、千石三丁目",
-      "geometryAccuracy": "unverified",
-      "geometryNote": "位置を確認できる公式GISソースを今回のセッションでは取得できなかったため、地図には表示していません。",
+      "relatedWards": ["豊島区", "文京区"],
+      "geometryAccuracy": "representative",
+      "geometryNote": "地図の丸印は「文京区大塚四丁目」の町丁目代表点です。工事は豊島区巣鴨四丁目・南大塚一・二丁目・西巣鴨一・三丁目・北大塚三丁目・文京区千石三丁目にも関係しており、この丸印はその一部にすぎません。",
+      "areaPoint": {
+        "areaName": "文京区大塚四丁目",
+        "latitude": 35.723863,
+        "longitude": 139.733827,
+        "source": "デジタル庁アドレス・ベース・レジストリ（町字代表点）を、geolonia/japanese-addresses経由で参照"
+      },
       "purpose": "下水道管の再構築",
       "startDate": null,
       "endDate": null,
@@ -175,8 +230,15 @@
       "operatorId": "tokyo_sewer",
       "operatorLabel": "東京都下水道局（受注者：株式会社ヤマソウ）",
       "locationText": "新宿区早稲田鶴巻町、文京区関口一丁目",
-      "geometryAccuracy": "unverified",
-      "geometryNote": "位置を確認できる公式GISソースを今回のセッションでは取得できなかったため、地図には表示していません。",
+      "relatedWards": ["新宿区", "文京区"],
+      "geometryAccuracy": "representative",
+      "geometryNote": "地図の丸印は「文京区関口一丁目」の町丁目代表点です。工事は新宿区早稲田鶴巻町にも関係しており、この丸印はその一部にすぎません。",
+      "areaPoint": {
+        "areaName": "文京区関口一丁目",
+        "latitude": 35.709703,
+        "longitude": 139.729629,
+        "source": "デジタル庁アドレス・ベース・レジストリ（町字代表点）を、geolonia/japanese-addresses経由で参照"
+      },
       "purpose": "下水道管の再構築（その２工事）",
       "startDate": null,
       "endDate": null,
@@ -184,5 +246,6 @@
       "sourceUrl": "https://www.gesui1.metro.tokyo.lg.jp/living/a5/current/105/",
       "verifiedAt": "2026-08-22"
     }
-  ]
+  ],
+  "unmappable": []
 }

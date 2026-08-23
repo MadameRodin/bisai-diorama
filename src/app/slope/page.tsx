@@ -8,6 +8,7 @@ import PointStrip from "@/components/PointStrip";
 import HeightCompareCard from "@/components/HeightCompareCard";
 import SlopeQuestionCard, { type SlopeQuestionMode } from "@/components/SlopeQuestionCard";
 import SiteFooter from "@/components/SiteFooter";
+import HowToGuide from "@/components/HowToGuide";
 import { useRoutePlayer } from "@/hooks/useRoutePlayer";
 import { useElevationAudio } from "@/hooks/useElevationAudio";
 import { currentBearing, reverseRoute } from "@/lib/routeGeometry";
@@ -125,6 +126,15 @@ import styles from "./page.module.css";
  *   した（画面に収まらない分は横スクロール）。起点・終点のカードだけ枠を太く・橙色にした。
  * - 操作エリアのボタン文言・アイコンを整理した（詳細はRoutePlayerControls.tsxのコメント参照）。
  * - 断面図（ElevationProfile）に軸ラベル「標高(m)」「起点からの距離(m)」を追記した。
+ *
+ * 【2026-08-22追記（35回目改修：全ページ文章の利用者向け書き直し）】
+ * `claudecode_user_facing_copy_and_development_story.md`の指示に沿い、次を変更した。
+ * - 導入文（pageLead）を指示書6.1の文面に差し替えた。
+ * - 主操作（サンプルルート切替・地図）の直前に、指示書6.2の「どう楽しむ？」開閉ガイド
+ *   （`HowToGuide`、35回目改修で新規追加した4ページ共通部品）を追加した。
+ * - 地図と断面図の同期説明（syncNote）を、指示書6.4の短い文面に差し替えた。
+ * - 連続再生の音量トグルの表記を「連続音 オン／オフ」から、指示書6.3が明示的に指定した
+ *   「音を流す／音を止める」に変更した（詳細はRoutePlayerControls.tsxのコメント参照）。
  */
 
 const TODEN_LINE_KEY = "toden-arakawa";
@@ -269,7 +279,7 @@ function RouteExperienceView({
       */}
       <div className={styles.profileColumn}>
         <p className={styles.syncNote}>
-          地図の現在地マーカー（矢印）と、この断面図のオレンジの点は、同じ現在地を指して一緒に動きます。
+          地図の矢印、高低図の点、音は、同じ場所を一緒にたどります。
         </p>
         <ElevationProfile route={route} current={player.current} />
         <RoutePlayerControls
@@ -449,8 +459,24 @@ export default function SlopePage() {
           〔28回目改修で反映したもの〕から変更）。
         */}
         <p className={styles.pageLead}>
-          地上の高低差を、地図・高低図・音で体感します。いつもの道を歩きながら、坂のある生活と、もしものときを考えます。
+          東京には、気づかないほどの小さな坂も、息が切れる坂もあります。
+          <br />
+          地図と高低図をたどりながら、街の高さを音で聴いてみます。
+          <br />
+          いつもの道を歩く前に、坂の変化と、もしものときを考えてみましょう。
         </p>
+
+        <HowToGuide
+          title="どう楽しむ？"
+          steps={[
+            "徒歩・都電・バスを選ぶ",
+            <>
+              <strong>道をたどる</strong>を押す
+            </>,
+            "地図の矢印、高低図の点、音が一緒に動く",
+            "気になる地点で止めて、標高を確かめる",
+          ]}
+        />
 
         <SlopeExperience />
 

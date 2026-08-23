@@ -18,6 +18,11 @@ import styles from "./UndergroundDiversionPanel.module.css";
  * 確認できたことだけを示す）に沿い、今回は地図上に線を描かず、この詳細パネル（事実・確認できた区間の
  * 説明・公式資料へのリンク）として実装した。経路のGeoJSONまたは新堀橋・高戸橋の座標を頂ければ、
  * 次回、地図上の破線表示を追加する。
+ *
+ * 【2026-08-22追記（35回目改修：全ページ文章の利用者向け書き直し）】
+ * `claudecode_user_facing_copy_and_development_story.md`8.3・9.4の指示に沿い、画面本文の注記
+ * （mapNote）から「今回の調査では」「GeoJSON」等の開発者向けの言い回しを削除し、利用者向けの
+ * 短い言い方に差し替えた。
  */
 
 const OFFICIAL_URL = "https://www.kensetsu.metro.tokyo.lg.jp/documents/d/kensetsu/000047320";
@@ -90,9 +95,8 @@ export default function UndergroundDiversionPanel() {
       </div>
 
       <p className={styles.mapNote}>
-        この分水路の正確な経路（地図上の線）は、今回の調査では確認できる公式データを取得できなかった
-        ため、地図には表示していません。位置関係を知るための概略線を追加したい場合は、経路のデータを
-        いただければ対応します。上記の事実は、東京都建設局の公式資料で確認できたものです。
+        この分水路の正確な経路は、地図に示せる資料がまだ確認できていません。位置関係を知るための
+        概略線は、確認でき次第追加します。上記の事実は、東京都建設局の公式資料で確認できたものです。
       </p>
 
       <div className={styles.linkRow}>

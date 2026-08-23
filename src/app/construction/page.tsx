@@ -5,11 +5,17 @@ import type { LngLatBoundsLike } from "maplibre-gl";
 import RouteMap from "@/components/RouteMap";
 import MapPeepholeOverlay from "@/components/MapPeepholeOverlay";
 import ConstructionDetailPanel from "@/components/ConstructionDetailPanel";
-import BunkyoConstructionPanel from "@/components/BunkyoConstructionPanel";
+import RoadworkListPanel from "@/components/RoadworkListPanel";
 import MoshiCard from "@/components/MoshiCard";
-import StatusBadge, { type InfoStatus } from "@/components/StatusBadge";
 import SiteFooter from "@/components/SiteFooter";
-import { stationLayerStructure, findKanjo51ConstructionAreaPolygon } from "@/data";
+import {
+  stationLayerStructure,
+  findKanjo51ConstructionAreaPolygon,
+  chomePolygons,
+  roadworkConstructions,
+  wardBoundaries,
+} from "@/data";
+import type { ChomePolygonFeature } from "@/data/rawTypes";
 import { NEUTRAL_MAP_LAYER_STATE } from "@/components/MapLayerToggle";
 import styles from "./page.module.css";
 
@@ -57,6 +63,61 @@ import styles from "./page.module.css";
  *     一覧・絞り込みとして実装した。詳細は`src/data/bunkyo_constructions.json`のコメントと
  *     本ログ§2026-08-22（34回目）を参照。
  * 既存の環状第5の1号線モード（今回「知りたかった工事」に改称）の構成・データは変更していない。
+ *
+ * 【2026-08-22追記（35回目改修：全ページ文章の利用者向け書き直し）】
+ * `claudecode_user_facing_copy_and_development_story.md`8章の指示に沿い、次を変更した。
+ * - 導入文（pageLead）を指示書8.1の文面に差し替えた（「工事の期間だけでなく、街の何を守る工事
+ *   なのかを確かめます」という、データがリアルタイムでないのに現在進行形で語っていた旧文面をやめた）。
+ * - 絞り込みが機能しない旨の注記から、開発者向けの言葉「受け皿のみ」「分類データが整っていない」を
+ *   削除し、利用者向けの言い方に差し替えた。
+ * - 文京区モードの地図の`mapTitle`（スクリーンリーダー等に読み上げられるアクセシビリティ名）から
+ *   「未取得」という言葉を削除した。
+ * - 「今、確認できている工事情報」の長い説明文を、指示書8.4が指定する短い開閉式ガイド
+ *   「この地図で分かること」に置き換えた（内部の確からしさバッジ〔StatusBadge〕・南池袋二丁目側の
+ *   座標調査経緯など、開発者向けの詳しい説明は本文からは外し、要点のみ残した）。
+ * - 「詳細表示に必要な項目（受け皿・他の工事用）」セクション（確認済み／確認中／未取得を項目ごとに
+ *   並べた開発チェック表そのもの）を主画面から削除した（指示書8.3が名指しで削除対象とした表）。
+ *
+ * 【2026-08-22追記（36回目改修）】文京区モードに、町丁目代表点（`areaPoint`）を使った地図の丸印を
+ * 追加した（`BUNKYO_POINT_FEATURES`）。`focusBounds`も表示モードに応じて計算するよう変更した。
+ * 詳細は`BunkyoConstructionPanel.tsx`のコメント・本ログ§2026-08-22（36回目）参照。
+ *
+ * 【2026-08-22追記（37回目改修）】すみれさんのご要望「区分を文京区・新宿区・豊島区に変える」
+ * 「一覧で選んで地図で確認できるようにする」に対応。区での絞り込みは`BunkyoConstructionPanel`側に
+ * 実装（このファイルでの変更はなし）。「一覧→地図」の連動は、`BunkyoConstructionPanel`の`onSelect`と
+ * `RouteMap`の新しい`focusPointId`prop（地図をその地点へ寄せ、マーカーを強調表示する）を、既存の
+ * `bunkyoFocusId`状態でつなぐ形で実装した（「地図→一覧」の`focusId`と同じ状態を使い回している）。
+ *
+ * 【2026-08-23追記（38回目改修）】すみれさんから、東京都建設局「23区内 都道の路上工事情報」の公式CSV
+ * （ローカルファイルとしてご提供いただいた実データ、全753件）をメインデータとして使うようご指示が
+ * あった。文京区・新宿区・豊島区にまたがる120件を`RoadworkListPanel`（新規）として追加し、文京区モードの
+ * 地図直下・メイン一覧の位置に配置した。このCSVには緯度経度がないため地図には表示せず、一覧のみで
+ * 提供する（実装条件7〜9）。従来の`BunkyoConstructionPanel`（文京区9件、地図の丸印と連動する一覧）は
+ * 「メイン一覧」の位置づけから外し（実装条件11）、`RoadworkListPanel`の下に「地図に丸印がある工事」
+ * として補助的に配置し直した。地図・`BUNKYO_POINT_FEATURES`・`bunkyoFocusId`の仕組み自体は変更していない。
+ * 詳細は`RoadworkListPanel.tsx`のコメント・本ログ§2026-08-23（38回目）参照。
+ *
+ * 【2026-08-23追記（40回目改修）】すみれさんご提供の`tokyo_3wards_chome_polygons.geojson`
+ * （新宿区・豊島区・文京区、合計304町丁目）を、文京区モードの「町丁目選択レイヤー」として追加した。
+ * 個別の代表マーカーではなく、町丁目ポリゴンをクリックして関連工事を絞り込む方式に変更している。
+ * これに伴い、次の変更を行った。
+ * - 旧`BUNKYO_POINT_FEATURES`（`bunkyoConstructions.mappable`の町丁目代表点の丸印）を廃止し、
+ *   `CHO_POLYGON_FEATURES`（304町丁目のポリゴン）に置き換えた。
+ * - 旧`bunkyoFocusId`（丸印↔`BunkyoConstructionPanel`一覧の連動）を廃止し、`mapAreaCode`
+ *   （地図で選んだ町丁目のarea_code）・`listHighlightAreaCodes`（一覧で選んだ工事に関連する
+ *   town area_code、地図側の強調に使う）の2つの状態に置き換えた。
+ * - `BunkyoConstructionPanel`（文京区9件の固定データ、丸印と連動する一覧）は、すみれさんの
+ *   ご判断（「新方式に統合し、丸印は廃止」）により、このページでの使用を終了した
+ *   （コンポーネント自体・`bunkyo_constructions.json`は削除せず、他ページからも参照していないため
+ *   単純に未使用のまま残している）。
+ * - `RoadworkListPanel`は、地図で選んだ町丁目（`focusAreaCode`）による絞り込みと、一覧の工事を
+ *   選んだときに関連する町丁目を地図上で強調する（`onRecordAreaHighlight`）双方向連動に対応した
+ *   （詳細は`RoadworkListPanel.tsx`のコメント参照）。
+ * - focusBoundsのbunkyoモードは、廃止した`BUNKYO_POINT_FEATURES`の代わりに、文京区の町丁目
+ *   ポリゴン（`chomePolygons`のcity==="文京区"のもの）の全頂点から算出するよう変更した。
+ * - すみれさんご指定の必須注記「色の付いた範囲は、公開住所に含まれる町丁目です。工事の正確な
+ *   施工場所・施工範囲を示すものではありません。」と出典（CODH／e-Stat、CC BY 4.0）を、
+ *   地図の直下に常時表示するようにした。
  */
 
 const STATUS_FILTERS = ["工事中", "計画中"];
@@ -130,20 +191,61 @@ const KANJO51_SUMMARY = {
   sourceUrl: "https://www.kensetsu.metro.tokyo.lg.jp/jimusho/yonken/koji1",
 };
 
-const DETAIL_FIELDS: { label: string; status: InfoStatus }[] = [
-  { label: "工事・事業名", status: "checking" },
-  { label: "何のための工事か", status: "checking" },
-  { label: "事業主体", status: "checking" },
-  { label: "現在の状態（施工中／着工予定／計画段階）", status: "not_yet" },
-  { label: "工事または計画の期間", status: "checking" },
-  { label: "街や防災にどのような役割があるか", status: "not_yet" },
-  { label: "出典", status: "confirmed" },
-  { label: "公式サイトへのリンク", status: "not_yet" },
-  { label: "情報確認日", status: "confirmed" },
-];
-
 /** サンプル切替（34回目改修で追加）。初期選択は指示書どおり「文京区で見渡す」 */
 type ConstructionMode = "bunkyo" | "kanjo51";
+
+/**
+ * 町丁目選択レイヤー（choPolygons。2026-08-23、40回目改修で新規追加）。すみれさんご提供の
+ * `tokyo_3wards_chome_polygons.geojson`（`@/data`の`chomePolygons`、304町丁目）から、
+ * `RouteMap`の`choPolygons`prop用データを組み立てる。1町丁目につき1エントリとし、
+ * Polygon/MultiPolygonいずれもすべてのリングを`rings`にまとめる（新宿区山吹町のみMultiPolygon＝
+ * 2つの離れた区域。他は単純なPolygon）。
+ */
+function ringsOfChomeFeature(feature: ChomePolygonFeature): [number, number][][] {
+  return feature.geometry.type === "Polygon" ? feature.geometry.coordinates : feature.geometry.coordinates.flat();
+}
+
+/**
+ * 【2026-08-23追記（41回目改修）】すみれさんのご依頼「工事が含まれる丁目ポリゴンはあらかじめ色を
+ * つけてほしい」に対応するため、各町丁目に実際に関連工事（`relatedAreaCodes`にそのarea_codeを含む
+ * `roadworkConstructions`のレコード）が1件以上あるかどうかを、既存データから機械的に求める
+ * （新しい判定基準・架空の分類を作るのではなく、すでにあるrelatedAreaCodesを数えるだけ）。
+ */
+const AREA_CODES_WITH_CONSTRUCTION = new Set(
+  roadworkConstructions.records.flatMap((r) => r.relatedAreaCodes)
+);
+
+const CHO_POLYGON_FEATURES = chomePolygons.features.map((f) => ({
+  areaCode: f.properties.area_code,
+  name: f.properties.town,
+  city: f.properties.city,
+  hasConstruction: AREA_CODES_WITH_CONSTRUCTION.has(f.properties.area_code),
+  rings: ringsOfChomeFeature(f),
+}));
+
+/** area_code→町丁目のproperties（区名・町丁目名等）の対応表。選択中の町丁目名の表示に使う */
+const CHO_POLYGON_BY_AREA_CODE = new Map(chomePolygons.features.map((f) => [f.properties.area_code, f.properties]));
+
+/**
+ * 区（新宿区・豊島区・文京区）の外枠線（41回目改修で新規追加）。`wardBoundaries`
+ * （304町丁目ポリゴンをturf.dissolve()で区単位に結合したもの、`scripts/generate_ward_boundaries.mjs`
+ * で生成）を、`RouteMap`の`wardOutlines`prop用データに変換する。
+ */
+const WARD_OUTLINE_FEATURES = wardBoundaries.wards.map((w) => ({
+  city: w.city,
+  rings: w.rings,
+}));
+
+/** ページ上部の区フィルター（41回目改修で新規追加）。すみれさんのご依頼
+ * 「文京でさがす　知りたかった工事　→　すべて　新宿区　豊島区　文京区　絞り込み」に対応。 */
+const WARD_FILTER_OPTIONS = ["all", "新宿区", "豊島区", "文京区"] as const;
+type WardFilterValue = (typeof WARD_FILTER_OPTIONS)[number];
+const WARD_FILTER_LABELS: Record<WardFilterValue, string> = {
+  all: "すべて",
+  新宿区: "新宿区",
+  豊島区: "豊島区",
+  文京区: "文京区",
+};
 
 export default function ConstructionPage() {
   const [constructionMode, setConstructionMode] = useState<ConstructionMode>("bunkyo");
@@ -155,6 +257,17 @@ export default function ConstructionPage() {
   // nullに戻すことで、概要カードは選び直すまで残るようにした。
   const [selectedPointId, setSelectedPointId] = useState<string | null>(null);
   const [summaryPointId, setSummaryPointId] = useState<string | null>(null);
+  // 【2026-08-23追記（40回目改修）】文京区モードの地図で選んだ町丁目のarea_code（町丁目選択レイヤー）。
+  // RoadworkListPanelの絞り込み（focusAreaCode）と、地図のオレンジ強調（highlightedAreaCodes）の
+  // 両方の基準になる。旧bunkyoFocusId（丸印↔BunkyoConstructionPanel一覧の連動）を置き換えた。
+  const [mapAreaCode, setMapAreaCode] = useState<string | null>(null);
+  // 一覧側で工事を選んだとき、その工事に関連する町丁目のarea_code（0〜2件）。地図の強調表示に使う。
+  // 空配列のときは、mapAreaCode（地図で選んだ町丁目そのもの）を代わりに強調する。
+  const [listHighlightAreaCodes, setListHighlightAreaCodes] = useState<string[]>([]);
+  // 【2026-08-23追記（41回目改修）】文京区モードの区フィルター（すべて／新宿区／豊島区／文京区）。
+  // 地図の町丁目ポリゴンの表示・非表示（RouteMapのwardFilter）と、RoadworkListPanelの一覧の
+  // 絞り込みの両方に、同じ値をそのまま渡す（別々に管理すると地図と一覧の絞り込みがずれるため）。
+  const [wardFilter, setWardFilter] = useState<WardFilterValue>("all");
   const selectedFeature = CONSTRUCTION_POINT_FEATURES.find((p) => p.id === selectedPointId);
   const summaryFeature = CONSTRUCTION_POINT_FEATURES.find((p) => p.id === summaryPointId);
 
@@ -163,25 +276,82 @@ export default function ConstructionPage() {
     setSummaryPointId(id);
   };
 
+  const handleModeChange = (mode: ConstructionMode) => {
+    setConstructionMode(mode);
+    if (mode !== "bunkyo") {
+      setMapAreaCode(null);
+      setListHighlightAreaCodes([]);
+      setWardFilter("all");
+    }
+  };
+
+  // 区フィルターを変えたとき、選択中の町丁目がその区に含まれなくなる場合は選択を解除する
+  // （地図から消えた町丁目の絞り込みが一覧側にだけ残ってしまうのを避けるため）。
+  const handleWardFilterChange = (value: WardFilterValue) => {
+    setWardFilter(value);
+    if (value !== "all" && mapAreaCode) {
+      const city = CHO_POLYGON_BY_AREA_CODE.get(mapAreaCode)?.city;
+      if (city !== value) {
+        setMapAreaCode(null);
+        setListHighlightAreaCodes([]);
+      }
+    }
+  };
+
+  // 【操作】2「町丁目を押したらオレンジ色で強調する」。地図で新しい町丁目を選んだときは、
+  // 一覧側の強調（listHighlightAreaCodes）が古い選択を引きずらないようリセットする。
+  const handleChoPolygonSelect = (areaCode: string) => {
+    setMapAreaCode(areaCode);
+    setListHighlightAreaCodes([]);
+  };
+
+  const handleClearAreaFocus = () => {
+    setMapAreaCode(null);
+    setListHighlightAreaCodes([]);
+  };
+
+  // 【操作】5・6：一覧の工事を選ぶと、関係するすべての町丁目の面を地図上で強調する。
+  // 一覧側の強調が指定されている間はそれを優先し、なければ地図で選んだ町丁目自身を強調する。
+  const highlightedAreaCodes = listHighlightAreaCodes.length > 0 ? listHighlightAreaCodes : mapAreaCode ? [mapAreaCode] : [];
+  const mapAreaName = mapAreaCode ? (CHO_POLYGON_BY_AREA_CODE.get(mapAreaCode)?.town ?? null) : null;
+  const mapAreaConstructionCount = mapAreaCode
+    ? roadworkConstructions.records.filter((r) => r.relatedAreaCodes.includes(mapAreaCode)).length
+    : 0;
+
   const focusBounds: LngLatBoundsLike = useMemo(() => {
     const lats: number[] = [];
     const lngs: number[] = [];
-    for (const s of stationLayerStructure.stations) {
-      if (s.latitude !== null && s.longitude !== null) {
-        lats.push(s.latitude);
-        lngs.push(s.longitude);
+    if (constructionMode === "bunkyo") {
+      // 旧BUNKYO_POINT_FEATURES（丸印9件）の代わりに、文京区の町丁目ポリゴンの全頂点から算出する
+      // （40回目改修）。新宿区・豊島区の町丁目もchomePolygonsには含まれるが、初期表示は従来どおり
+      // 文京区中心のままにするため、文京区のポリゴンだけを対象にしている。
+      for (const f of chomePolygons.features) {
+        if (f.properties.city !== "文京区") continue;
+        for (const ring of ringsOfChomeFeature(f)) {
+          for (const [lng, lat] of ring) {
+            lats.push(lat);
+            lngs.push(lng);
+          }
+        }
       }
-    }
-    // 環状第5の1号線の代表地点（学習院下交差点側／雑司が谷）も表示範囲に含める
-    for (const p of CONSTRUCTION_POINT_FEATURES) {
-      lats.push(p.latitude);
-      lngs.push(p.longitude);
-    }
-    // 工事中概略範囲のポリゴンの頂点も表示範囲に含める（27回目改修で追加）
-    for (const area of CONSTRUCTION_AREA_FEATURES) {
-      for (const [lng, lat] of area.ring) {
-        lats.push(lat);
-        lngs.push(lng);
+    } else {
+      for (const s of stationLayerStructure.stations) {
+        if (s.latitude !== null && s.longitude !== null) {
+          lats.push(s.latitude);
+          lngs.push(s.longitude);
+        }
+      }
+      // 環状第5の1号線の代表地点（学習院下交差点側／雑司が谷）も表示範囲に含める
+      for (const p of CONSTRUCTION_POINT_FEATURES) {
+        lats.push(p.latitude);
+        lngs.push(p.longitude);
+      }
+      // 工事中概略範囲のポリゴンの頂点も表示範囲に含める（27回目改修で追加）
+      for (const area of CONSTRUCTION_AREA_FEATURES) {
+        for (const [lng, lat] of area.ring) {
+          lats.push(lat);
+          lngs.push(lng);
+        }
       }
     }
     if (lats.length === 0) {
@@ -196,7 +366,7 @@ export default function ConstructionPage() {
       [Math.min(...lngs) - padLng, Math.min(...lats) - padLat],
       [Math.max(...lngs) + padLng, Math.max(...lats) + padLat],
     ];
-  }, []);
+  }, [constructionMode]);
 
   return (
     <div className={styles.page}>
@@ -204,21 +374,25 @@ export default function ConstructionPage() {
         <header className={styles.intro}>
           <h1 className={styles.pageTitle}>工事を覗く</h1>
           <p className={styles.pageLead}>
-            東京で今行われている工事と、これからの計画を地図で覗きます。工事の期間だけでなく、
-            街の何を守る工事なのかを確かめます。
+            いつもの道で見かけた工事は、何のため？
+            <br />
+            道路、下水道、水道、電気、交通。街をつくり、守る工事を、公開情報から覗いてみます。
           </p>
         </header>
 
         {/*
           【2026-08-22追記（34回目改修）】サンプル切替（指示書§4.2）。地上/地下の切替（水を学ぶページ、
           同じ34回目改修）と同じ「選択中＝濃い緑背景＋白文字、未選択＝白背景＋薄い枠」を踏襲。
+          【2026-08-23追記（41回目改修）】すみれさんのご依頼「▼この地図でわかることの枠は画面下方に
+          移動」に対応し、以前ここにあった「この地図で分かること」の開閉式ガイドは、ページ下方
+          （もし、ここでカードの直前）へ移動した。中身の文章は変更していない。
         */}
         <div className={styles.modeToggle} role="group" aria-label="表示するサンプルを切り替える">
           <button
             type="button"
             className={styles.modeButton}
             aria-pressed={constructionMode === "bunkyo"}
-            onClick={() => setConstructionMode("bunkyo")}
+            onClick={() => handleModeChange("bunkyo")}
           >
             文京区で見渡す
           </button>
@@ -226,11 +400,32 @@ export default function ConstructionPage() {
             type="button"
             className={styles.modeButton}
             aria-pressed={constructionMode === "kanjo51"}
-            onClick={() => setConstructionMode("kanjo51")}
+            onClick={() => handleModeChange("kanjo51")}
           >
             知りたかった工事
           </button>
         </div>
+
+        {/*
+          【2026-08-23追記（41回目改修）】区フィルター（すべて／新宿区／豊島区／文京区）。すみれさんの
+          ご依頼「文京でさがす　知りたかった工事　→　すべて　新宿区　豊島区　文京区　絞り込み」に対応。
+          モード切替のすぐ下に置き、地図の町丁目ポリゴンの表示と、下の一覧の絞り込みを同時に切り替える。
+        */}
+        {constructionMode === "bunkyo" && (
+          <div className={styles.wardFilterRow} role="group" aria-label="区で絞り込む">
+            {WARD_FILTER_OPTIONS.map((w) => (
+              <button
+                key={w}
+                type="button"
+                className={styles.wardFilterButton}
+                aria-pressed={wardFilter === w}
+                onClick={() => handleWardFilterChange(w)}
+              >
+                {WARD_FILTER_LABELS[w]}
+              </button>
+            ))}
+          </div>
+        )}
 
         {constructionMode === "kanjo51" && (
           <section className={styles.filterSection} aria-label="絞り込み">
@@ -256,7 +451,7 @@ export default function ConstructionPage() {
               </div>
             </div>
             <p className={styles.sectionLead}>
-              分類のもとになるデータがまだ整っていないため、現時点では絞り込みは機能しません（受け皿のみ）。
+              絞り込みで使う分類は準備中です。今は一覧と地図でそのままご確認ください。
             </p>
           </section>
         )}
@@ -267,7 +462,7 @@ export default function ConstructionPage() {
         >
           <p className={styles.mapCaption}>
             {constructionMode === "bunkyo"
-              ? "文京区の工事情報は下の一覧で確認できます（地図表示は準備中です）。"
+              ? "町丁目を選ぶと、その住所を含む工事へ下の一覧が絞り込まれます。下の一覧で工事を選んでも、関係する町丁目が地図上で強調されます。"
               : "橙色のバッジ・丸いピン・オレンジの範囲を選ぶと、下に工事の概要が開きます。"}
           </p>
           <RouteMap
@@ -277,7 +472,7 @@ export default function ConstructionPage() {
             focusBounds={focusBounds}
             mapTitle={
               constructionMode === "bunkyo"
-                ? "文京区周辺の地図（工事の位置データは未取得のためマーカーなし）"
+                ? "新宿区・豊島区・文京区の町丁目（工事の住所に含まれる区画。工事そのものの場所ではありません）"
                 : "工事情報が確認できている駅と、環状第5の1号線の代表地点・概略範囲"
             }
             highlightLine="all"
@@ -292,10 +487,67 @@ export default function ConstructionPage() {
             onPointFeatureSelect={constructionMode === "kanjo51" ? handleSelectFeature : undefined}
             constructionAreas={constructionMode === "kanjo51" ? CONSTRUCTION_AREA_FEATURES : []}
             onConstructionAreaSelect={constructionMode === "kanjo51" ? handleSelectFeature : undefined}
+            choPolygons={constructionMode === "bunkyo" ? CHO_POLYGON_FEATURES : undefined}
+            onChoPolygonSelect={constructionMode === "bunkyo" ? handleChoPolygonSelect : undefined}
+            highlightedAreaCodes={constructionMode === "bunkyo" ? highlightedAreaCodes : undefined}
+            wardOutlines={constructionMode === "bunkyo" ? WARD_OUTLINE_FEATURES : undefined}
+            wardFilter={constructionMode === "bunkyo" ? wardFilter : undefined}
           />
+          {constructionMode === "bunkyo" && (
+            <>
+              {/*
+                すみれさんご指示の必須注記・出典表示。地図の直下に常時表示する（【重要】欄・
+                「地図直下に以下を表示してください」の指定どおり）。
+              */}
+              <div className={styles.choPolygonDisclosure}>
+                <p className={styles.choPolygonCaption}>
+                  色の付いた範囲は、公開住所に含まれる町丁目です。
+                  工事の正確な施工場所・施工範囲を示すものではありません。
+                </p>
+                <p className={styles.choPolygonSource}>
+                  出典：『国勢調査町丁・字等別境界データセット』（CODH作成）
+                  「令和2年国勢調査町丁・字等別境界データ」（e-Stat）を加工、CC BY 4.0
+                </p>
+              </div>
+              {/* 【操作】3：選択した町丁目名と関連工事件数を表示する */}
+              {mapAreaCode ? (
+                <div className={styles.choPolygonSummary}>
+                  <span>
+                    選んだ町丁目：{mapAreaName}（関連工事{mapAreaConstructionCount}件）
+                  </span>
+                  <button
+                    type="button"
+                    className={styles.choPolygonSummaryClearButton}
+                    onClick={handleClearAreaFocus}
+                  >
+                    選び直す
+                  </button>
+                </div>
+              ) : (
+                <p className={styles.choPolygonSummaryEmpty}>
+                  地図の町丁目を選ぶと、ここに町丁目名と関連する工事の件数が表示されます。
+                </p>
+              )}
+            </>
+          )}
         </section>
 
-        {constructionMode === "bunkyo" && <BunkyoConstructionPanel />}
+        {/*
+          【2026-08-23追記（40回目改修）】町丁目選択レイヤーの追加に伴い、RoadworkListPanel
+          （CSV由来120件のメイン一覧）を地図の町丁目選択と双方向に連動させた
+          （focusAreaCode：地図→一覧の絞り込み、onRecordAreaHighlight：一覧→地図の強調）。
+          旧`BunkyoConstructionPanel`（文京区9件、丸印と連動する一覧）は、すみれさんのご判断
+          （「新方式に統合し、丸印は廃止」）によりこのページでの使用をやめた。
+        */}
+        {constructionMode === "bunkyo" && (
+          <RoadworkListPanel
+            focusAreaCode={mapAreaCode}
+            focusAreaName={mapAreaName}
+            onClearAreaFocus={handleClearAreaFocus}
+            onRecordAreaHighlight={setListHighlightAreaCodes}
+            wardFilter={wardFilter}
+          />
+        )}
 
         {constructionMode === "kanjo51" && (
           <section className={styles.summarySection} aria-label="地図で選んだ工事">
@@ -361,40 +613,37 @@ export default function ConstructionPage() {
         )}
 
         {constructionMode === "kanjo51" && (
-          <section className={styles.experienceSection} aria-label="今、確認できている工事情報">
-            <div className={styles.sampleHeading}>
-              <h2 className={styles.blockHeading}>今、確認できている工事情報</h2>
-              <StatusBadge status="confirmed" />
-            </div>
+          <section className={styles.experienceSection} aria-label="この地図で見えている工事">
+            <h2 className={styles.blockHeading}>この地図で見えている工事</h2>
             <p className={styles.sectionLead}>
-              丸いピンは、環状第5の1号線・雑司が谷周辺サンプルの代表地点（学習院下交差点側／雑司が谷駅）です。
-              選ぶと事業の概要を覗き窓で確認できます。この2点は事業区間全体の正確な起終点を示すものでは
-              なく、工事を覗くための代表地点です。南池袋二丁目側（グリーン大通り付近）は、国土地理院地図・
-              国土数値情報・東京都の事業資料のいずれからも座標を確認できなかったため、地図上にはマーカーを
-              表示せず、覗き窓の中で「座標確認中」として案内しています。オレンジの破線で囲んだ範囲（ラベル
-              「工事中・概略範囲」）は、すみれさんが手動確認した代表点を囲んだ環状第5の1号線の概略範囲です。
-              選ぶと同じ覗き窓が開きます。ハザードマップ・鉄道路線は表示していません。
+              丸いピンは、環状第5の1号線・雑司が谷周辺の代表地点（学習院下交差点側／雑司が谷駅）です。
+              選ぶと事業の概要を覗き窓で確認できます。この2点は事業区間全体の正確な起終点を示すもの
+              ではなく、工事を覗くための代表地点です。南池袋二丁目側（グリーン大通り付近）は、位置を
+              確認できる資料が見つかっていないため、地図上にはマーカーを表示せず、覗き窓の中で
+              「位置を確認中」として案内しています。オレンジの破線で囲んだ範囲（ラベル「工事中・
+              概略範囲」）は、環状第5の1号線のおおよその範囲です。選ぶと同じ覗き窓が開きます。
             </p>
           </section>
         )}
 
-        {constructionMode === "kanjo51" && (
-          <section className={styles.detailSection} aria-label="詳細表示の受け皿（他の工事用）">
-            <h2 className={styles.blockHeading}>詳細表示に必要な項目（受け皿・他の工事用）</h2>
-            <p className={styles.sectionLead}>
-              環状第5の1号線・雑司が谷周辺サンプルは上記の覗き窓で実装済みです。以下は、今後ほかの工事を
-              追加するときに必要になる項目の一覧です。
+        {/*
+          【2026-08-23追記（41回目改修）】すみれさんのご依頼「▼この地図でわかることの枠は画面下方に
+          移動」により、以前はモード切替の直前（ページ上部）にあったこの開閉式ガイドをここへ移した。
+          文章の内容自体は変更していない。
+        */}
+        <details className={styles.aboutDetails}>
+          <summary className={styles.aboutSummary}>この地図で分かること</summary>
+          <div className={styles.aboutBody}>
+            <p>
+              東京都などが公開した資料から、工事の目的、事業者、期間、記載された住所を紹介します。
+              位置が正確に確認できない工事は、町丁目単位または一覧で示します。
             </p>
-            <ul className={styles.featureList}>
-              {DETAIL_FIELDS.map((f) => (
-                <li key={f.label} className={styles.featureItem}>
-                  <span className={styles.featureLabel}>{f.label}</span>
-                  <StatusBadge status={f.status} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+            <p>
+              すべての工事、緊急工事、現在の通行規制を網羅するものではありません。現地の案内と
+              事業者の最新情報を確認してください。
+            </p>
+          </div>
+        </details>
 
         <div className={styles.moshiWrapper}>
           <MoshiCard

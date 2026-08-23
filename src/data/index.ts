@@ -13,20 +13,34 @@ import rawFloodControlFacilitiesJson from "./flood_control_facilities.json";
 import rawStationLayerStructureJson from "./station_layer_structure.json";
 import rawKanjo51ConstructionAreaJson from "./kanjo5_1_approx_construction_area.json";
 import rawBunkyoConstructionsJson from "./bunkyo_constructions.json";
+import rawRoadworkJson from "./road_construction_2026_06_07.json";
+import rawTokyoRiversMvpJson from "./tokyo_rivers_mvp.json";
+import rawWaterFacilitiesMvpJson from "./water_facilities_mvp.json";
+import rawRiverInformationJson from "./river_information.json";
+import rawChomePolygonsJson from "./tokyo_3wards_chome_polygons.json";
+import rawWardBoundariesJson from "./ward_boundaries.json";
+import rawHiddenWaterwaysJson from "./hidden_waterways_3wards_mvp.json";
 
 import type {
   ConstructionAreaPolygonFeature,
   RawBoundaryDataset,
   RawBunkyoConstructionDataset,
+  RawChomePolygonsDataset,
   RawConstructionAreaDataset,
   RawContourDataset,
   RawFloodControlDataset,
+  RawHiddenWaterwaysDataset,
   RawHydrologyDataset,
   RawRailNetworkDataset,
+  RawRiverInformationDataset,
+  RawRiverLinesDataset,
+  RawRoadworkDataset,
   RawStationGroundPointsDataset,
   RawStationLayerDataset,
   RawTodenStopsDataset,
   RawWalkingRoute,
+  RawWardBoundariesDataset,
+  RawWaterFacilitiesDataset,
 } from "./rawTypes";
 
 /**
@@ -181,6 +195,75 @@ export function findKanjo51ConstructionAreaPolygon(): ConstructionAreaPolygonFea
  */
 export const bunkyoConstructions: RawBunkyoConstructionDataset =
   rawBunkyoConstructionsJson as RawBunkyoConstructionDataset;
+
+/**
+ * 東京都建設局「23区内 都道の路上工事情報」CSV（すみれさんご提供のローカルファイル、
+ * 区部2026年6月～2026年7月公開分）のうち、文京区・新宿区・豊島区のいずれかにまたがる工事一覧
+ * （2026-08-23、38回目改修で新規追加）。「工事を覗く」文京区モードのメイン一覧として使う。
+ * 出典：`scripts/transform_roadwork_csv.py`（CSV全753行→この3区に関係する120件を抽出）。
+ * 緯度経度を持たないため、地図表示には使わない（一覧のみ。地図の丸印は`bunkyoConstructions`側）。
+ */
+export const roadworkConstructions: RawRoadworkDataset = rawRoadworkJson as RawRoadworkDataset;
+
+/**
+ * 「水を学ぶ」ページの河川線データ（神田川・妙正寺川、国土数値情報W05由来・2008年時点）
+ * （2026-08-23、39回目改修で新規追加）。すみれさんご提供の`tokyo_rivers_mvp.geojson`を
+ * そのまま保持している。外部API（Overpass等）からは一切取得しない。
+ * 旧`hydrologyWards`由来の河川線・旧仮データ（面影橋付近の単一ピン）は水ページから置き換えた。
+ */
+export const tokyoRiversMvp: RawRiverLinesDataset = rawTokyoRiversMvpJson as RawRiverLinesDataset;
+
+/**
+ * 「水を学ぶ」ページの関連施設データ（2026-08-23、39回目改修で新規追加）。
+ * すみれさんご提供の`water_facilities_mvp.geojson`をそのまま保持している。
+ * `geometry: null`の3施設（高田馬場分水路・江戸川橋分水路・神田川環状七号線地下調節池）は
+ * 地図上に位置を推測して表示してはならない。「守る」セクションの説明カードとしてのみ使う。
+ */
+export const waterFacilitiesMvp: RawWaterFacilitiesDataset =
+  rawWaterFacilitiesMvpJson as RawWaterFacilitiesDataset;
+
+/**
+ * 「水を学ぶ」ページの河川ごとの解説文（流れ／守る／変化）（2026-08-23、39回目改修で新規追加）。
+ * すみれさんご提供の`river_information.json`をそのまま保持している。
+ */
+export const riverInformation: RawRiverInformationDataset =
+  rawRiverInformationJson as RawRiverInformationDataset;
+
+/**
+ * 「工事を覗く」文京区モードの町丁目選択レイヤー（新宿区・豊島区・文京区、合計304町丁目）
+ * （2026-08-23、40回目改修で新規追加）。すみれさんご提供の`tokyo_3wards_chome_polygons.geojson`を
+ * そのまま保持している。出典：『国勢調査町丁・字等別境界データセット』（CODH作成）
+ * 「令和2年国勢調査町丁・字等別境界データ」（e-Stat）を加工、CC BY 4.0。
+ * 各ポリゴンは「公開住所に含まれる町丁目」であり、工事の正確な施工場所・施工範囲ではない
+ * （`not_exact_construction_site: true`）。`representative_lat`/`representative_lng`は
+ * ラベル配置用の代表点であり、工事地点として地図上にマーカー表示してはならない。
+ * この町丁目レイヤーの導入に伴い、旧`bunkyoConstructions`（9件の丸印）は
+ * 「工事を覗く」ページでの使用を廃止した（データ自体はこのファイルに残す）。
+ */
+export const chomePolygons: RawChomePolygonsDataset =
+  rawChomePolygonsJson as unknown as RawChomePolygonsDataset;
+
+/**
+ * 新宿区・豊島区・文京区の外枠線（41回目改修で新規追加）。`chomePolygons`（304町丁目）を区単位で
+ * 結合（`@turf/turf`の`dissolve()`）し、町丁目どうしの内部境界を取り除いたもの
+ * （`scripts/generate_ward_boundaries.mjs`で生成）。「工事を覗く」の地図で、区の外枠を町丁目の
+ * 細い境界線より太く表示するために使う（すみれさんのご依頼「新宿区・豊島区・文京区の外枠を
+ * 太くしてほしい」への対応）。
+ */
+export const wardBoundaries: RawWardBoundariesDataset =
+  rawWardBoundariesJson as unknown as RawWardBoundariesDataset;
+
+/**
+ * 「水を学ぶ」ページの隠れている水の道（暗渠・covered・トンネル区間）レイヤー
+ * （2026-08-23、42回目改修で新規追加）。すみれさんご提供の`hidden_waterways_3wards_mvp.geojson`
+ * （27区間、OpenStreetMap由来・BBBike Tokyo extract経由、confidence: estimated、ODbL 1.0）を
+ * そのまま保持している。常時表示の`tokyoRiversMvp`（河川全体、国土数値情報W05由来）とは別レイヤーで、
+ * 地図近くのチェックボックスがオンのときだけ重ねて表示する（すみれさんのご指示）。
+ * 高田馬場分水路はこのデータセットに含まれない（`metadata.separate_facilities`参照。
+ * `waterFacilitiesMvp`・`riverInformation`側の「守る」セクションで別途扱う）。
+ */
+export const hiddenWaterways: RawHiddenWaterwaysDataset =
+  rawHiddenWaterwaysJson as unknown as RawHiddenWaterwaysDataset;
 
 export function findStationGroundPointById(id: string) {
   return stationGroundPoints.points.find((p) => p.id === id);

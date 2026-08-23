@@ -24,6 +24,31 @@
   font-weight: 700;
 }
 
+/* 「この地図で分かること」開閉パネル（2026-08-22、35回目改修で追加。指示書8.4対応） */
+.aboutDetails {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: #f7f5ee;
+}
+
+.aboutSummary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.2rem 0;
+}
+
+.aboutBody {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
 .sectionLead {
   margin-top: 0.3rem;
   font-size: 0.82rem;
@@ -70,6 +95,38 @@
 }
 
 .modeButton[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+/*
+ * 【2026-08-23追記（41回目改修）】区フィルター（すべて／新宿区／豊島区／文京区）。modeToggle・
+ * modeButtonと似た見た目にしつつ、一段階小さく・控えめにして「モードの下にある副次的な絞り込み」
+ * だと分かるようにしている。
+ */
+.wardFilterRow {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.6rem;
+}
+
+.wardFilterButton {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.85rem;
+  min-height: 38px;
+  border-radius: 999px;
+  border: 1.5px solid var(--card-border);
+  background: white;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.wardFilterButton[aria-pressed="true"] {
   background: var(--accent);
   color: var(--accent-contrast);
   border-color: var(--accent);
@@ -299,4 +356,68 @@
 
 .featureLabel {
   font-size: 0.85rem;
+}
+
+/*
+ * 【2026-08-23追記（40回目改修）】町丁目選択レイヤー（choPolygons）関連。すみれさんご指示の
+ * 【重要】「ポリゴンは工事の施工範囲ではなく、公開住所に含まれる町丁目」を、地図直下に必ず
+ * 見える形で明記するための注記（choPolygonCaption、必須の文言をそのまま表示）と出典表示
+ * （choPolygonSource）。.sampleNoteと同じ「注意書き」の配色（--warn-bg/--warn-border）を流用する。
+ */
+.choPolygonDisclosure {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.choPolygonCaption {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--foreground);
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+}
+
+.choPolygonSource {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+/* 選んだ町丁目名・関連工事件数の表示（【操作】3対応） */
+.choPolygonSummary {
+  margin-top: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  background: #fdf1e2;
+  border: 1px solid #e07b12;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #a6440c;
+}
+
+.choPolygonSummaryEmpty {
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.choPolygonSummaryClearButton {
+  flex-shrink: 0;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid #e07b12;
+  background: white;
+  color: #a6440c;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
 }

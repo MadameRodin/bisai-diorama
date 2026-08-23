@@ -26,6 +26,13 @@ import styles from "./StationOperatorExplorer.module.css";
  * この画面は安全な経路を保証する案内図ではなく、「駅を複数事業者が構成していることを知る」
  * 「自分が使う路線を誰が管理しているか知る」「駅の構造・安全対策を公式情報で確認する」の
  * 3点を目的としている。駅構内の詳細な統合案内図はアプリ側では作らず、公式ページへ誘導する。
+ *
+ * 【2026-08-22追記（35回目改修：全ページ文章の利用者向け書き直し）】
+ * `claudecode_user_facing_copy_and_development_story.md`7.3が指定する表示順
+ * 「1.駅名 2.乗り入れる事業者と路線 3.各社の構内図・周辺地図・安全への取り組み
+ * 4.駅工事・計画がある場合はその公式情報 5.もし、この駅で」に合わせ、これまでタイトル直下（駅名の
+ * 次）にあった工事・整備計画の注記（constructionNotes）を、事業者情報（項目2・3）の後、
+ * 「もし、この駅で」（項目5）の前に移動した。
  */
 
 function TrainFaceIcon({ colors }: { colors: string[] }) {
@@ -95,22 +102,6 @@ function StationOperatorExplorer({ station }: { station: RawStationLayerStation 
     <div className={styles.wrapper}>
       <h4 className={styles.title}>{station.displayName}</h4>
 
-      {/*
-        【2026-08-21追記（24回目改修）】9駅への展開作業で判明した点への対応。station.constructionNotes
-        （levelsベースの階層図側では表示していた、駅周辺の工事・整備計画の注記）は、operatorExplorer
-        使用時は早期リターンでlevelsごと描画されず、これまで表示経路がなかった。飯田橋駅・新宿駅・
-        後楽園駅／春日駅など、既に確認済みの工事情報が埋もれてしまわないよう、ここに表示を追加した。
-      */}
-      {station.constructionNotes && station.constructionNotes.length > 0 && (
-        <div className={styles.constructionNotice}>
-          {station.constructionNotes.map((c, i) => (
-            <p key={i}>
-              ⚠ {c.note}（確認日：{c.confirmedAt}。変更される場合があります）
-            </p>
-          ))}
-        </div>
-      )}
-
       <p className={styles.intro}>{explorer.intro}</p>
 
       <div className={styles.grid} role="radiogroup" aria-label="鉄道事業者を選ぶ">
@@ -165,6 +156,24 @@ function StationOperatorExplorer({ station }: { station: RawStationLayerStation 
       </div>
 
       <p className={styles.disclaimer}>{explorer.disclaimer}</p>
+
+      {/*
+        【2026-08-21追記（24回目改修）】9駅への展開作業で判明した点への対応。station.constructionNotes
+        （levelsベースの階層図側では表示していた、駅周辺の工事・整備計画の注記）は、operatorExplorer
+        使用時は早期リターンでlevelsごと描画されず、これまで表示経路がなかった。飯田橋駅・新宿駅・
+        後楽園駅／春日駅など、既に確認済みの工事情報が埋もれてしまわないよう、ここに表示を追加した。
+        【2026-08-22移動（35回目改修）】指示書7.3の表示順に合わせ、タイトル直下から
+        事業者情報・「もし、この駅で」の間（項目4の位置）へ移動した。
+      */}
+      {station.constructionNotes && station.constructionNotes.length > 0 && (
+        <div className={styles.constructionNotice}>
+          {station.constructionNotes.map((c, i) => (
+            <p key={i}>
+              ⚠ {c.note}（確認日：{c.confirmedAt}。変更される場合があります）
+            </p>
+          ))}
+        </div>
+      )}
 
       {ifHere && selectedScenario && (
         <div className={styles.ifHereSection} aria-label="もし、この駅で">
