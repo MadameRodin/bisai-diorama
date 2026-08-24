@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import type { MouseEvent } from "react";
 import type { LngLatBoundsLike } from "maplibre-gl";
 import RouteMap from "@/components/RouteMap";
 import { NEUTRAL_MAP_LAYER_STATE, type MapLayerState, type HazardLayerState } from "@/components/MapLayerToggle";
@@ -262,6 +263,9 @@ const MOSHI_LINKS = [
 /** 地上/地下の切替状態（34回目改修で追加） */
 type WaterMode = "surface" | "underground";
 
+/** 「もし、この川の水が増えたら」カード（MoshiCardShell）のスクロール先id（44回目改修で新規追加） */
+const WATER_MOSHI_CARD_ID = "water-moshi-card";
+
 export default function WaterPage() {
   const [selectedRiverId, setSelectedRiverId] = useState<string | null>(null);
   const [waterMode, setWaterMode] = useState<WaterMode>("surface");
@@ -313,15 +317,43 @@ export default function WaterPage() {
     ? HIDDEN_WATERWAY_FEATURES.find((f) => f.id === selectedHiddenWaterwayId)
     : null;
 
+  /**
+   * タイトル脇の「もし、この川の」リンクのクリックハンドラ（44回目改修で新規追加、slopeページと
+   * 同じ考え方）。このページの「もし、この川の水が増えたら」カードは、`MoshiCard`コンポーネントでは
+   * なく`MoshiCardShell`を直接組み合わせて作っており、開閉状態（moshiExpanded）はすでにこの
+   * コンポーネント側のReact stateとして持っている。そのため、slope/construction両ページのような
+   * DOM経由のボタンクリックではなく、直接setMoshiExpanded(true)で開ける。
+   */
+  const handleJumpToMoshi = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    setMoshiExpanded(true);
+    // 展開によるカードの高さの変化がレイアウトに反映されるのを待ってからスクロールする
+    // （理由はslope/page.tsxのhandleJumpToMoshiのコメントと同じ）。
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document.getElementById(WATER_MOSHI_CARD_ID)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  };
+
   return (
     <div className={styles.page}>
       <main>
         <header className={styles.intro}>
-          <h1 className={styles.pageTitle}>水を学ぶ</h1>
+          <div className={styles.titleRow}>
+            <h1 className={styles.pageTitle}>水を学ぶ</h1>
+            {/*
+              【2026-08-24追記（44回目改修）】タイトルと同じ高さに、下の「もし、この川の水が増えたら」
+              カードへのショートカットリンクを新設した（すみれさんのご依頼）。
+            */}
+            <a href={`#${WATER_MOSHI_CARD_ID}`} className={styles.moshiJumpLink} onClick={handleJumpToMoshi}>
+              もし、この川があふれたら
+            </a>
+          </div>
           <p className={styles.pageLead}>
             川の水は、どこから来て、どこへ流れる？
             <br />
-            大雨で増えた水を、ためる、分ける、測る。街を水から守る仕組みを地図から覗きます。
+            大雨で増えた水を、ためる、分ける、測る。街を水から守る仕組みを地図から覗いてみます。
           </p>
         </header>
 
@@ -556,7 +588,7 @@ export default function WaterPage() {
           （駅を観るページのStationMoshiCardと同じやり方）。
         */}
         <div className={styles.moshiWrapper}>
-          <MoshiCardShell title="もし、この川の水が増えたら">
+          <MoshiCardShell title="もし、この川の水が増えたら" id={WATER_MOSHI_CARD_ID}>
             <MoshiCardBody>この川の水位が上がったら、周りの土地や自分の生活はどうなる？</MoshiCardBody>
             <MoshiCardBody>
               地下には街を守る水の道があります。ただし、施設があることは安全の保証ではありません。

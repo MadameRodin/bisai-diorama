@@ -1,0 +1,160 @@
+/*
+ * 「知りたかった工事」カード（2026-08-23、43回目改修で新規追加）。既存の「地図で選んだ工事」概要カード
+ * （construction/page.module.cssの.summarySection・.summaryCard等、今回廃止）と同じく白背景・角丸12px・
+ * 薄いグレーの枠（var(--card-border)）を踏襲し、サイト全体のカードのグラマーに揃えている。
+ */
+.card {
+  margin-top: 1rem;
+  padding: 1rem 1.1rem 1.1rem;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: white;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: #eaf2ea;
+  color: #1f6b3c;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.lead {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--foreground);
+}
+
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.2rem;
+}
+
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 1.1rem;
+  min-height: 44px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 0.86rem;
+  font-weight: 700;
+  border: 1px solid var(--accent);
+}
+
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 1rem;
+  min-height: 44px;
+  border-radius: 999px;
+  background: white;
+  color: var(--foreground);
+  font-size: 0.84rem;
+  font-weight: 700;
+  border: 1.5px solid var(--card-border);
+}
+
+.matchList {
+  margin: 0.3rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.matchItem {
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  background: #f7f5ee;
+  border: 1px solid var(--card-border);
+}
+
+.matchHeader {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.3rem 0.6rem;
+}
+
+.matchRoad {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.matchBadge {
+  flex-shrink: 0;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: #eaf2ea;
+  color: #1f6b3c;
+}
+
+.matchMeta {
+  margin: 0.3rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.matchReasons {
+  margin: 0.25rem 0 0;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.disclosure {
+  margin: 0.2rem 0 0;
+  font-size: 0.74rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.sourceDetails {
+  margin-top: 0.2rem;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
+  background: #fbfaf5;
+}
+
+.sourceSummary {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.sourceList {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.sourceLink {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1f5fa8;
+  text-decoration: underline;
+}

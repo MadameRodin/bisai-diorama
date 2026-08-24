@@ -63,30 +63,10 @@
   line-height: 1.6;
 }
 
-.busRoute {
-  margin-top: 0.6rem;
-  padding-left: 1.3rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  font-size: 0.86rem;
-}
-
-.refList {
-  margin-top: 0.6rem;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.refLink {
-  font-size: 0.85rem;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  color: var(--accent);
-  word-break: break-word;
-}
+/*
+ * 【2026-08-24削除（45回目改修）】.busRoute／.refList／.refLinkは、旧「バス（坂道を聴くページ
+ * 関連）」「参考にした公式情報」欄（URL付き参考文献一覧）の削除にともない未使用になったため削除した。
+ */
 
 /* ---- 「この地図ができるまで」物語構成（2026-08-22、35回目改修で追加） ---- */
 

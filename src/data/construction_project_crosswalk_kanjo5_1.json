@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "created_at": "2026-08-23",
+  "project": {
+    "project_id": "tokyo_kanjo5_1_zoshigaya",
+    "official_name": "東京都市計画道路 環状第5の1号線（雑司が谷）",
+    "display_name": "環状第5の1号線（雑司ヶ谷Ⅱ期）",
+    "aliases": [
+      "環状第5の1号線（雑司が谷）",
+      "環状第5の1号線（雑司ヶ谷Ⅱ期）",
+      "雑司が谷環状第5の1号線トンネル立坑築造工事"
+    ],
+    "authority": "東京都建設局",
+    "responsible_office": "第四建設事務所",
+    "section": {
+      "from": "豊島区高田三丁目",
+      "to": "豊島区南池袋二丁目",
+      "length_m": 1400,
+      "planned_width_m": "30～40"
+    },
+    "authorization_period": {
+      "from": "2011-10",
+      "to": "2028-03",
+      "display": "平成23年10月～令和10年3月"
+    },
+    "structure_summary": "地上2車線と地下2車線を整備する計画。地上部の暫定道路整備に続き、地下道路を整備している。",
+    "purpose_summary": "明治通りの迂回機能を確保して池袋駅周辺の交通混雑を緩和し、電線類の地中化、街路樹、歩行・自転車空間などにより、街の安全性と防災性を高める。",
+    "current_work_summary": "都電荒川線直下の地下道路工事と、千登世小橋直下に地下トンネルを構築するための立坑築造工事が進められている。",
+    "official_links": [
+      {
+        "id": "project_hub",
+        "label": "この事業を知る",
+        "url": "https://www.kensetsu.metro.tokyo.lg.jp/jimusho/yonken/koji1",
+        "publisher": "東京都建設局 第四建設事務所",
+        "role": "primary_user_link",
+        "note": "環状第5の1号線の事業概要と工事だよりへの入口"
+      },
+      {
+        "id": "project_overview",
+        "label": "いま何をつくっている？",
+        "url": "https://www.kensetsu.metro.tokyo.lg.jp/documents/d/kensetsu/000070927",
+        "publisher": "東京都建設局",
+        "role": "secondary_user_link",
+        "note": "区間、道路構造、認可期間、現在の工事を確認できる事業概要"
+      },
+      {
+        "id": "project_why",
+        "label": "なぜ、この工事をする？",
+        "url": "https://www.kensetsu.metro.tokyo.lg.jp/documents/d/kensetsu/080318_r7_2_check_1",
+        "publisher": "東京都建設局",
+        "role": "secondary_user_link",
+        "note": "目的、効果、安全・防災面を確認できる再評価資料"
+      }
+    ]
+  },
+  "csv_matches": [
+    {
+      "match_id": "roadwork_meiji_takada3_zoshigaya3",
+      "source_row_reference": 748,
+      "road_name": "明治通り",
+      "authority": "東京都建設局",
+      "from_address": "豊島区高田3丁目",
+      "to_address": "豊島区雑司ヶ谷3丁目",
+      "work_type": "道路工事",
+      "work_purpose": "道路構造物築造",
+      "restriction": "1車線／4車線",
+      "period": {
+        "from": "2020-12",
+        "to": "2028-03"
+      },
+      "working_hours": "21:00～6:00",
+      "cross_reference_status": "high_confidence_contextual_match",
+      "display_badge": "公式事業資料と照合",
+      "match_reasons": [
+        "事業者が東京都建設局で一致",
+        "所在地が公式事業区間に含まれる",
+        "工事目的が道路構造物築造",
+        "工事期間が公式の事業認可期間内"
+      ]
+    },
+    {
+      "match_id": "roadwork_mejiro_takada2_mejiro2",
+      "source_row_reference": 750,
+      "road_name": "目白通り",
+      "authority": "東京都建設局",
+      "from_address": "豊島区高田2丁目",
+      "to_address": "豊島区目白2丁目",
+      "work_type": "道路工事",
+      "work_purpose": "道路構造物築造",
+      "restriction": "1車線／4車線",
+      "period": {
+        "from": "2020-12",
+        "to": "2028-03"
+      },
+      "working_hours": "21:00～6:00",
+      "cross_reference_status": "high_confidence_contextual_match",
+      "display_badge": "公式事業資料と照合",
+      "match_reasons": [
+        "事業者が東京都建設局で一致",
+        "所在地が公式事業区間周辺に位置する",
+        "工事目的が道路構造物築造",
+        "工事期間が公式の事業認可期間内"
+      ]
+    }
+  ],
+  "cross_reference_note": "路上工事CSVには事業名、事業ID、契約番号がないため、各CSV行が環状第5の1号線事業の個別契約・工区であることまでは断定しない。所在地、期間、事業者、工事目的を公式資料と照合した関連工事として表示する。",
+  "ui": {
+    "card_title": "環状第5の1号線（雑司ヶ谷Ⅱ期）に関連する工事",
+    "eyebrow": "公式事業資料と照合",
+    "lead": "明治通りの迂回路をつくり、地上と地下の道路、電線類、歩行空間を整える事業です。CSVでは見えなかった『なぜ』を公式資料から補います。",
+    "primary_button_link_id": "project_hub",
+    "secondary_button_link_ids": [
+      "project_overview",
+      "project_why"
+    ],
+    "show_csv_source_under": "データの出典",
+    "source_links": [
+      {
+        "label": "路上工事データの出典",
+        "url": "https://catalog.data.metro.tokyo.lg.jp/dataset/t000014d2000000028"
+      },
+      {
+        "label": "東京都の道路工事情報",
+        "url": "https://www.kensetsu.metro.tokyo.lg.jp/road/information/info"
+      }
+    ],
+    "do_not_use_as_primary_detail_link": [
+      "https://catalog.data.metro.tokyo.lg.jp/dataset/t000014d2000000028",
+      "https://www.kensetsu.metro.tokyo.lg.jp/road/information/info"
+    ]
+  }
+}

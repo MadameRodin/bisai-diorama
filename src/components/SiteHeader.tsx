@@ -8,11 +8,15 @@ import styles from "./SiteHeader.module.css";
  * 4つののぞき窓ページ間をどのページからでも行き来できるよう、簡易ナビゲーションを添える。
  * スマートフォン幅では折り返し・横スクロールなしで収まるよう、ラベルは短くしている。
  */
+/**
+ * 【2026-08-24追記（44回目改修）】すみれさんのご指定により「坂を聴く／水を学ぶ／工事を覗く／
+ * 駅を観る」の順に変更した（ホーム画面`page.tsx`のPEEPHOLESと揃えている）。
+ */
 const NAV_LINKS = [
-  { href: "/slope", label: "坂道を聴く" },
-  { href: "/stations", label: "駅を観る" },
-  { href: "/construction", label: "工事を覗く" },
+  { href: "/slope", label: "坂を聴く" },
   { href: "/water", label: "水を学ぶ" },
+  { href: "/construction", label: "工事を覗く" },
+  { href: "/stations", label: "駅を観る" },
 ];
 
 export default function SiteHeader() {

@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import type { MouseEvent } from "react";
 import RouteMap from "@/components/RouteMap";
 import ElevationProfile from "@/components/ElevationProfile";
 import RoutePlayerControls from "@/components/RoutePlayerControls";
-import PointStrip from "@/components/PointStrip";
 import HeightCompareCard from "@/components/HeightCompareCard";
 import SlopeQuestionCard, { type SlopeQuestionMode } from "@/components/SlopeQuestionCard";
 import SiteFooter from "@/components/SiteFooter";
@@ -20,11 +20,11 @@ import {
 } from "@/data";
 import { NEUTRAL_MAP_LAYER_STATE } from "@/components/MapLayerToggle";
 import type { LineModeKey } from "@/components/LineModeToggle";
-import type { RawWalkingRoute, RawRoutePoint } from "@/data/rawTypes";
+import type { RawWalkingRoute } from "@/data/rawTypes";
 import styles from "./page.module.css";
 
 /**
- * 「坂道を聴く」ページ（トップダウン方針§4）。
+ * 「坂を聴く」ページ（トップダウン方針§4）。
  *
  * 【2026-08-21追記】トップページ・坂を聴く引き継ぎ資料（claude-code-handoff-top-slope）反映。
  * すみれさんとの合意事項：
@@ -135,7 +135,52 @@ import styles from "./page.module.css";
  * - 地図と断面図の同期説明（syncNote）を、指示書6.4の短い文面に差し替えた。
  * - 連続再生の音量トグルの表記を「連続音 オン／オフ」から、指示書6.3が明示的に指定した
  *   「音を流す／音を止める」に変更した（詳細はRoutePlayerControls.tsxのコメント参照）。
+ *
+ * 【2026-08-24追記（44回目改修）】すみれさんから見た目に関する4件のご依頼があった。
+ * - 「どう楽しむ？」（HowToGuide）を、主操作の直前（ページ上部）から、サンプル体験
+ *   （SlopeExperience）の直後・ページ下部へ移動した。
+ * - 地図の下にあった「標高を確認する地点」の横並びカード（PointStrip、起点・中間地点・終点の
+ *   最大6枚）を削除した。あわせて、カードを押すとその地点までシークしつつ一音鳴らしていた
+ *   `handleSelectPoint`（RouteExperienceView内）も、呼び出し元がなくなったため削除した。
+ * - ページタイトル「坂を聴く」と同じ高さに、オレンジ色・下線付き・太字のリンク「もし、この坂で」を
+ *   新設した。押すと、現在表示中の「もし、この坂で大雪になったら」カード（MoshiCard、
+ *   id="slope-moshi-card"）を開いた状態にして画面内へスクロールする（`handleJumpToMoshi`）。
+ *   MoshiCard自身の開閉状態は内部のReact stateのままのため、外から強制的に開くために、
+ *   カード内の開閉ボタン（DOM上は1つだけ）を`button.click()`で押す方式にした（他の3ページの
+ *   MoshiCardの見た目・挙動には影響しない）。展開直後は高さがまだ反映されていないため、
+ *   2フレーム分`requestAnimationFrame`で待ってからスクロールし、展開後の全体が画面下に
+ *   きちんと収まるようにしている。
  */
+
+/** 「もし、この坂で大雪になったら」カード（MoshiCard）のスクロール先id。徒歩・都電・バスの
+ * いずれのタブでも、表示中のRouteExperienceViewが同じidを使う（同時に1つしか描画されないため
+ * 衝突しない）。 */
+const SLOPE_MOSHI_CARD_ID = "slope-moshi-card";
+
+/**
+ * タイトル脇の「もし、この坂で」リンクのクリックハンドラ（44回目改修で新規追加）。
+ * MoshiCardの開閉状態は内部のReact stateで管理されており、外部からpropで強制する仕組みは
+ * 他の3ページ（駅・工事・水）のMoshiCardには影響を与えたくないため追加していない。代わりに、
+ * カード内の開閉ボタン（`MoshiCard`が描画するボタンはカード内に1つだけ）をDOM経由で見つけて
+ * クリックすることで開く。すでに開いている場合は何もしない（二重に押して閉じてしまわないため）。
+ */
+function handleJumpToMoshi(event: MouseEvent<HTMLAnchorElement>) {
+  event.preventDefault();
+  const card = document.getElementById(SLOPE_MOSHI_CARD_ID);
+  if (!card) return;
+  const toggleButton = card.querySelector("button");
+  if (toggleButton && toggleButton.getAttribute("aria-expanded") === "false") {
+    toggleButton.click();
+  }
+  // 展開によるカードの高さの変化がレイアウトに反映されるのを待ってからスクロールする
+  // （展開直後にscrollIntoViewを呼ぶと、展開前の低い高さの位置を基準にスクロールしてしまい、
+  // 展開後の下部が画面からはみ出すことがあるため）。
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+}
 
 const TODEN_LINE_KEY = "toden-arakawa";
 /** 水平距離が何メートル進むごとに音を1回鳴らすか（すみれさんのご指定：5m単位） */
@@ -212,19 +257,6 @@ function RouteExperienceView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [player.playing, player.progress, soundEnabled]);
 
-  // 【2026-08-22変更（29回目改修）】すみれさんのご提案「地点カードを押したときに一音鳴らせるなら、
-  // 独立ボタン（この地点の音）を削ってよい」を採用し、地点カードのクリックでシークと同時に
-  // その地点の一音を鳴らすようにした。地点の標高（p.elevationM）は地点データから直接わかるため、
-  // シーク後の非同期なplayer.current更新を待たずにその場で音を鳴らせる。
-  const handleSelectPoint = (point: RawRoutePoint) => {
-    const progress = route.totalDistanceM === 0 ? 0 : point.distanceM / route.totalDistanceM;
-    player.seek(progress);
-    lastNoteStepRef.current = -1;
-    if (soundEnabled) {
-      audio.playToneForElevation(point.elevationM, stats.minM);
-    }
-  };
-
   return (
     <div className={styles.sampleBlock}>
       {/*
@@ -261,11 +293,11 @@ function RouteExperienceView({
         />
       </section>
 
-      <PointStrip
-        points={route.routePoints}
-        activeDistanceM={player.current.distanceM}
-        onSelect={handleSelectPoint}
-      />
+      {/*
+        【2026-08-24削除（44回目改修）】ここにあった地図直下の「標高を確認する地点」横並びカード
+        （PointStrip、最大6枚）はすみれさんのご依頼により削除した。コンポーネント自体
+        （src/components/PointStrip.tsx）は他ページから参照されない未使用ファイルとして残している。
+      */}
 
       {/*
         【2026-08-21変更（23回目改修）】すみれさんのフィードバック「高低差図の左横のものさしは消す／
@@ -300,7 +332,7 @@ function RouteExperienceView({
           propによる出し分けをやめ、3ルート共通で常に表示するようにした。 */}
       <HeightCompareCard compareMeters={stats.diffM} />
 
-      <SlopeQuestionCard mode={questionMode} />
+      <SlopeQuestionCard mode={questionMode} id={SLOPE_MOSHI_CARD_ID} />
     </div>
   );
 }
@@ -451,6 +483,14 @@ export default function SlopePage() {
       <main>
         <header className={styles.intro}>
           <h1 className={styles.pageTitle}>坂を聴く</h1>
+          {/*
+            【2026-08-24追記（44回目改修）】タイトルと同じ高さに、下の「もし、この坂で大雪になったら」
+            カードへのショートカットリンクを新設した（すみれさんのご依頼）。押すとカードを開いた状態で
+            画面内へスクロールする（handleJumpToMoshi、ファイル冒頭参照）。
+          */}
+          <a href={`#${SLOPE_MOSHI_CARD_ID}`} className={styles.moshiJumpLink} onClick={handleJumpToMoshi}>
+            もし、この坂で
+          </a>
         </header>
         {/*
           【2026-08-22変更（31回目改修）】すみれさんから坂・駅・工事・水の4ページを比較した
@@ -466,6 +506,12 @@ export default function SlopePage() {
           いつもの道を歩く前に、坂の変化と、もしものときを考えてみましょう。
         </p>
 
+        <SlopeExperience />
+
+        {/*
+          【2026-08-24変更（44回目改修）】「どう楽しむ？」は、すみれさんのご依頼によりページ上部
+          （主操作の直前）からここ（サンプル体験の直後・ページ下部）へ移動した。中身は変更していない。
+        */}
         <HowToGuide
           title="どう楽しむ？"
           steps={[
@@ -477,8 +523,6 @@ export default function SlopePage() {
             "気になる地点で止めて、標高を確かめる",
           ]}
         />
-
-        <SlopeExperience />
 
         <SiteFooter />
       </main>

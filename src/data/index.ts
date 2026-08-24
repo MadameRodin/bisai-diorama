@@ -20,6 +20,7 @@ import rawRiverInformationJson from "./river_information.json";
 import rawChomePolygonsJson from "./tokyo_3wards_chome_polygons.json";
 import rawWardBoundariesJson from "./ward_boundaries.json";
 import rawHiddenWaterwaysJson from "./hidden_waterways_3wards_mvp.json";
+import rawConstructionProjectCrosswalkJson from "./construction_project_crosswalk_kanjo5_1.json";
 
 import type {
   ConstructionAreaPolygonFeature,
@@ -27,6 +28,7 @@ import type {
   RawBunkyoConstructionDataset,
   RawChomePolygonsDataset,
   RawConstructionAreaDataset,
+  RawConstructionProjectCrosswalk,
   RawContourDataset,
   RawFloodControlDataset,
   RawHiddenWaterwaysDataset,
@@ -264,6 +266,17 @@ export const wardBoundaries: RawWardBoundariesDataset =
  */
 export const hiddenWaterways: RawHiddenWaterwaysDataset =
   rawHiddenWaterwaysJson as unknown as RawHiddenWaterwaysDataset;
+
+/**
+ * 「工事を覗く」ページ・環状第5の1号線（雑司ヶ谷Ⅱ期）の照合結果（2026-08-23、43回目改修で新規追加）。
+ * すみれさんご提供の`construction_project_crosswalk_kanjo5_1.json`をそのまま保持している。
+ * `roadworkConstructions`（路上工事CSV120件）のうち、事業者・所在地・工事目的・期間が公式事業資料と
+ * 一致する2件（明治通り／目白通り、いずれも豊島区高田周辺）を関連工事としてまとめて紹介するために使う。
+ * CSVには事業名・事業ID・契約番号が無いため、個別工区との正式な紐付けを断定するものではない
+ * （`cross_reference_note`参照。UI側でも小さく明記する）。
+ */
+export const kanjo51ProjectCrosswalk: RawConstructionProjectCrosswalk =
+  rawConstructionProjectCrosswalkJson as unknown as RawConstructionProjectCrosswalk;
 
 export function findStationGroundPointById(id: string) {
   return stationGroundPoints.points.find((p) => p.id === id);

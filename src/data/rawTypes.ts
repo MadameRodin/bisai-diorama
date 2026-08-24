@@ -957,3 +957,69 @@ export interface RawHiddenWaterwaysDataset {
   };
   features: HiddenWaterwayFeature[];
 }
+
+// ---- construction_project_crosswalk_kanjo5_1.json（工事を覗く・環状第5の1号線の照合。43回目改修で新規追加） ----
+
+/**
+ * すみれさんご提供の`construction_project_crosswalk_kanjo5_1.json`（2026-08-23、43回目改修で新規追加）。
+ * 路上工事CSV（`road_construction_2026_06_07.json`）には事業名・事業ID・契約番号が無いため、
+ * 環状第5の1号線（雑司ヶ谷Ⅱ期）の公式事業資料と、CSV中の該当2件（明治通り・目白通り、いずれも
+ * 豊島区高田周辺）を、所在地・事業者・工事目的・期間の一致から照合した結果。個別工区との正式な
+ * 紐付けを断定するものではない（`cross_reference_note`参照）。
+ */
+export interface RawConstructionProjectLink {
+  id: string;
+  label: string;
+  url: string;
+  publisher: string;
+  role: string;
+  note: string;
+}
+
+export interface RawConstructionProjectCrosswalkMatch {
+  match_id: string;
+  source_row_reference: number;
+  road_name: string;
+  authority: string;
+  from_address: string;
+  to_address: string;
+  work_type: string;
+  work_purpose: string;
+  restriction: string;
+  period: { from: string; to: string };
+  working_hours: string;
+  cross_reference_status: string;
+  display_badge: string;
+  match_reasons: string[];
+}
+
+export interface RawConstructionProjectCrosswalk {
+  schema_version: string;
+  created_at: string;
+  project: {
+    project_id: string;
+    official_name: string;
+    display_name: string;
+    aliases: string[];
+    authority: string;
+    responsible_office: string;
+    section: { from: string; to: string; length_m: number; planned_width_m: string };
+    authorization_period: { from: string; to: string; display: string };
+    structure_summary: string;
+    purpose_summary: string;
+    current_work_summary: string;
+    official_links: RawConstructionProjectLink[];
+  };
+  csv_matches: RawConstructionProjectCrosswalkMatch[];
+  cross_reference_note: string;
+  ui: {
+    card_title: string;
+    eyebrow: string;
+    lead: string;
+    primary_button_link_id: string;
+    secondary_button_link_ids: string[];
+    show_csv_source_under: string;
+    source_links: { label: string; url: string }[];
+    do_not_use_as_primary_detail_link: string[];
+  };
+}

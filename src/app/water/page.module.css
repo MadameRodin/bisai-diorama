@@ -10,6 +10,28 @@
   gap: 0.4rem;
 }
 
+/*
+ * 【2026-08-24追記（44回目改修）】タイトル脇の「もし、この川の」ショートカットリンク（slopeページと
+ * 同じパターン）。.introは縦積み（column）のため、タイトルとリンクだけを横並びにする内側の行
+ * （.titleRow）を新設した。
+ */
+.titleRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.moshiJumpLink {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--warn-border);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
 .pageTitle {
   font-size: 1.5rem;
 }

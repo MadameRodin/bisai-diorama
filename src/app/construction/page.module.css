@@ -10,6 +10,28 @@
   gap: 0.4rem;
 }
 
+/*
+ * 【2026-08-24追記（44回目改修）】タイトル脇の「もし、いつもの通路が」ショートカットリンク
+ * （slope・waterページと同じパターン）。.introは縦積み（column）のため、タイトルとリンクだけを
+ * 横並びにする内側の行（.titleRow）を新設した。
+ */
+.titleRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.moshiJumpLink {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--warn-border);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
 .pageTitle {
   font-size: 1.5rem;
 }
@@ -19,10 +41,12 @@
   font-size: 0.95rem;
 }
 
-.blockHeading {
-  font-size: 0.95rem;
-  font-weight: 700;
-}
+/*
+ * 【2026-08-24追記（43回目改修）】.blockHeading・.sectionLeadは、旧「知りたかった工事」モードの
+ * 「絞り込み」「地図で選んだ工事」「この地図で見えている工事」の各セクション見出し専用だった。
+ * それらのセクションを削除したため、このページ内では未使用になったので削除した
+ * （KnownConstructionProjectCard.module.cssに独自のスタイルがあり、こちらは使っていない）。
+ */
 
 /* 「この地図で分かること」開閉パネル（2026-08-22、35回目改修で追加。指示書8.4対応） */
 .aboutDetails {
@@ -49,17 +73,15 @@
   color: var(--muted);
 }
 
-.sectionLead {
-  margin-top: 0.3rem;
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-
-.filterSection,
+/*
+ * 【2026-08-24追記（43回目改修）】.legendSection・.detailSectionは元々このページでは未使用だった
+ * （本改修より前からの未使用CSS。今回の変更対象ではないため、そのまま残している）。
+ * .filterSection・.experienceSection・.summarySectionは、旧「知りたかった工事」モードの
+ * 「絞り込み」「この地図で見えている工事」「地図で選んだ工事」セクション専用だったが、
+ * それらを削除したため今回削除した。
+ */
 .legendSection,
-.detailSection,
-.experienceSection,
-.summarySection {
+.detailSection {
   margin-top: 1.6rem;
   padding: 0.9rem 1rem;
   border-radius: 12px;
@@ -68,37 +90,10 @@
 }
 
 /*
- * 【2026-08-22追記（34回目改修）】サンプル切替（文京区で見渡す／知りたかった工事）。すみれさんの
- * ご依頼「工事を覗くに文京区の工事の地図を追加したい」に対応。水を学ぶページの地上/地下切替
- * （page.module.css、同じ34回目改修）と同じ「選択中＝濃い緑背景＋白文字、未選択＝白背景＋薄い枠」
- * の選択UIグラマー（LineModeToggle.module.cssと同じ配色）をそのまま踏襲。
+ * 【2026-08-24追記（43回目改修）】.modeToggle・.modeButtonは、旧「文京区で見渡す｜知りたかった工事」
+ * サンプル切替のボタン専用だった。区フィルター（.wardFilterRow）に「知りたかった工事」を統合した
+ * ため、このモード切替自体を削除し、あわせてこのCSSも削除した。
  */
-.modeToggle {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  margin-top: 1.2rem;
-}
-
-.modeButton {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.6rem 1rem;
-  min-height: 44px;
-  border-radius: 999px;
-  border: 1px solid var(--card-border);
-  background: white;
-  cursor: pointer;
-  font-size: 0.88rem;
-  font-weight: 700;
-}
-
-.modeButton[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--accent-contrast);
-  border-color: var(--accent);
-}
 
 /*
  * 【2026-08-23追記（41回目改修）】区フィルター（すべて／新宿区／豊島区／文京区）。modeToggle・
@@ -133,53 +128,10 @@
 }
 
 /*
- * 【2026-08-22追記（31回目改修）】すみれさんのご指定「絞り込みは、状態（工事中／計画中）を主、
- * 種類（道路／水道／下水道／交通）を絞り込みとして2段に分ける」に対応。分類のもとになるデータが
- * まだ無いため、いずれもaria-disabled="true"の受け皿のままだが、見た目のグラマー（角丸・枠線）は
- * 他ページの選択ボタンと揃えている（選択中の緑・タップ領域44pxは、実際に選べるようになってから
- * 適用する）。
+ * 【2026-08-24追記（43回目改修）】.filterGroup・.filterGroupLabel・.filterPills・.filterPill・
+ * .filterChips・.filterChipは、旧「知りたかった工事」モードの「絞り込み」セクション（状態／種類、
+ * いずれも受け皿のみでaria-disabled）専用だった。そのセクション自体を削除したため、あわせて削除した。
  */
-.filterGroup + .filterGroup {
-  margin-top: 0.7rem;
-}
-
-.filterGroupLabel {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--muted);
-  margin-bottom: 0.35rem;
-}
-
-.filterPills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.filterPill {
-  font-size: 0.85rem;
-  font-weight: 700;
-  padding: 0.5rem 1rem;
-  border-radius: 999px;
-  background: white;
-  color: var(--muted);
-  border: 1.5px dashed var(--card-border);
-}
-
-.filterChips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.filterChip {
-  font-size: 0.8rem;
-  padding: 0.35rem 0.7rem;
-  border-radius: 999px;
-  background: #f2efe4;
-  color: var(--muted);
-  border: 1px dashed var(--card-border);
-}
 
 .legendList {
   margin-top: 0.5rem;
@@ -204,77 +156,16 @@
 }
 
 /*
- * 【2026-08-22追記（31回目改修）】地図の直下「地図で選んだ工事」概要カード。全件一覧より先に、
- * 選んだ工事を優先して見せるというすみれさんのご指示に対応。
+ * 【2026-08-24追記（43回目改修）】.summaryEmpty・.summaryCard・.summaryName・.summaryFacts・
+ * .summaryLink・.summaryOpenButtonは、旧「知りたかった工事」モードの「地図で選んだ工事」概要カード
+ * 専用だった（環状第5の1号線の2代表地点のいずれかを選ぶと表示していた）。このカードは
+ * KnownConstructionProjectCard（新規、独自のCSS）に置き換えたため、あわせて削除した。
  */
-.summaryEmpty {
-  margin-top: 0.5rem;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-
-.summaryCard {
-  margin-top: 0.6rem;
-  display: grid;
-  gap: 0.5rem;
-}
-
-.summaryName {
-  font-size: 1.05rem;
-  font-weight: 700;
-}
-
-.summaryFacts {
-  display: grid;
-  gap: 0.4rem;
-}
-
-.summaryFacts div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 0.6rem;
-  padding: 0.35rem 0;
-  border-top: 1px solid #f0ece0;
-}
-
-.summaryFacts div:first-child {
-  border-top: none;
-}
-
-.summaryFacts dt {
-  font-size: 0.78rem;
-  color: var(--muted);
-  flex: 0 0 auto;
-  min-width: 6.5rem;
-}
-
-.summaryFacts dd {
-  font-size: 0.85rem;
-  flex: 1 1 auto;
-}
-
-.summaryLink {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  font-weight: 700;
-  color: var(--accent);
-}
 
 /* 【2026-08-22追記（31回目改修）】共通の「もし、ここで」カード（MoshiCard）の外側余白。
    MoshiCard自身は他の箱型セクションと違い上余白を持たない汎用コンポーネントのため、ここで足す。 */
 .moshiWrapper {
   margin-top: 1.6rem;
-}
-
-.summaryOpenButton {
-  justify-self: start;
-  padding: 0.5rem 1.1rem;
-  border-radius: 999px;
-  border: 1.5px solid var(--accent);
-  background: var(--accent);
-  color: var(--accent-contrast);
-  font-size: 0.85rem;
-  font-weight: 700;
 }
 
 .sampleHeading {

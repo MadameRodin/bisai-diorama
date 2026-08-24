@@ -3,6 +3,12 @@
   padding-top: 1.1rem;
   border-top: 1px solid var(--card-border);
   display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.linkRow {
+  display: flex;
   flex-wrap: wrap;
   gap: 1rem;
 }
@@ -17,4 +23,11 @@
 .link:hover,
 .link:focus-visible {
   color: var(--accent);
+}
+
+/* 【2026-08-24追記（45回目改修）】制作クレジット表記。リンク行とは分け、控えめな見た目にする。 */
+.credit {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--muted);
 }

@@ -24,6 +24,20 @@
   flex-wrap: wrap;
 }
 
+/*
+ * 【2026-08-24追記（44回目改修）】タイトル脇の「もし、この坂で」ショートカットリンク。すみれさんの
+ * ご指定どおり、オレンジ色（既存の「もし、ここで」カードの枠線色＝var(--warn-border)を流用し、
+ * サイト内で新しいオレンジを増やさないようにした）・下線付き・太字。
+ */
+.moshiJumpLink {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--warn-border);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
 .eyebrow {
   margin: 0;
   font-size: 0.82rem;

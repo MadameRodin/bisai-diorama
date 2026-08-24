@@ -57,10 +57,22 @@ const MODE_CONTENT: Record<
   },
 };
 
-export default function SlopeQuestionCard({ mode }: { mode: SlopeQuestionMode }) {
+/**
+ * 【2026-08-24追記（44回目改修）】任意の`id`propを追加し、`MoshiCard`へそのまま渡す。
+ * slope/page.tsxのタイトル脇「もし、この坂で」リンクが、このカードをスクロール＋展開のために
+ * 見つけられるようにするため（詳細はMoshiCard.tsx・slope/page.tsxのコメント参照）。
+ */
+export default function SlopeQuestionCard({
+  mode,
+  id,
+}: {
+  mode: SlopeQuestionMode;
+  id?: string;
+}) {
   const content = MODE_CONTENT[mode];
   return (
     <MoshiCard
+      id={id}
       title="もし、この坂で大雪になったら"
       question={content.question}
       extraNote={content.extraNote}

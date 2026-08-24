@@ -68,6 +68,7 @@
   text-align: right;
   font-size: 1.02rem;
   font-weight: 700;
+  color: var(--warn-border);
 }
 
 .lead {
@@ -110,8 +111,15 @@
   color: var(--foreground);
 }
 
-.noticeSmall {
+.noticeDanger {
   margin-top: 0.7rem;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: #b3261e;
+}
+
+.noticeSmall {
+  margin-top: 0.3rem;
   font-size: 0.82rem;
   line-height: 1.6;
   color: var(--muted);

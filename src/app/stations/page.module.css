@@ -10,6 +10,50 @@
   gap: 0.4rem;
 }
 
+/*
+ * 【2026-08-24追記（44回目改修）】タイトル脇の「もし、駅で、電車で」ショートカットリンク
+ * （slope・water・constructionページと同じパターン）。.introは縦積み（column）のため、タイトルと
+ * リンクだけを横並びにする内側の行（.titleRow）を新設した。
+ */
+.titleRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.moshiJumpLink {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--warn-border);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+/*
+ * 【2026-08-24追記（44回目改修）】「地図から駅を選ぶ」案内文に埋め込むオレンジの駅マークの
+ * ミニアイコン（地図上の実際のバッジ〔RouteMap.tsx、22px・白背景・オレンジ2.5px枠・
+ * 横棒3本〕を縮小して再現）。文中インラインで揃うよう、少し下げて中央寄せにする。
+ */
+.stationMarkIcon {
+  vertical-align: -3px;
+  margin: 0 0.25rem;
+}
+
+/*
+ * 【2026-08-24追記（44回目改修）】ページ最下部のオレンジの案内文「利用する駅を観て、もしもを
+ * 考えよう」。
+ */
+.bottomCallout {
+  margin-top: 1.75rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--warn-border);
+  text-align: center;
+}
+
 .pageTitle {
   font-size: 1.5rem;
 }

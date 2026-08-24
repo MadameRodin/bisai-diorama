@@ -69,18 +69,23 @@ import styles from "./page.module.css";
  *   （リンク先の`/notes`ページ自体の中身の全面書き換えは別タスクで対応する）。
  */
 
+/**
+ * 【2026-08-24追記（44回目改修）】すみれさんのご指定により、4つの覗き窓・ヘッダーナビゲーション
+ * （`SiteHeader.tsx`のNAV_LINKS）ともに「坂を聴く／水を学ぶ／工事を覗く／駅を観る」の順に統一した。
+ * カード自体の内容（タイトル・説明文・色）は変更していない。
+ */
 const PEEPHOLES = [
   {
     href: "/slope",
-    title: "坂道を聴く",
+    title: "坂を聴く",
     subtitle: "街の高さを、目と耳で感じる",
     accent: "#8a6d3b",
   },
   {
-    href: "/stations",
-    title: "駅を観る",
-    subtitle: "駅は誰がつくり、どう守っている？",
-    accent: "#93613a",
+    href: "/water",
+    title: "水を学ぶ",
+    subtitle: "水はどこから来て、どこへ行く？",
+    accent: "#2f6f95",
   },
   {
     href: "/construction",
@@ -89,10 +94,10 @@ const PEEPHOLES = [
     accent: "#a06211",
   },
   {
-    href: "/water",
-    title: "水を学ぶ",
-    subtitle: "水はどこから来て、どこへ行く？",
-    accent: "#2f6f95",
+    href: "/stations",
+    title: "駅を観る",
+    subtitle: "駅は誰がつくり、どう守っている？",
+    accent: "#93613a",
   },
 ] as const;
 
@@ -126,12 +131,14 @@ export default function Home() {
         <p className={styles.introLead}>
           もしもの前に、いつもの街を覗いてみる。
           <br />
-          坂、駅、工事、水の道から、街の備えを知り、実際に歩いて確かめるための地図です。
+          坂、水、工事、駅から、街の備えを知り、実際に歩いて確かめるための地図です。
         </p>
 
-        <p className={styles.noticeSmall} role="note">
-          緊急時の経路や安全を保証するサービスではありません。最新情報は公的機関から確認してください。
-          ログイン不要。位置情報や行動履歴は取得しません。
+        <p className={styles.noticeDanger} role="note">
+          緊急時の経路や安全を保証するサービスではありません。
+        </p>
+        <p className={styles.noticeSmall}>
+          最新情報は公的機関から確認してください。ログイン不要。位置情報や行動履歴は取得しません。
         </p>
 
         <section aria-label="4つの覗き窓">

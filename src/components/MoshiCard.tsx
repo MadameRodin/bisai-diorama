@@ -23,11 +23,24 @@ import styles from "./MoshiCard.module.css";
  * 駅を観るページだけは、選んだ駅によって内容が大きく変わる（駅ごとに実データの「もし、この駅で」
  * シナリオを持つため）ため、この定型コンポーネントではなく、下の`MoshiCardShell`だけを使った
  * 専用コンポーネント（stations/page.tsxの`StationMoshiCard`）にしている。
+ *
+ * 【2026-08-24追記（44回目改修）】任意の`id`propを追加した（カード外側の`<div>`にそのまま渡す）。
+ * 「坂を聴く」ページのタイトル脇に追加した「もし、この坂で」リンクが、`document.getElementById`で
+ * このカードを見つけてスクロール＋展開するために使う（詳細はslope/page.tsxのコメント参照）。
+ * id未指定時の見た目・挙動は変更していない。
  */
 
-export function MoshiCardShell({ title, children }: { title: string; children: ReactNode }) {
+export function MoshiCardShell({
+  title,
+  children,
+  id,
+}: {
+  title: string;
+  children: ReactNode;
+  id?: string;
+}) {
   return (
-    <div className={styles.card}>
+    <div className={styles.card} id={id}>
       <strong className={styles.title}>{title}</strong>
       {children}
     </div>
@@ -61,6 +74,7 @@ export default function MoshiCard({
   disclaimer,
   toggleOpenLabel = "確認することを見る",
   toggleCloseLabel = "閉じる",
+  id,
 }: {
   title: string;
   question: string;
@@ -70,11 +84,12 @@ export default function MoshiCard({
   disclaimer: string;
   toggleOpenLabel?: string;
   toggleCloseLabel?: string;
+  id?: string;
 }) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <MoshiCardShell title={title}>
+    <MoshiCardShell title={title} id={id}>
       <MoshiCardBody>{question}</MoshiCardBody>
       {extraNote && <MoshiCardBody>{extraNote}</MoshiCardBody>}
       <button

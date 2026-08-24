@@ -26,7 +26,7 @@ function IconBase({ children }: { children: ReactNode }) {
   );
 }
 
-/** 坂道を聴く：坂道の断面＋音符 */
+/** 坂を聴く：坂道の断面＋音符 */
 export function SlopeIcon({ color }: { color: string }) {
   return (
     <IconBase>

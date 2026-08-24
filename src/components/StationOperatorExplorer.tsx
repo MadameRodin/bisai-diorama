@@ -175,8 +175,18 @@ function StationOperatorExplorer({ station }: { station: RawStationLayerStation 
         </div>
       )}
 
+      {/*
+        【2026-08-24追記（44回目改修）】id="station-ifhere-section"を付与した。stations/page.tsxの
+        タイトル脇「もし、駅で、電車で」リンクが、駅選択済みのときだけ存在するこのセクションを
+        document.getElementByIdで見つけてスクロールするために使う（詳細はstations/page.tsxの
+        handleJumpToMoshiのコメント参照）。
+      */}
       {ifHere && selectedScenario && (
-        <div className={styles.ifHereSection} aria-label="もし、この駅で">
+        <div
+          className={styles.ifHereSection}
+          id="station-ifhere-section"
+          aria-label="もし、この駅で"
+        >
           {/*
             【2026-08-22追記（32回目改修）】共通の「もし、ここで」カードと見た目をそろえるため、
             旧「もしもの前に」の見出し上テキスト（ifHereEyebrow）は削除し、タイトル1行だけに
