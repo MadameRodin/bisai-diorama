@@ -139,6 +139,19 @@
   color: var(--muted);
 }
 
+/* 【2026-08-24追記（59回目改修）】絶対標高への統一に伴い、標高0〜87mの範囲外の地点を含む
+   ルートで「道をたどる」の代わりに表示する注記。自作ルート（CustomRouteBuilder.module.css
+   の.playbackLimitNote）と同じ警告枠の見た目にそろえている。 */
+.playbackLimitNote {
+  margin: 0;
+  font-size: 0.82rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--foreground);
+}
+
 .syncNote {
   margin: 0;
   font-size: 0.78rem;

@@ -9,9 +9,11 @@ import HeightCompareCard from "@/components/HeightCompareCard";
 import SlopeQuestionCard, { type SlopeQuestionMode } from "@/components/SlopeQuestionCard";
 import SiteFooter from "@/components/SiteFooter";
 import HowToGuide from "@/components/HowToGuide";
+import CustomRouteBuilder from "@/components/CustomRouteBuilder";
 import { useRoutePlayer } from "@/hooks/useRoutePlayer";
 import { useElevationAudio } from "@/hooks/useElevationAudio";
 import { currentBearing, reverseRoute } from "@/lib/routeGeometry";
+import { isElevationKeyPlayable, MAX_PLAYABLE_ELEVATION_KEY } from "@/lib/pianoKeys";
 import {
   mejiroSlopeRoute,
   todenWasedaToKishibojinmaeRoute,
@@ -150,6 +152,25 @@ import styles from "./page.module.css";
  *   MoshiCardの見た目・挙動には影響しない）。展開直後は高さがまだ反映されていないため、
  *   2フレーム分`requestAnimationFrame`で待ってからスクロールし、展開後の全体が画面下に
  *   きちんと収まるようにしている。
+ *
+ * 【2026-08-24追記（自分で道を指定・第1段階）】ハッカソン運営から共有された実装指示書
+ * 「『坂を聴く』第1段階 実装指示書 自分で道を指定して、道路に沿ったルートを地図上に表示する」に
+ * 沿い、既存の「サンプルルート」切替の上に「サンプル／自分で道を指定」の切替を新設した
+ * （`SlopeExperience`内の`experienceMode`）。初期表示はこれまでどおり「サンプル」で、既存の
+ * サンプルルート表示・再生機能・断面図・音・「もし、この坂で」カード等はいずれも変更していない。
+ * 「自分で道を指定」を選んだときだけ、新規コンポーネント`CustomRouteBuilder`（地図上で始点・
+ * 経由点（最大10か所）・終点を指定すると、指定順を必ず通る徒歩ルートを道路に沿って表示する。
+ * 標高取得・音階化・再生等は指示書§15により第2段階以降）を表示する。既存の大きな地図コンポーネント
+ * （RouteMap.tsx）には手を入れず、このモード専用の軽量な地図（CustomRouteMap.tsx）を新設して
+ * 実装した（既存画面を壊さない方針）。
+ *
+ * 【2026-08-24追記（60回目改修：絶対標高への統一）】すみれさんのご指示により、徒歩・都電・バスの
+ * 3サンプルも、自分で道を指定した道と同じ「標高そのものを鍵盤indexとして使う絶対対応」
+ * （`src/lib/pianoKeys.ts`参照）へ統一した。以前の「そのルート自身の最低地点からの相対値
+ * （`elevationM - stats.minM`）」による変換は廃止し、既存3サンプルの音の高さが変わることは
+ * すみれさんに確認済み。あわせて、各ルートの最高地点・最低地点をそれぞれ鍵盤indexに丸めたとき、
+ * どちらも0〜87に収まらない場合は「道をたどる」を表示せず、自分で道を指定した道と同じ注記
+ * （`.playbackLimitNote`）を表示する（地図・断面図・数値はそのまま表示する）。
  */
 
 /** 「もし、この坂で大雪になったら」カード（MoshiCard）のスクロール先id。徒歩・都電・バスの
@@ -239,23 +260,34 @@ function RouteExperienceView({
     };
   }, [baseRoute]);
 
+  // 【60回目改修：絶対標高への統一】このルートの最高地点・最低地点をそれぞれ鍵盤indexに丸めたとき、
+  // どちらも0〜87に収まっているか（自分で道を指定した道のisSlopeRoutePlayableと同じ判定基準）。
+  // 収まらない場合は「道をたどる」自体を表示しない（地図・断面図・数値は変更なく表示する）。
+  const playable = useMemo(
+    () => isElevationKeyPlayable(stats.maxM) && isElevationKeyPlayable(stats.minM),
+    [stats.maxM, stats.minM]
+  );
+
   // 自動再生中、進行値（progress）の変化を見て音を鳴らす。新設のRAFループは作らず、
   // useRoutePlayerが更新するprogressを監視するだけにとどめる（同期の発生源を1つに保つ）。
   // 【2026-08-21変更（同日5回目）】音を鳴らすタイミングは、ルートを固定回数で等分するのではなく、
   // 起点からの水平距離（distanceM）がNOTE_DISTANCE_M（5m）を跨ぐたびに1回、に変更した。
+  // 【2026-08-24変更（60回目改修）】標高→鍵盤indexの変換を絶対対応にしたのに伴い、引数から
+  // stats.minM（相対変換用）を外した。あわせて、playableでない（0〜87鍵の範囲外を含む）ルートでは
+  // 再生UI自体を表示しないため、念のためここでも鳴らさないようにガードしている。
   useEffect(() => {
-    if (!player.playing || !soundEnabled) {
+    if (!player.playing || !soundEnabled || !playable) {
       lastNoteStepRef.current = -1;
       return;
     }
     const noteStep = Math.floor(player.current.distanceM / NOTE_DISTANCE_M);
     if (noteStep !== lastNoteStepRef.current) {
       lastNoteStepRef.current = noteStep;
-      audio.playToneForElevation(player.current.elevationM, stats.minM);
+      audio.playToneForElevation(player.current.elevationM);
     }
     // player.currentはprogressから導出される値のため、progressの変化だけを監視すれば十分
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [player.playing, player.progress, soundEnabled]);
+  }, [player.playing, player.progress, soundEnabled, playable]);
 
   return (
     <div className={styles.sampleBlock}>
@@ -314,15 +346,23 @@ function RouteExperienceView({
           地図の矢印、高低図の点、音は、同じ場所を一緒にたどります。
         </p>
         <ElevationProfile route={route} current={player.current} />
-        <RoutePlayerControls
-          player={player}
-          soundEnabled={soundEnabled}
-          onToggleSound={() => setSoundEnabled((v) => !v)}
-          onToggleReversed={onToggleReversed}
-        />
-        {audioUnsupported && (
-          <p className={styles.audioFallbackNote}>
-            この端末・ブラウザでは音を再生できないため、地図・断面図・数値のみで確認できます。
+        {playable ? (
+          <>
+            <RoutePlayerControls
+              player={player}
+              soundEnabled={soundEnabled}
+              onToggleSound={() => setSoundEnabled((v) => !v)}
+              onToggleReversed={onToggleReversed}
+            />
+            {audioUnsupported && (
+              <p className={styles.audioFallbackNote}>
+                この端末・ブラウザでは音を再生できないため、地図・断面図・数値のみで確認できます。
+              </p>
+            )}
+          </>
+        ) : (
+          <p className={styles.playbackLimitNote} role="note">
+            このルートには標高{MAX_PLAYABLE_ELEVATION_KEY}mを超える地点があるため、現在のバージョンでは音声再生できません。
           </p>
         )}
       </div>
@@ -430,6 +470,11 @@ function BusView() {
 }
 
 function SlopeExperience() {
+  /**
+   * 【2026-08-24追記（自分で道を指定・第1段階）】サンプルルート／自分で道を指定、の切替。
+   * 初期表示はこれまでどおり「サンプル」（実装指示書§1）。
+   */
+  const [experienceMode, setExperienceMode] = useState<"sample" | "custom">("sample");
   const [routeKind, setRouteKind] = useState<"walk" | "tram" | "bus">("walk");
   // 26回目改修：都電にも入れ替えボタンが付いたため、徒歩・都電で別々に始点・終点の向きを覚えておく
   // （タブを切り替えても、もう一方のルートの向きに巻き込まれないようにするため）。
@@ -438,41 +483,67 @@ function SlopeExperience() {
 
   return (
     <>
-      <p className={styles.modeSwitchLabel}>サンプルルート</p>
-      <div className={styles.modeSwitch} role="group" aria-label="サンプルルート">
+      <p className={styles.modeSwitchLabel}>ルートの選び方</p>
+      <div className={styles.modeSwitch} role="group" aria-label="ルートの選び方">
         <button
           type="button"
-          className={`${styles.modeButton} ${routeKind === "walk" ? styles.modeButtonActive : ""} tap-target`}
-          aria-pressed={routeKind === "walk"}
-          onClick={() => setRouteKind("walk")}
+          className={`${styles.modeButton} ${experienceMode === "sample" ? styles.modeButtonActive : ""} tap-target`}
+          aria-pressed={experienceMode === "sample"}
+          onClick={() => setExperienceMode("sample")}
         >
-          徒歩
+          サンプル
         </button>
         <button
           type="button"
-          className={`${styles.modeButton} ${routeKind === "tram" ? styles.modeButtonActive : ""} tap-target`}
-          aria-pressed={routeKind === "tram"}
-          onClick={() => setRouteKind("tram")}
+          className={`${styles.modeButton} ${experienceMode === "custom" ? styles.modeButtonActive : ""} tap-target`}
+          aria-pressed={experienceMode === "custom"}
+          onClick={() => setExperienceMode("custom")}
         >
-          都電
-        </button>
-        <button
-          type="button"
-          className={`${styles.modeButton} ${routeKind === "bus" ? styles.modeButtonActive : ""} tap-target`}
-          aria-pressed={routeKind === "bus"}
-          onClick={() => setRouteKind("bus")}
-        >
-          バス
+          自分で道を指定
         </button>
       </div>
 
-      {routeKind === "walk" && (
-        <WalkView reversed={walkReversed} onToggleReversed={() => setWalkReversed((v) => !v)} />
+      {experienceMode === "sample" && (
+        <>
+          <p className={styles.modeSwitchLabel}>サンプルルート</p>
+          <div className={styles.modeSwitch} role="group" aria-label="サンプルルート">
+            <button
+              type="button"
+              className={`${styles.modeButton} ${routeKind === "walk" ? styles.modeButtonActive : ""} tap-target`}
+              aria-pressed={routeKind === "walk"}
+              onClick={() => setRouteKind("walk")}
+            >
+              徒歩
+            </button>
+            <button
+              type="button"
+              className={`${styles.modeButton} ${routeKind === "tram" ? styles.modeButtonActive : ""} tap-target`}
+              aria-pressed={routeKind === "tram"}
+              onClick={() => setRouteKind("tram")}
+            >
+              都電
+            </button>
+            <button
+              type="button"
+              className={`${styles.modeButton} ${routeKind === "bus" ? styles.modeButtonActive : ""} tap-target`}
+              aria-pressed={routeKind === "bus"}
+              onClick={() => setRouteKind("bus")}
+            >
+              バス
+            </button>
+          </div>
+
+          {routeKind === "walk" && (
+            <WalkView reversed={walkReversed} onToggleReversed={() => setWalkReversed((v) => !v)} />
+          )}
+          {routeKind === "tram" && (
+            <TramView reversed={tramReversed} onToggleReversed={() => setTramReversed((v) => !v)} />
+          )}
+          {routeKind === "bus" && <BusView />}
+        </>
       )}
-      {routeKind === "tram" && (
-        <TramView reversed={tramReversed} onToggleReversed={() => setTramReversed((v) => !v)} />
-      )}
-      {routeKind === "bus" && <BusView />}
+
+      {experienceMode === "custom" && <CustomRouteBuilder />}
     </>
   );
 }

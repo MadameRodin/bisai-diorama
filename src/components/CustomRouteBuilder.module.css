@@ -1,0 +1,221 @@
+.wrapper {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.instruction {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.actionButton {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--card-border);
+  background: white;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.actionButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.primaryAction {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.primaryAction:disabled {
+  border-color: var(--card-border);
+  background: #efece2;
+  color: var(--muted);
+}
+
+.errorNote {
+  margin: 0;
+  font-size: 0.85rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--foreground);
+}
+
+.loadingNote {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.routeSummary {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.disclaimerNote {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ---- 第2段階：標高の統計・断面図 ---- */
+
+.resultBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.routeCaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.routeCaptionMeta {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.statsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.statItem {
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: #f2efe4;
+  color: var(--accent);
+}
+
+.chartDetails {
+  font-size: 0.85rem;
+}
+
+.chartSummary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 0.25rem 0;
+}
+
+.chartDetails[open] .chartSummary {
+  margin-bottom: 0.4rem;
+}
+
+.sourceNote {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* ---- 第3段階：88m超ルートの再生不可の注記 ---- */
+
+.playbackLimitNote {
+  margin: 0;
+  font-size: 0.82rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--foreground);
+}
+
+/* ---- 座標確認パネル（道草調査用、56回目改修） ---- */
+
+.debugBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.debugHeading {
+  margin: 0.4rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.debugPre {
+  margin: 0;
+  padding: 0.5rem 0.6rem;
+  border-radius: 8px;
+  background: #f2efe4;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-all;
+  overflow-x: auto;
+}
+
+/* ---- 区間ごとの道のり（大回りの目安、61回目改修） ---- */
+
+.segmentList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.75rem;
+}
+
+.segmentList li {
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+  background: #f2efe4;
+}
+
+.segmentLong {
+  background: var(--warn-bg) !important;
+  border: 1px solid var(--warn-border);
+  font-weight: 700;
+}
+
+/* ---- 大回り区間ごとの「別の経路も試す」（65回目改修） ---- */
+
+.detourList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.detourList .errorNote {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.detourText {
+  margin: 0;
+}
+
+.detourStatusNote {
+  margin: 0;
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}

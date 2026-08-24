@@ -25,14 +25,29 @@ import { useCallback, useRef } from "react";
  * 量子化する」方式から、「起点からの標高差（メートル）を、そのまま半音（セミトーン）の数として
  * 使う」方式へ変更した（1メートル＝1半音、最大88半音＝ピアノの鍵盤の総数までにクランプ）。
  * 呼び出し側（SlopePage）の音を鳴らすタイミングの回数（NOTE_COUNT）も、あわせて増やしている。
+ *
+ * 【2026-08-24追記（59回目改修：絶対標高への統一）】すみれさんのご指示により、「そのルート自身の
+ * 最低地点からの相対値」で鍵盤を決める方式（`elevationM - minElevationM`）を廃止し、標高そのもの
+ * （メートル）を鍵盤indexとしてそのまま使う絶対対応に変更した（「同じ標高なら、東京のどの場所でも
+ * 同じ音が鳴る」ことを優先する方針）。既存の徒歩・都電・バス3サンプルも含め、すべての呼び出し元で
+ * 音の高さが変わることをすみれさんに確認済み。
+ *
+ * あわせて、基準周波数も中央ハ（C4・261.63Hz）から、実際の88鍵ピアノの最低鍵A0（27.5Hz）に
+ * 変更した。標高0m＝鍵盤index 0＝A0、そこから標高1mごとに1半音・1鍵ずつ上げ、標高87m＝
+ * index 87＝C8（88鍵ピアノの最高鍵）に達する（27.5Hz × 2^(87/12) ≒ 4186Hz ≒ C8の実際の周波数と
+ * 一致する）。これにより、鍵盤indexは「ルートごとの相対的な半音数」ではなく「実在する88鍵ピアノの
+ * 鍵盤位置」に対応するようになった。
  */
 
-const MAX_SEMITONES = 87; // ピアノの鍵盤は88鍵（0〜87半音）
-const BASE_FREQUENCY_HZ = 261.63; // 中央ハ（C4）。標高が最低地点と同じときの音の高さ
+const MAX_KEY_INDEX = 87; // 88鍵ピアノの鍵盤index（0〜87）。標高87m＝index 87＝最高鍵C8
+const BASE_FREQUENCY_HZ = 27.5; // 88鍵ピアノの最低鍵A0。標高0m＝鍵盤index 0のときの音の高さ
 
 export interface ElevationAudio {
-  /** 標高（m）を、起点（最低地点）からの標高差＝半音の数として鳴らす（1m＝1半音、最大87半音） */
-  playToneForElevation: (elevationM: number, minElevationM: number) => void;
+  /**
+   * 標高（m）を、そのまま88鍵ピアノの鍵盤indexとして鳴らす絶対対応（1m＝1鍵、標高0m＝A0・
+   * 標高87m＝C8）。ルートごとの相対変換は行わない（59回目改修で廃止）。
+   */
+  playToneForElevation: (elevationM: number) => void;
   /** 音を出せる環境かどうか（Web Audio APIの有無のみを見る簡易判定。実際に鳴るかは端末のミュート状態等に依存するため断定はしない） */
   isSupported: () => boolean;
 }
@@ -61,14 +76,15 @@ export function useElevationAudio(): ElevationAudio {
   }, []);
 
   const playToneForElevation = useCallback(
-    (elevationM: number, minElevationM: number) => {
+    (elevationM: number) => {
       const ctx = ensureAudioContext();
       if (!ctx) return;
 
-      // 起点（このルートの最低地点）からの標高差（メートル）を、そのまま半音の数として使う
-      // （1メートル＝1半音、ピアノの鍵盤の総数＝88鍵に収まるよう0〜87半音にクランプ）。
-      const semitone = Math.max(0, Math.min(MAX_SEMITONES, Math.round(elevationM - minElevationM)));
-      const frequency = BASE_FREQUENCY_HZ * Math.pow(2, semitone / 12);
+      // 標高（メートル）を、そのまま88鍵ピアノの鍵盤indexとして使う絶対対応（1メートル＝1鍵、
+      // 0〜87にクランプ。呼び出し側は再生可否の判定〔isSlopeRoutePlayable等〕で事前に
+      // 0〜87mの範囲内であることを確認している前提だが、念のためここでもクランプしておく）。
+      const keyIndex = Math.max(0, Math.min(MAX_KEY_INDEX, Math.round(elevationM)));
+      const frequency = BASE_FREQUENCY_HZ * Math.pow(2, keyIndex / 12);
 
       const start = ctx.currentTime;
       const oscillator = ctx.createOscillator();

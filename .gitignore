@@ -28,3 +28,4 @@ logbuild_out/
 
 # Temporary Claude verification scripts
 scripts/check_round*.mjs
+round*_bisai-diorama.zip

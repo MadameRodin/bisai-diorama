@@ -108,6 +108,12 @@
   line-height: 1.6;
 }
 
+/* 【2026-08-24追記（68回目改修）】「坂を聴く」の気づきに2段落目（自分で道を指定する機能の紹介）
+   を追加したため、同じカード内で段落が連続する場合の間隔を確保する。 */
+.insightBody + .insightBody {
+  margin-top: 0.5rem;
+}
+
 .struggleTableWrap {
   margin-top: 0.7rem;
   overflow-x: auto;
